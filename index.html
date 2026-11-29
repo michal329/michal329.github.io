@@ -338,10 +338,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-intro">
-        <span class="nowpill"><b></b>Now: AI Data Analyst on the Compute Efficiency Platform · Nebius × AIRCC</span>
+        <span class="nowpill"><b></b>Recently: Nebius × KamaTech bootcamp · Compute Efficiency Platform for AIRCC</span>
         <div class="hero-id"><figure class="me" id="me" hidden><img src="img/me.webp" alt="Michal Sprung"></figure><h1>Michal Sprung<span>AI engineer: GenAI, ML &amp; computer vision.</span></h1></div>
         <p class="lede">I build AI systems you can <strong>watch working</strong>: LLM agents that stop and ask a human before acting, ML and computer-vision pipelines, and the data platform that shows where a GPU cluster's hours actually go. Underneath is real software engineering: layered, tested code and a real-time engine with its own multiplayer server.</p>
-        <div class="roles"><b>Open to</b><span class="pri">AI Engineer</span><span class="pri">GenAI Engineer</span><span class="pri">ML Engineer</span><span class="pri">CV Engineer</span><span class="sec">Full-stack</span><span class="sec">Backend</span></div>
+        <div class="roles"><b>Open to</b><span class="pri">AI Engineer</span><span class="pri">GenAI Engineer</span><span class="pri">ML Engineer</span><span class="pri">Data Scientist</span><span class="pri">CV Engineer</span><span class="sec">Full-stack</span><span class="sec">Backend</span></div>
         <div class="cta">
           <a class="btn primary" href="#work">See the work ↓</a>
           <a class="btn" href="https://github.com/michal329" target="_blank" rel="noopener">GitHub ↗</a>
@@ -353,7 +353,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="reel" id="reel">
           <div class="reel-tabs" role="tablist" aria-label="Project reel">
             <button role="tab" aria-selected="true" data-v="agent">Research agent</button>
-            <button role="tab" aria-selected="false" data-v="aircc">AIRCC pipeline</button>
+            <button role="tab" aria-selected="false" data-v="aircc">AIRCC platform</button>
             <button role="tab" aria-selected="false" data-v="chess">Chess engine</button>
           </div>
           <video id="reelvid" src="media/agent-hitl.mp4" poster="media/agent-poster.jpg" muted autoplay loop playsinline preload="metadata"></video>
@@ -438,10 +438,10 @@ def build_rejection_command(feedback: str) -&gt; Command:
       <div class="media">
         <figure class="frame">
           <video id="airccvid" src="media/aircc-pipeline.mp4" poster="media/aircc-poster.jpg" controls playsinline preload="none"></video>
-          <figcaption><span>Pipeline walkthrough (36 s): ingest → store → detect → alert → report. All values are synthetic.</span><span class="vctl" data-for="airccvid"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="0.75" aria-pressed="false">0.75×</button></span></figcaption>
+          <figcaption><span>Concept animation (36 s) of our first design, with live ingest and alerts; the delivered prototype works on exported job records instead. All values are synthetic.</span><span class="vctl" data-for="airccvid"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="0.75" aria-pressed="false">0.75×</button></span></figcaption>
         </figure>
         <div class="dash" aria-label="Demo dashboard with synthetic data">
-          <div class="dash-head"><span><b>Fleet monitor</b> · last 60 min</span><span class="demo-tag">Live demo · synthetic data</span></div>
+          <div class="dash-head"><span><b>Fleet monitor</b> · last 60 min</span><span class="demo-tag">Concept demo · synthetic data</span></div>
           <div class="dash-kpis">
             <div><span>Fleet GPU utilisation</span><b id="k-util">—</b></div>
             <div><span>Idle GPUs now</span><b id="k-idle">—</b></div>
@@ -452,81 +452,64 @@ def build_rejection_command(feedback: str) -&gt; Command:
         </div>
       </div>
       <div>
-        <span class="label">For Nebius × AIRCC · team project</span>
+        <span class="label">For AIRCC · Nebius × KamaTech industry project</span>
         <h3 style="margin-top:10px">Compute Efficiency Platform</h3>
-        <div class="meta"><span class="badge">In development</span><span>My role: AI Data Analyst</span><span>4-engineer team</span></div>
-        <p class="summary">AIRCC is an AI research and computing center run by a <b>university consortium</b>. GPUs are its most expensive resource, and nobody could see which GPU-hours do useful work. Together with <b>Nebius</b>, we're building the platform that collects cluster data live, detects waste, alerts the right people and reports utilisation for any time window.</p>
+        <div class="meta"><span class="badge">Bootcamp project · Aug–Nov 2026</span><span>Data · ML · backend</span><span>Team of 4</span></div>
+        <p class="summary">AIRCC (AI Research &amp; Computing Center) runs a shared GPU cluster. GPUs are its most expensive resource, yet much of the time they sat idle while other jobs waited in the queue, and nobody had one view of where the capacity was going. As a team of four we took it from raw scheduler data to recommendations: we researched <b>143K+ GPU job attempts</b> from Slurm accounting exports in three cycles, built <b>five Grafana dashboards</b> on PostgreSQL and <b>three advice models</b>, and delivered findings and two scheduling proposals to AIRCC and Nebius. It is a working prototype on July–September 2026 job records, not yet connected to the live cluster.</p>
         <div class="tabs" role="tablist" data-group="aircc">
-          <button role="tab" aria-selected="true" data-tab="aircc-pipe">Pipeline</button>
+          <button role="tab" aria-selected="true" data-tab="aircc-pipe">Platform</button>
+          <button role="tab" aria-selected="false" data-tab="aircc-res">Results</button>
           <button role="tab" aria-selected="false" data-tab="aircc-role">My part</button>
           <button role="tab" aria-selected="false" data-tab="aircc-code">Code</button>
         </div>
         <div class="panel" id="aircc-pipe">
           <ol class="pipe">
-            <li><i>1</i><div><b>Ingest</b><span>SLURM <span class="mono">sacct</span>, SLURM REST (JWT), a live metrics API and flat-file exports, normalised into one canonical job schema. Switching source is configuration, not code.</span></div></li>
-            <li><i>2</i><div><b>Store</b><span>A polling collector writes through to a TimescaleDB hypertable, with backfill and per-source progress tracking.</span></div></li>
-            <li><i>3</i><div><b>Detect</b><span>Rules for idle GPUs, CPU bottlenecks, I/O stalls and over-reservation, plus unsupervised clustering. YAML thresholds are evaluated against ground-truth cases.</span></div></li>
-            <li><i>4</i><div><b>Alert</b><span>Findings go to a configurable channel with the evidence attached.</span></div></li>
-            <li><i>5</i><div><b>Report</b><span>A FastAPI service serves <span class="mono">/findings</span>, <span class="mono">/reports/{project}</span> and <span class="mono">/utilization?window=3d&amp;by=project</span>, plus a CLI and a chart per analysis question.</span></div></li>
+            <li><i>1</i><div><b>Load</b><span>One shared loader cleans the exported Slurm accounting dumps: resource strings, memory units, node ranges, job states, timestamps and sandbox jobs.</span></div></li>
+            <li><i>2</i><div><b>Analyse</b><span>Three research cycles of reproducible case scripts (who waits and why, where idle GPU time sits, why jobs fail or time out), each written up with its confidence level and checked on other months.</span></div></li>
+            <li><i>3</i><div><b>Advise</b><span>Three models that learn from past jobs: suggested time limits, a wait-time forecast and a memory right-sizer. They only advise; they never change a request.</span></div></li>
+            <li><i>4</i><div><b>Store</b><span>Each step writes CSVs that a COPY-based loader puts into PostgreSQL.</span></div></li>
+            <li><i>5</i><div><b>Visualise</b><span>Five Grafana dashboards generated from code (Wait Time, GPU Utilization, Requests above one GPU's share, Wait Forecast, Suggested Time Limits), with a replay of any past period.</span></div></li>
+            <li><i>6</i><div><b>Propose</b><span>Two proposals for AIRCC and Nebius: cap CPU and memory per GPU, and warn jobs before their time limit so they can checkpoint.</span></div></li>
           </ol>
+        </div>
+        <div class="panel" id="aircc-res" hidden>
+          <ul>
+            <li><b>Utilisation.</b> GPU-hour-weighted utilisation was <b>42.7%</b> across 92K runs with telemetry. Removing short or 30–60-minute jobs moves it by less than 0.1 points, so job length is not the lever.</li>
+            <li><b>Where the idle hours are.</b> Runs that did not complete hold 49% of the idle GPU-hours, and 10.5% of runs (long single-GPU and multi-GPU jobs) hold 77% of all GPU-hours.</li>
+            <li><b>Wait time.</b> Measured from submit, waits were overstated: <b>44%</b> of that time came before the job was even eligible to run. The account's quota and the user's own queue drive the wait; the shape of the request explains at most 2%.</li>
+            <li><b>Stranded GPUs.</b> 9.7% of runs ask for more CPU or memory than one GPU's share of a node, leaving <b>9,523 GPU-hours</b> idle while a 1-GPU job waited. Proposal: cap CPU and memory per GPU, with an exception path that counts the extra against the account's quota.</li>
+            <li><b>Time limits.</b> 62,644 GPU-hours (16% of the fleet) ended at the time limit. Proposal: warn and signal a checkpoint before the limit.</li>
+            <li><b>Models.</b> Suggested time limits a third shorter with 96% of completed jobs still finishing inside them; a wait forecast (LightGBM) whose typical estimate is clearly closer to reality than a rule of thumb; and a memory right-sizer that, in a short test, freed a large share of requested memory while almost all runs stayed within it.</li>
+            <li><b>How we worked.</b> One question per case script, every finding written up with its confidence level and checked on other months, and every model tested on days it never saw. The models only advise; they never change a request.</li>
+          </ul>
         </div>
         <div class="panel" id="aircc-role" hidden>
           <ul>
-            <li><b>Data foundation.</b> I mapped and documented the SLURM accounting fields, then built the shared data loader the whole team's analyses run on: resource strings, memory units, node ranges, job states and timestamps.</li>
-            <li><b>Analysis.</b> I consolidated the team's waste analyses onto that loader and turned each question into a reproducible script.</li>
-            <li><b>Machine learning.</b> I built the first GPU under-utilisation detector, using unsupervised KMeans clustering over job metrics, then moved its thresholds and alert channel into configuration.</li>
-            <li><b>Visualisation.</b> A reusable charting module, wired into every analysis script.</li>
-            <li><b>Infrastructure.</b> A TimescaleDB dev stack in Docker and a Claude Code ↔ SLURM tooling scaffold.</li>
-            <li><b>Client-facing.</b> I present the workflow and progress to the client, and work through PR reviews with the team lead.</li>
+            <li><b>Runtime model, end to end.</b> Quantile gradient boosting (scikit-learn), tuned, with a safety margin calibrated on the last 14 days. Trained on July–August and tested on September, it suggests limits a third shorter than requested while <b>96% of completed jobs</b> still finish inside them; with weekly retraining every week stays between 86% and 96%. I also added its PostgreSQL table, its load step and the Suggested Time Limits dashboard.</li>
+            <li><b>Failed and cancelled jobs.</b> In August, non-completed jobs held <b>46.7% of allocated GPU-hours</b>, 91% of it in runs of 6 hours or more, so how much is truly lost depends on checkpointing. One system event killed 60 jobs on 20 nodes within 3 minutes (6,010 GPU-hours), and exit code <span class="mono">0:53</span>, reported as "cancelled before start", turned out to be a signal on jobs that did start.</li>
+            <li><b>Timeouts.</b> Validated the ~40K timeout GPU-hours and simulated fixes: one checkpoint on Slurm's pre-limit signal would save <b>99.5%</b> of them, and per-user suggested limits would cut reserved walltime by 47%.</li>
+            <li><b>Shared loader.</b> Sandbox-job exclusion, GPU-telemetry flags and coverage checks in the loader every analysis reads from.</li>
+            <li><b>First dashboards.</b> Built the first Grafana + PostgreSQL version of the dashboards, with a replay clock; the team later rewrote them in the project's final structure.</li>
+            <li><b>Team.</b> Four people, one pull-request and code-review workflow, findings reported to AIRCC and Nebius.</li>
           </ul>
         </div>
         <div class="panel" id="aircc-code" hidden>
-          <div class="code"><div class="code-head"><span>libs/aircc_load.py · expand_nodes() (excerpt)</span><button data-copy>Copy</button></div>
-<pre><code class="language-python">def expand_nodes(node_list) -&gt; list[str]:
-    """Expand a Slurm node_list string into individual node names.
+          <div class="code"><div class="code-head"><span>app/logic/prediction/runtime_prediction.py · fit() and suggest()</span><button data-copy>Copy</button></div>
+<pre><code class="language-python">def fit(train: pd.DataFrame, q: float, features: list[str] = FEATURES, params: dict | None = None
+        ) -&gt; HistGradientBoostingRegressor:
+    """Quantile model on log runtime. Reads train[features]; predict with the same column list."""
+    params = {**PARAMS, **(params or {})}
+    categorical = [features.index("tier_code")] if "tier_code" in features else None
+    model = HistGradientBoostingRegressor(loss="quantile", quantile=q, categorical_features=categorical,
+                                          random_state=0, **params)
+    return model.fit(train[features], train["log_run"])
 
-        expand_nodes("node-[01-03,07]")
-        -&gt; ['node-01', 'node-02', 'node-03', 'node-07']
-    """
-    if node_list in NULL_NODES:
-        return []
-    s = node_list.strip()
-    if "[" not in s:
-        return [p.strip() for p in s.split(",") if p.strip()]
 
-    # split on commas that are NOT inside brackets, so "a-[1,2],b-[3]" works
-    parts, depth, buf = [], 0, []
-    for ch in s:
-        if ch == "[":
-            depth += 1
-        elif ch == "]":
-            depth -= 1
-        if ch == "," and depth == 0:
-            parts.append("".join(buf))
-            buf = []
-        else:
-            buf.append(ch)
-    parts.append("".join(buf))
-
-    out = []
-    for part in parts:
-        m = _BRACKET.search(part.strip())
-        if not m:
-            out.append(part.strip())
-            continue
-        prefix, suffix = part[: m.start()], part[m.end():]
-        for token in m.group(1).split(","):
-            if "-" in token:
-                lo_s, hi_s = token.split("-", 1)
-                width = len(lo_s)  # preserve zero-padding, e.g. 01..09
-                for n in range(int(lo_s), int(hi_s) + 1):
-                    out.append(f"{prefix}{str(n).zfill(width)}{suffix}")
-            else:
-                out.append(f"{prefix}{token}{suffix}")
-    return out</code></pre>
-          <p class="why">Node counts are only right once compressed ranges are expanded. This is one of the normalisation steps every downstream analysis depends on.</p></div>
+def suggest(pred_p90_sec: pd.Series, limit_sec: pd.Series) -&gt; pd.Series:
+    return np.minimum(limit_sec, np.maximum(MIN_SUGGEST_SEC, round_up(pred_p90_sec)))</code></pre>
+          <p class="why">One quantile model per target on log runtime. The suggestion is the p90 prediction rounded up to a step a user would type, never below 15 minutes and never above the original request, so it is advice, not a cut.</p></div>
         </div>
-        <div class="stack"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>FastAPI</span><span>TimescaleDB</span><span>SLURM</span><span>Docker</span><span>matplotlib</span><span>pytest</span></div>
+        <div class="stack"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>PostgreSQL</span><span>Grafana</span><span>SQLAlchemy</span><span>Docker</span><span>Slurm</span></div>
       </div>
     </article>
 
@@ -620,6 +603,22 @@ if defender is not None:
 centered = coords - coords[0]                 # translation invariance: wrist at origin
 scale = np.linalg.norm(centered[9]) or 1.0    # wrist → middle-finger MCP
 return (centered / scale).flatten().tolist()  # 63-dim, scale invariant</code></pre></template>
+      </article>
+
+      <article class="card">
+        <div class="viz term" aria-hidden="true">
+          <div class="t-u">› 4 friends, Eilat, Dec 17–20, under 2,000 ILS, near a bus stop</div>
+          <div class="t-c">→ read_page(listing_url)</div>
+          <div class="t-c">→ find_nearby(place, "bus stop")</div>
+          <div class="t-c">→ shortlist(add, reason="within budget")</div>
+          <div class="t-a">Agent: 3 places fit. Budget saved to memory.</div>
+          <div class="t-tag">example session</div>
+        </div>
+        <span class="kind">Claude Agent SDK · Messages API · context engineering</span>
+        <h3>Trip Agent: one agent, two harnesses</h3>
+        <p>A travel-planning agent built twice on purpose: a hand-written harness on the raw Messages API (loop, history, memory, context, compaction, prompt caching) and one on the Claude Agent SDK. It keeps persistent memory and a shortlist, will not silently overwrite a conflicting requirement, and cuts 50–200 KB pages down to a few thousand characters. The SDK run passes all 9 scenario checks at an 83% prompt-cache hit rate.</p>
+        <div class="stack"><span>Claude Agent SDK</span><span>Messages API</span><span>Prompt caching</span><span>OpenStreetMap</span><span>pytest</span></div>
+        <div class="card-foot"><a href="https://github.com/michal329/trip-agent" target="_blank" rel="noopener">Repository ↗</a></div>
       </article>
 
       <article class="card">
@@ -739,11 +738,11 @@ answer = index.as_query_engine(similarity_top_k=3).query(question)</code></pre><
     <div class="sec-head"><span class="label">Skills &amp; tools</span><div><h2>What I work with.</h2><p>AI first, on a solid software-engineering base.</p></div></div>
     <div class="skills">
       <div class="sk wide"><h3>Generative AI &amp; agents</h3><p>AI agents · LLM APIs · Claude API · Prompt engineering · Embeddings · RAG · LlamaIndex · MCP (Model Context Protocol) · LangChain · LangGraph · Groq · Gemini function calling · Streamlit · Gradio · Tesseract OCR</p></div>
-      <div class="sk wide"><h3>Machine learning &amp; computer vision</h3><p>Machine learning · Deep learning · Computer vision · NumPy · pandas · scikit-learn · TensorFlow · PyTorch · OpenCV · MediaPipe · Spark</p></div>
+      <div class="sk wide"><h3>Machine learning &amp; computer vision</h3><p>Machine learning · Deep learning · Computer vision · NumPy · pandas · scikit-learn · TensorFlow · PyTorch · OpenCV · MediaPipe · Spark · Gradient boosting · Quantile regression · Feature engineering · Time-series validation · Statistical analysis</p></div>
       <div class="sk"><h3>Programming languages</h3><p>Python · C# · C · C++ · Java · JavaScript · TypeScript · SQL</p></div>
       <div class="sk"><h3>Backend &amp; web</h3><p>ASP.NET Core · Web API · Entity Framework Core · FastAPI · Node.js · Express · React · Angular · HTML5 · CSS</p></div>
       <div class="sk"><h3>Automation &amp; integrations</h3><p>REST APIs · JSON · Webhooks · MCP tool servers · Browser automation (Playwright) · Make · n8n · Zapier · ERP (Priority)</p></div>
-      <div class="sk"><h3>Data</h3><p>SQL Server · MySQL · MongoDB · TimescaleDB · BigQuery · Dataform · matplotlib</p></div>
+      <div class="sk"><h3>Data</h3><p>PostgreSQL · SQL Server · MySQL · MongoDB · TimescaleDB · BigQuery · Dataform · Grafana · ETL · matplotlib</p></div>
       <div class="sk"><h3>DevOps &amp; environments</h3><p>Git · GitHub · GitHub Actions · Docker · AWS · Linux · Windows · macOS · SLURM</p></div>
       <div class="sk"><h3>Engineering practice</h3><p>Algorithms · Data structures &amp; graphs · Design patterns · SOLID · Clean Architecture · Test-driven development · Real-time systems · Finite state machines · Operating systems</p></div>
       <div class="sk"><h3>Mathematics</h3><p>Calculus · Discrete mathematics · Linear algebra · Statistics &amp; probability</p></div>
@@ -754,15 +753,15 @@ answer = index.as_query_engine(similarity_top_k=3).query(question)</code></pre><
 
 <section id="path" style="background:var(--sunk)">
   <div class="wrap">
-    <div class="sec-head"><span class="label">Experience</span><div><h2>Where I'm working now.</h2></div></div>
+    <div class="sec-head"><span class="label">Experience</span><div><h2>Experience.</h2></div></div>
     <div class="exp">
-      <div class="exp-top"><div><span class="when">CURRENT</span><h3>AI Data Analyst · Compute Efficiency Platform</h3><p class="org">Nebius × AIRCC, via the KamaTech Extra Code industry program</p></div><a class="btn" href="#aircc">See the project ↑</a></div>
-      <p>Selected for the industry-partnered project phase. I'm building the Compute Efficiency Platform for Nebius and AIRCC, an AI research and computing center run by a university consortium, as part of a four-engineer team.</p>
+      <div class="exp-top"><div><span class="when">AUG – NOV 2026</span><h3>Industry Project · Compute Efficiency Platform</h3><p class="org">Nebius × KamaTech Extra Code Bootcamp, for AIRCC (AI Research &amp; Computing Center)</p></div><a class="btn" href="#aircc">See the project ↑</a></div>
+      <p>Selected for the industry project phase. A team of four built a prototype that shows where AIRCC's shared GPU cluster loses capacity.</p>
       <ul>
-        <li>Built the shared data loader and data dictionary that the team's analyses and detection pipeline run on.</li>
-        <li>Built the first ML-based GPU under-utilisation detector (unsupervised clustering) and made its thresholds and alerting configurable.</li>
-        <li>Turned the team's analyses into reproducible scripts with a shared visualisation module.</li>
-        <li>Present progress and findings to the client, and work through code review with the team lead in a Git/PR workflow.</li>
+        <li>As a team, built it on Slurm data for 143K+ GPU job attempts: five Grafana dashboards on PostgreSQL with a replay of any past period, three advice models, and findings and two scheduling proposals delivered to AIRCC and Nebius.</li>
+        <li>Owned the runtime model end to end: quantile gradient boosting (scikit-learn), retrained weekly, that suggests time limits a third shorter than requested while 96% of completed jobs in a held-out month still finish inside them, with its own table and dashboard.</li>
+        <li>Investigated failed and timed-out jobs: non-completed runs held 46.7% of August's GPU-hours, 91% of it in runs of 6 hours or more; showed that one checkpoint on Slurm's pre-limit signal would save 99.5% of the 39.6K timeout GPU-hours.</li>
+        <li>Added data-quality checks to the team's shared Slurm data loader, working through pull requests and code review.</li>
       </ul>
     </div>
   </div>
@@ -829,7 +828,7 @@ document.querySelectorAll('.vctl').forEach(c => {
 /* hero reel */
 const REEL = {
   agent: ['media/agent-hitl.mp4', 'media/agent-poster.jpg', 'Motion walkthrough of the human-in-the-loop flow: search → pause → review → resume.', '#agent'],
-  aircc: ['media/aircc-pipeline.mp4', 'media/aircc-poster.jpg', 'The Nebius × AIRCC pipeline, end to end: ingest, store, detect, alert, report. Synthetic demo data.', '#aircc'],
+  aircc: ['media/aircc-pipeline.mp4', 'media/aircc-poster.jpg', 'Concept animation of our first AIRCC design (live ingest and alerts); the delivered prototype works on exported job records. Synthetic data.', '#aircc'],
   chess: ['media/kfchess-engine.mp4', 'media/kfchess-poster.jpg', 'Real footage from the Python engine: a pawn jumps to dodge, and the queen dies landing on it.', '#chess'],
 };
 document.querySelectorAll('.reel-tabs button').forEach(b => b.onclick = () => {

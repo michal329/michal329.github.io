@@ -339,9 +339,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="hero-grid">
       <div class="hero-intro">
         <span class="nowpill"><b></b>Recently: Nebius × KamaTech bootcamp · Compute Efficiency Platform for AIRCC</span>
-        <div class="hero-id"><figure class="me" id="me" hidden><img src="img/me.webp" alt="Michal Sprung"></figure><h1>Michal Sprung<span>AI engineer: GenAI, ML &amp; computer vision.</span></h1></div>
-        <p class="lede">I build AI systems you can <strong>watch working</strong>: LLM agents that stop and ask a human before acting, ML and computer-vision pipelines, and the data platform that shows where a GPU cluster's hours actually go. Underneath is real software engineering: layered, tested code and a real-time engine with its own multiplayer server.</p>
-        <div class="roles"><b>Open to</b><span class="pri">AI Engineer</span><span class="pri">GenAI Engineer</span><span class="pri">ML Engineer</span><span class="pri">Data Scientist</span><span class="pri">CV Engineer</span><span class="sec">Full-stack</span><span class="sec">Backend</span></div>
+        <div class="hero-id"><figure class="me" id="me" hidden><img src="img/me.webp" alt="Michal Sprung"></figure><h1>Michal Sprung<span>Software engineer: backend systems &amp; AI.</span></h1></div>
+        <p class="lede">I build software you can <strong>watch working</strong>: a real-time game server on Kubernetes, a .NET API with caching, auth and rate limiting, LLM agents that stop and ask a human before acting, and a data platform that shows where a GPU cluster's hours actually go. Behind all of it: layered code, automated tests and CI.</p>
+        <div class="roles"><b>Open to</b><span class="pri">Software Engineer</span><span class="pri">Backend Engineer</span><span class="pri">AI Engineer</span><span class="pri">GenAI Engineer</span><span class="sec">ML Engineer</span><span class="sec">Data Scientist</span><span class="sec">Full-stack</span></div>
         <div class="cta">
           <a class="btn primary" href="#work">See the work ↓</a>
           <a class="btn" href="https://github.com/michal329" target="_blank" rel="noopener">GitHub ↗</a>
@@ -369,72 +369,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap">
     <div class="sec-head"><span class="label">Selected work</span><div><h2>Three systems, shown working.</h2><p>Each case shows the product, my part in it, and real code from the repository.</p></div></div>
 
-    <!-- Agent -->
-    <article class="case" id="agent">
-      <div class="media">
-        <figure class="frame">
-          <video src="media/agent-hitl.mp4" poster="media/agent-poster.jpg" controls playsinline preload="none" id="agentvid"></video>
-          <figcaption><span>Motion walkthrough recreating the app's real flow; sources shown are illustrative</span><span class="vctl" data-for="agentvid"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="0.75" aria-pressed="false">0.75×</button></span></figcaption>
-        </figure>
-        <div class="code" style="margin-top:14px"><div class="code-head"><span>agents/info_agent.py</span><button data-copy>Copy</button></div>
-<pre><code class="language-python">llm = ChatGroq(
-    model=settings.GROQ_MODEL,
-    temperature=0.2,
-    model_kwargs={"parallel_tool_calls": False},  # never search + approve in one turn
-)
-
-agent = create_agent(
-    model=llm,
-    tools=[search, approve],
-    system_prompt=system_prompt,
-    middleware=[HumanInTheLoopMiddleware(interrupt_on={"approve": True})],
-    checkpointer=MemorySaver(),
-)</code></pre>
-        <p class="why">The checkpoint lives in the graph, not in the prompt. The <span class="mono">approve</span> tool always interrupts, and parallel tool calls are off, so the model can't self-approve its own search results.</p></div>
-      </div>
-      <div>
-        <span class="label">Generative AI · agents</span>
-        <h3 style="margin-top:10px">LangChain HITL Research Agent</h3>
-        <div class="meta"><span class="badge amber">Human-in-the-loop</span><span>LangGraph · Groq · Tavily · Streamlit</span></div>
-        <p class="summary">An autonomous research assistant that searches the web, groups what it finds, then <b>pauses its own graph</b> until a person approves the sources. Only then does it write the report. Reviewers can approve a subset, or reject with feedback that sends the agent back to search.</p>
-        <div class="tabs" role="tablist" data-group="agent">
-          <button role="tab" aria-selected="true" data-tab="agent-how">How it works</button>
-          <button role="tab" aria-selected="false" data-tab="agent-code">Resume protocol</button>
-        </div>
-        <div class="panel" id="agent-how">
-          <ul>
-            <li><b>Search.</b> The agent calls Tavily, and results are cached in a thread-safe source service.</li>
-            <li><b>Interrupt.</b> The agent proposes sources through the <span class="mono">approve</span> tool, and middleware halts the LangGraph run.</li>
-            <li><b>Review board.</b> A Streamlit panel lets the reviewer filter, check or uncheck sources, then approve (4/5) or reject with notes.</li>
-            <li><b>Resume.</b> An <i>Edit</i> command rewrites the paused tool call so it carries only the approved sources. A <i>Reject</i> command returns the feedback to the model.</li>
-            <li>Clean service architecture (UI ↔ services ↔ tools) and a fully mocked pytest suite.</li>
-          </ul>
-        </div>
-        <div class="panel" id="agent-code" hidden>
-          <div class="code"><div class="code-head"><span>services/approval_service.py</span><button data-copy>Copy</button></div>
-<pre><code class="language-python">def build_approval_command(selected_sources) -&gt; Command:
-    """Resume the paused graph with only the sources the human kept."""
-    decision = {
-        "type": "edit",
-        "edited_action": {
-            "name": "approve",
-            "args": {"sources": format_approved_sources(selected_sources)},
-        },
-    }
-    return Command(resume={"decisions": [decision]})
-
-
-def build_rejection_command(feedback: str) -&gt; Command:
-    """Send the reviewer's notes back; the agent searches again."""
-    return Command(resume={"decisions": [{"type": "reject", "message": feedback}]})</code></pre></div>
-        </div>
-        <div class="stack"><span>Python</span><span>LangChain</span><span>LangGraph</span><span>Groq</span><span>Tavily</span><span>Streamlit</span><span>pytest</span></div>
-        <div class="links"><a class="livebtn" href="https://claude.ai/artifact/NunsMJfhLG43n4eVp2nHX5" target="_blank" rel="noopener"><i></i>Try the live demo ↗</a><a href="https://github.com/michal329/LangChain_HITL_Research_Agent" target="_blank" rel="noopener">Repository ↗</a></div>
-      </div>
-    </article>
-
     <!-- AIRCC -->
-    <article class="case flip" id="aircc">
+    <article class="case" id="aircc">
       <div class="media">
         <figure class="frame">
           <video id="airccvid" src="media/aircc-pipeline.mp4" poster="media/aircc-poster.jpg" controls playsinline preload="none"></video>
@@ -514,7 +450,7 @@ def suggest(pred_p90_sec: pd.Series, limit_sec: pd.Series) -&gt; pd.Series:
     </article>
 
     <!-- Chess -->
-    <article class="case" id="chess">
+    <article class="case flip" id="chess">
       <div class="media">
         <figure class="frame">
           <div class="vwrap"><video id="kfvid" src="media/kfchess-engine.mp4" poster="media/kfchess-poster.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:800/860"></video><div class="capbar"><span id="kfcap"></span></div></div>
@@ -524,7 +460,7 @@ def suggest(pred_p90_sec: pd.Series, limit_sec: pd.Series) -&gt; pd.Series:
       <div>
         <span class="label">Real-time systems · game engine</span>
         <h3 style="margin-top:10px">Kung Fu Chess</h3>
-        <div class="meta"><span class="badge">Client–server</span><span>Python · pygame · websockets · Docker</span></div>
+        <div class="meta"><span class="badge">Client–server</span><span>Python · asyncio · websockets · Docker · Kubernetes</span></div>
         <p class="summary">Chess with the turns removed. Both players move whenever they like, pieces take visible travel time, every arrival triggers a cooldown, and a piece can <b>jump</b> to dodge. An attacker that lands on an airborne piece is destroyed instead.</p>
         <div class="tabs" role="tablist" data-group="chess">
           <button role="tab" aria-selected="true" data-tab="chess-play">Play it</button>
@@ -551,7 +487,8 @@ def suggest(pred_p90_sec: pd.Series, limit_sec: pd.Series) -&gt; pd.Series:
             <li><b>Registry-dispatched piece rules</b> (<span class="mono">dict[kind → rule_fn]</span>) instead of if/elif chains. Value-object model: <span class="mono">Position</span>, <span class="mono">Piece</span>, <span class="mono">Board</span>.</li>
             <li><b>Observer events.</b> Rendering, move history and the server's network bridge all subscribe to the engine. None of them is referenced by it.</li>
             <li><b>A deterministic test DSL</b> (<span class="mono">Board:</span> / <span class="mono">Commands:</span> with <span class="mono">wait &lt;ms&gt;</span>) replays real-time scenarios exactly, without sleeping.</li>
-            <li><b>Multiplayer server.</b> A websocket gateway, room manager, matchmaking, ratings, a SQLite user store and Docker Compose, plus a written design for scaling to 100M users (sharded game servers, NATS, Redis, PostgreSQL).</li>
+            <li><b>Multiplayer server.</b> An asyncio websocket server that owns the game state: login with salted PBKDF2 hashing, rooms, ±100 ELO matchmaking and a SQLite user store, plus a written design for scaling to 100M users (sharded game servers, NATS, Redis, PostgreSQL).</li>
+            <li><b>Runs on Kubernetes.</b> A Deployment, a Service and a PersistentVolumeClaim, kept at one replica on purpose because games live in memory. A CI job deploys it to a kind cluster, deletes the pod and checks that accounts survive the restart; all 291 tests run in GitHub Actions.</li>
             <li>Synthesised from three independent implementations, keeping the strongest design decision from each.</li>
           </ul>
         </div>
@@ -580,8 +517,72 @@ if defender is not None:
     return</code></pre>
           <p class="why">Nothing is reserved when a move is queued. Collisions are decided by what is actually at rest at the moment of arrival, which keeps the rules uniform and testable.</p></div>
         </div>
-        <div class="stack"><span>Python</span><span>pygame</span><span>asyncio</span><span>websockets</span><span>SQLite</span><span>Docker</span><span>Observer</span><span>SOLID</span><span>pytest</span></div>
+        <div class="stack"><span>Python</span><span>pygame</span><span>asyncio</span><span>websockets</span><span>SQLite</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span><span>Observer</span><span>SOLID</span><span>pytest</span></div>
         <div class="links"><a class="livebtn" href="demos/chess/" target="_blank" rel="noopener"><i></i>Play full screen ↗</a><a href="https://github.com/michal329/KungFuChess" target="_blank" rel="noopener">Repository ↗</a></div>
+      </div>
+    </article>
+
+    <!-- Agent -->
+    <article class="case" id="agent">
+      <div class="media">
+        <figure class="frame">
+          <video src="media/agent-hitl.mp4" poster="media/agent-poster.jpg" controls playsinline preload="none" id="agentvid"></video>
+          <figcaption><span>Motion walkthrough recreating the app's real flow; sources shown are illustrative</span><span class="vctl" data-for="agentvid"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="0.75" aria-pressed="false">0.75×</button></span></figcaption>
+        </figure>
+        <div class="code" style="margin-top:14px"><div class="code-head"><span>agents/info_agent.py</span><button data-copy>Copy</button></div>
+<pre><code class="language-python">llm = ChatGroq(
+    model=settings.GROQ_MODEL,
+    temperature=0.2,
+    model_kwargs={"parallel_tool_calls": False},  # never search + approve in one turn
+)
+
+agent = create_agent(
+    model=llm,
+    tools=[search, approve],
+    system_prompt=system_prompt,
+    middleware=[HumanInTheLoopMiddleware(interrupt_on={"approve": True})],
+    checkpointer=MemorySaver(),
+)</code></pre>
+        <p class="why">The checkpoint lives in the graph, not in the prompt. The <span class="mono">approve</span> tool always interrupts, and parallel tool calls are off, so the model can't self-approve its own search results.</p></div>
+      </div>
+      <div>
+        <span class="label">Generative AI · agents</span>
+        <h3 style="margin-top:10px">LangChain HITL Research Agent</h3>
+        <div class="meta"><span class="badge amber">Human-in-the-loop</span><span>LangGraph · Groq · Tavily · Streamlit</span></div>
+        <p class="summary">An autonomous research assistant that searches the web, groups what it finds, then <b>pauses its own graph</b> until a person approves the sources. Only then does it write the report. Reviewers can approve a subset, or reject with feedback that sends the agent back to search.</p>
+        <div class="tabs" role="tablist" data-group="agent">
+          <button role="tab" aria-selected="true" data-tab="agent-how">How it works</button>
+          <button role="tab" aria-selected="false" data-tab="agent-code">Resume protocol</button>
+        </div>
+        <div class="panel" id="agent-how">
+          <ul>
+            <li><b>Search.</b> The agent calls Tavily, and results are cached in a thread-safe source service.</li>
+            <li><b>Interrupt.</b> The agent proposes sources through the <span class="mono">approve</span> tool, and middleware halts the LangGraph run.</li>
+            <li><b>Review board.</b> A Streamlit panel lets the reviewer filter, check or uncheck sources, then approve (4/5) or reject with notes.</li>
+            <li><b>Resume.</b> An <i>Edit</i> command rewrites the paused tool call so it carries only the approved sources. A <i>Reject</i> command returns the feedback to the model.</li>
+            <li>Clean service architecture (UI ↔ services ↔ tools) and 22 mocked pytest tests, run in GitHub Actions CI together with a Docker build and health check.</li>
+          </ul>
+        </div>
+        <div class="panel" id="agent-code" hidden>
+          <div class="code"><div class="code-head"><span>services/approval_service.py</span><button data-copy>Copy</button></div>
+<pre><code class="language-python">def build_approval_command(selected_sources) -&gt; Command:
+    """Resume the paused graph with only the sources the human kept."""
+    decision = {
+        "type": "edit",
+        "edited_action": {
+            "name": "approve",
+            "args": {"sources": format_approved_sources(selected_sources)},
+        },
+    }
+    return Command(resume={"decisions": [decision]})
+
+
+def build_rejection_command(feedback: str) -&gt; Command:
+    """Send the reviewer's notes back; the agent searches again."""
+    return Command(resume={"decisions": [{"type": "reject", "message": feedback}]})</code></pre></div>
+        </div>
+        <div class="stack"><span>Python</span><span>LangChain</span><span>LangGraph</span><span>Groq</span><span>Tavily</span><span>Streamlit</span><span>pytest</span></div>
+        <div class="links"><a class="livebtn" href="https://claude.ai/artifact/NunsMJfhLG43n4eVp2nHX5" target="_blank" rel="noopener"><i></i>Try the live demo ↗</a><a href="https://github.com/michal329/LangChain_HITL_Research_Agent" target="_blank" rel="noopener">Repository ↗</a></div>
       </div>
     </article>
   </div>
@@ -589,20 +590,31 @@ if defender is not None:
 
 <section id="more" style="background:var(--sunk)">
   <div class="wrap">
-    <div class="sec-head"><span class="label">More projects</span><div><h2>Agents, ML, computer vision and full-stack apps.</h2><p>Smaller builds, each focused on one technique. Open "View code" to read the core of each.</p></div></div>
+    <div class="sec-head"><span class="label">More projects</span><div><h2>Backend, agents, ML and full-stack apps.</h2><p>Smaller builds, each focused on one technique. Open "View code" to read the core of each.</p></div></div>
     <div class="grid" id="cards">
 
       <article class="card">
-        <div class="viz"><canvas id="hand" width="480" height="300" aria-label="Animated hand-landmark HUD cycling through gestures"></canvas></div>
-        <span class="kind">Computer vision · ML</span>
-        <h3>Hybrid Gesture Mouse</h3>
-        <p>Control the cursor with your hand. MediaPipe tracks 21 landmarks, and a Random Forest classifies them into 6 postures. EMA smoothing, majority voting and confidence gating keep it stable. Input reaches the OS through Win32 calls.</p>
-        <div class="stack"><span>MediaPipe</span><span>scikit-learn</span><span>OpenCV</span><span>state machine</span></div>
-        <div class="card-foot"><a href="https://github.com/michal329/hybrid-gesture-mouse" target="_blank" rel="noopener">Repository ↗</a><button class="linkbtn" data-code="code-gesture">View code</button></div>
-        <template id="code-gesture" data-file="tracking/normalization.py"><pre><code class="language-python">coords = np.array([[lm.x, lm.y, lm.z] for lm in hand_landmarks.landmark])
-centered = coords - coords[0]                 # translation invariance: wrist at origin
-scale = np.linalg.norm(centered[9]) or 1.0    # wrist → middle-finger MCP
-return (centered / scale).flatten().tolist()  # 63-dim, scale invariant</code></pre></template>
+        <div class="viz flow" aria-hidden="true">
+          <div><b>Controllers</b><span>REST · JWT cookie</span></div><i>→</i>
+          <div><b>Services</b><span>rules · Redis cache</span></div><i>→</i>
+          <div><b>Repositories</b><span>EF Core</span></div><i>→</i>
+          <div><b>SQL Server</b><span>database-first</span></div>
+        </div>
+        <span class="kind">Backend · .NET</span>
+        <h3>Shop API</h3>
+        <p>A layered e-commerce REST API on .NET 9 with Clean Architecture. JWT authentication in an HTTP-only cookie with deny-by-default, role-based authorization and BCrypt passwords; Redis cache-aside with version-based invalidation and a circuit breaker that falls back to the database when Redis is down; and sliding-window rate limiting per client. 47 xUnit tests (unit and SQL Server integration). An Angular storefront in a separate repo consumes it.</p>
+        <div class="stack"><span>C#</span><span>ASP.NET Core</span><span>EF Core</span><span>SQL Server</span><span>Redis</span><span>JWT</span><span>xUnit</span></div>
+        <div class="card-foot"><span class="footl"><a class="livebtn" href="demos/shop/" target="_blank" rel="noopener"><i></i>Live demo ↗</a><a href="https://github.com/michal329/shopApi" target="_blank" rel="noopener">Repository ↗</a></span><button class="linkbtn" data-code="code-shop">View code</button></div>
+        <template id="code-shop" data-file="ErrorHandlingMiddleware.cs (pattern)"><pre><code class="language-csharp">public async Task Invoke(HttpContext context)
+{
+    try { await _next(context); }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Unhandled exception");
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        await context.Response.WriteAsJsonAsync(new { error = "Something went wrong" });
+    }
+}</code></pre></template>
       </article>
 
       <article class="card">
@@ -619,6 +631,36 @@ return (centered / scale).flatten().tolist()  # 63-dim, scale invariant</code></
         <p>A travel-planning agent built twice on purpose: a hand-written harness on the raw Messages API (loop, history, memory, context, compaction, prompt caching) and one on the Claude Agent SDK. It keeps persistent memory and a shortlist, will not silently overwrite a conflicting requirement, and cuts 50–200 KB pages down to a few thousand characters. The SDK run passes all 9 scenario checks at an 83% prompt-cache hit rate.</p>
         <div class="stack"><span>Claude Agent SDK</span><span>Messages API</span><span>Prompt caching</span><span>OpenStreetMap</span><span>pytest</span></div>
         <div class="card-foot"><a href="https://github.com/michal329/trip-agent" target="_blank" rel="noopener">Repository ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="viz flow" aria-hidden="true">
+          <div><b>Markdown docs</b><span>load + chunk</span></div><i>→</i>
+          <div><b>Cohere</b><span>multilingual embeddings</span></div><i>→</i>
+          <div><b>Relevance check</b><span>retry once</span></div><i>→</i>
+          <div><b>Cohere LLM</b><span>answers from context</span></div>
+        </div>
+        <span class="kind">Retrieval-augmented generation · event-driven</span>
+        <h3>RAG with LlamaIndex</h3>
+        <p>Hebrew question answering over Markdown files, built as a LlamaIndex Workflow of typed events: validate the question, retrieve the top 5 chunks from an in-memory index, check their relevance and retry once with an expanded query, then answer only from the retrieved context. 10/10 top-1 hits in a retrieval evaluation; tests run in CI.</p>
+        <div class="stack"><span>LlamaIndex</span><span>Cohere</span><span>Gradio</span><span>pytest</span></div>
+        <div class="card-foot"><span class="footl"><a class="livebtn" href="https://claude.ai/artifact/HhaPttZhmWy6iQmCgWexk4" target="_blank" rel="noopener"><i></i>Live demo ↗</a><a href="https://github.com/michal329/Rag-with-LamaIndex" target="_blank" rel="noopener">Repository ↗</a></span><button class="linkbtn" data-code="code-rag">View code</button></div>
+        <template id="code-rag" data-file="src/main.py · RAGWorkflow.validate_results()"><pre><code class="language-python">@step
+async def validate_results(self, ctx: Context, ev: RetrievalDoneEvent) -&gt; SynthesisReadyEvent | RetrySearchEvent | StopEvent:
+    should_retry_now, reason = should_retry(ev.nodes)
+    if should_retry_now:
+        retry_count = await ctx.store.get("retry_count")
+        if retry_count &gt;= 1:
+            return StopEvent(
+                result="לא מצאתי תוצאות מספיק רלוונטיות במאגר. נסה לנסח את השאלה אחרת או הוסף מידע נוסף."
+            )
+
+        await ctx.store.set("retry_count", retry_count + 1)
+        expanded_query = expand_query_for_retry(ev.query, reason)
+        return RetrySearchEvent(query=expanded_query, reason=reason)
+
+    await ctx.store.set("retrieved_nodes", ev.nodes)
+    return SynthesisReadyEvent(query=ev.query, nodes=ev.nodes)</code></pre></template>
       </article>
 
       <article class="card">
@@ -650,6 +692,19 @@ return (centered / scale).flatten().tolist()  # 63-dim, scale invariant</code></
       </article>
 
       <article class="card">
+        <div class="viz"><canvas id="hand" width="480" height="300" aria-label="Animated hand-landmark HUD cycling through gestures"></canvas></div>
+        <span class="kind">Computer vision · ML</span>
+        <h3>Hybrid Gesture Mouse</h3>
+        <p>Control the cursor with your hand. MediaPipe tracks 21 landmarks, and a Random Forest classifies them into 6 postures. EMA smoothing, majority voting and confidence gating keep it stable. Input reaches the OS through Win32 calls.</p>
+        <div class="stack"><span>MediaPipe</span><span>scikit-learn</span><span>OpenCV</span><span>state machine</span></div>
+        <div class="card-foot"><a href="https://github.com/michal329/hybrid-gesture-mouse" target="_blank" rel="noopener">Repository ↗</a><button class="linkbtn" data-code="code-gesture">View code</button></div>
+        <template id="code-gesture" data-file="tracking/normalization.py"><pre><code class="language-python">coords = np.array([[lm.x, lm.y, lm.z] for lm in hand_landmarks.landmark])
+centered = coords - coords[0]                 # translation invariance: wrist at origin
+scale = np.linalg.norm(centered[9]) or 1.0    # wrist → middle-finger MCP
+return (centered / scale).flatten().tolist()  # 63-dim, scale invariant</code></pre></template>
+      </article>
+
+      <article class="card">
         <div class="viz term" aria-hidden="true">
           <div class="t-u">› Add a task: send the weekly report by Friday</div>
           <div class="t-c">→ add_task(title="Send weekly report", task_type="work", end_date="2026-10-02")</div>
@@ -671,53 +726,6 @@ return (centered / scale).flatten().tolist()  # 63-dim, scale invariant</code></
       </article>
 
       <article class="card">
-        <div class="viz flow" aria-hidden="true">
-          <div><b>Markdown docs</b><span>load + chunk</span></div><i>→</i>
-          <div><b>Cohere</b><span>embeddings</span></div><i>→</i>
-          <div><b>Pinecone</b><span>vector index</span></div><i>→</i>
-          <div><b>LLM + Gradio</b><span>answer with sources</span></div>
-        </div>
-        <span class="kind">Retrieval-augmented generation</span>
-        <h3>RAG with LlamaIndex</h3>
-        <p>Question answering over a Markdown knowledge base. Documents are chunked and embedded with Cohere, stored in Pinecone, and retrieved by LlamaIndex to ground each answer. A Gradio UI sits on top.</p>
-        <div class="stack"><span>LlamaIndex</span><span>Cohere</span><span>Pinecone</span><span>Gradio</span></div>
-        <div class="card-foot"><span class="footl"><a class="livebtn" href="https://claude.ai/artifact/HhaPttZhmWy6iQmCgWexk4" target="_blank" rel="noopener"><i></i>Live demo ↗</a><a href="https://github.com/michal329/Rag-with-LamaIndex" target="_blank" rel="noopener">Repository ↗</a></span><button class="linkbtn" data-code="code-rag">View code</button></div>
-        <template id="code-rag" data-file="pipeline (sketch)"><pre><code class="language-python">vector_store = PineconeVectorStore(pinecone_index=index)
-storage = StorageContext.from_defaults(vector_store=vector_store)
-docs = SimpleDirectoryReader("data/md_files").load_data()
-
-index = VectorStoreIndex.from_documents(
-    docs, storage_context=storage,
-    embed_model=CohereEmbedding(...),  # Cohere embeddings
-)
-answer = index.as_query_engine(similarity_top_k=3).query(question)</code></pre></template>
-      </article>
-
-      <article class="card">
-        <div class="viz flow" aria-hidden="true">
-          <div><b>Controllers</b><span>REST · DTO records</span></div><i>→</i>
-          <div><b>Services</b><span>business logic</span></div><i>→</i>
-          <div><b>Repositories</b><span>EF Core</span></div><i>→</i>
-          <div><b>SQL Server</b><span>database-first</span></div>
-        </div>
-        <span class="kind">Backend · .NET</span>
-        <h3>Shop API</h3>
-        <p>A layered e-commerce REST API on .NET 9 using Clean Architecture and dependency injection throughout. It uses immutable record DTOs, AutoMapper, global error-handling middleware and NLog, with unit and integration tests. An Angular storefront consumes it.</p>
-        <div class="stack"><span>C#</span><span>ASP.NET Core</span><span>EF Core</span><span>SQL Server</span><span>Angular</span></div>
-        <div class="card-foot"><span class="footl"><a class="livebtn" href="demos/shop/" target="_blank" rel="noopener"><i></i>Live demo ↗</a><a href="https://github.com/michal329/shopApi" target="_blank" rel="noopener">Repository ↗</a></span><button class="linkbtn" data-code="code-shop">View code</button></div>
-        <template id="code-shop" data-file="ErrorHandlingMiddleware.cs (pattern)"><pre><code class="language-csharp">public async Task Invoke(HttpContext context)
-{
-    try { await _next(context); }
-    catch (Exception ex)
-    {
-        _logger.LogError(ex, "Unhandled exception");
-        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-        await context.Response.WriteAsJsonAsync(new { error = "Something went wrong" });
-    }
-}</code></pre></template>
-      </article>
-
-      <article class="card">
         <div class="viz"><img src="img/hadasim-map.webp" alt="Live map with blue pins for nearby students and red pins for students more than 3 km away" loading="lazy"></div>
         <span class="kind">Full stack · maps</span>
         <h3>School-trip tracker</h3>
@@ -735,15 +743,15 @@ answer = index.as_query_engine(similarity_top_k=3).query(question)</code></pre><
 
 <section id="toolbox">
   <div class="wrap">
-    <div class="sec-head"><span class="label">Skills &amp; tools</span><div><h2>What I work with.</h2><p>AI first, on a solid software-engineering base.</p></div></div>
+    <div class="sec-head"><span class="label">Skills &amp; tools</span><div><h2>What I work with.</h2><p>Backend and AI, on a solid software-engineering base.</p></div></div>
     <div class="skills">
       <div class="sk wide"><h3>Generative AI &amp; agents</h3><p>AI agents · LLM APIs · Claude API · Prompt engineering · Embeddings · RAG · LlamaIndex · MCP (Model Context Protocol) · LangChain · LangGraph · Groq · Gemini function calling · Streamlit · Gradio · Tesseract OCR</p></div>
       <div class="sk wide"><h3>Machine learning &amp; computer vision</h3><p>Machine learning · Deep learning · Computer vision · NumPy · pandas · scikit-learn · TensorFlow · PyTorch · OpenCV · MediaPipe · Spark · Gradient boosting · Quantile regression · Feature engineering · Time-series validation · Statistical analysis</p></div>
-      <div class="sk"><h3>Programming languages</h3><p>Python · C# · C · C++ · Java · JavaScript · TypeScript · SQL</p></div>
-      <div class="sk"><h3>Backend &amp; web</h3><p>ASP.NET Core · Web API · Entity Framework Core · FastAPI · Node.js · Express · React · Angular · HTML5 · CSS</p></div>
+      <div class="sk"><h3>Programming languages</h3><p>Python · C# · C · C++ · Java · JavaScript · TypeScript · SQL · Go (learning)</p></div>
+      <div class="sk"><h3>Backend &amp; web</h3><p>ASP.NET Core · Web API · Entity Framework Core · Redis · JWT · Rate limiting · FastAPI · Node.js · Express · React · Angular · HTML5 · CSS</p></div>
       <div class="sk"><h3>Automation &amp; integrations</h3><p>REST APIs · JSON · Webhooks · MCP tool servers · Browser automation (Playwright) · Make · n8n · Zapier · ERP (Priority)</p></div>
       <div class="sk"><h3>Data</h3><p>PostgreSQL · SQL Server · MySQL · MongoDB · TimescaleDB · BigQuery · Dataform · Grafana · ETL · matplotlib</p></div>
-      <div class="sk"><h3>DevOps &amp; environments</h3><p>Git · GitHub · GitHub Actions · Docker · AWS · Linux · Windows · macOS · SLURM</p></div>
+      <div class="sk"><h3>DevOps &amp; environments</h3><p>Git · GitHub · GitHub Actions · Docker · Kubernetes · AWS · Linux · Windows · macOS · SLURM</p></div>
       <div class="sk"><h3>Engineering practice</h3><p>Algorithms · Data structures &amp; graphs · Design patterns · SOLID · Clean Architecture · Test-driven development · Real-time systems · Finite state machines · Operating systems</p></div>
       <div class="sk"><h3>Mathematics</h3><p>Calculus · Discrete mathematics · Linear algebra · Statistics &amp; probability</p></div>
       <div class="sk"><h3>Languages</h3><p>Hebrew (native) · English</p></div>
@@ -755,7 +763,7 @@ answer = index.as_query_engine(similarity_top_k=3).query(question)</code></pre><
   <div class="wrap">
     <div class="sec-head"><span class="label">Experience</span><div><h2>Experience.</h2></div></div>
     <div class="exp">
-      <div class="exp-top"><div><span class="when">AUG – NOV 2026</span><h3>Industry Project · Compute Efficiency Platform</h3><p class="org">Nebius × KamaTech Extra Code Bootcamp, for AIRCC (AI Research &amp; Computing Center)</p></div><a class="btn" href="#aircc">See the project ↑</a></div>
+      <div class="exp-top"><div><span class="when">AUG – NOV 2026</span><h3>Industry Project · Compute Efficiency Platform</h3><p class="org">Nebius × KamaTech Ultra Code Bootcamp, for AIRCC (AI Research &amp; Computing Center)</p></div><a class="btn" href="#aircc">See the project ↑</a></div>
       <p>Selected for the industry project phase. A team of four built a prototype that shows where AIRCC's shared GPU cluster loses capacity.</p>
       <ul>
         <li>As a team, built it on Slurm data for 143K+ GPU job attempts: five Grafana dashboards on PostgreSQL with a replay of any past period, three advice models, and findings and two scheduling proposals delivered to AIRCC and Nebius.</li>
@@ -770,7 +778,7 @@ answer = index.as_query_engine(similarity_top_k=3).query(question)</code></pre><
 <section id="contact">
   <div class="wrap">
     <div class="contact">
-      <div><h2>Contact</h2><p><b>Looking for AI-focused roles</b>, including <b>AI Engineering, GenAI, ML, and Computer Vision</b>, as well as <b>Full-Stack and Backend Engineering</b> opportunities.</p></div>
+      <div><h2>Contact</h2><p><b>Looking for software engineering roles</b> in <b>backend, systems and AI</b>, including AI, GenAI and ML engineering.</p></div>
       <div class="rows">
         <div class="crow"><span id="email">sprung5866769@gmail.com</span><button data-copytext="sprung5866769@gmail.com">Copy</button></div>
         <div class="crow"><span>Phone · 053-4198035</span><button data-copytext="053-4198035">Copy</button></div>

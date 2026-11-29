@@ -318,6 +318,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .exp .org{color:var(--mute);margin-top:4px}
 .exp ul{margin:0;padding-left:20px;display:grid;gap:8px}
 .exp li::marker{color:var(--acc)}
+.exp.featured{max-width:none;border-color:var(--acc);box-shadow:var(--shadow)}
+.exp .kicker{display:inline-block;font:600 12px var(--mono);letter-spacing:.08em;color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:4px 10px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 6px}
+.stat{background:var(--sunk);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font:700 clamp(24px,3.2vw,32px)/1.1 var(--display);color:var(--ink)}
+.stat span{display:block;margin-top:6px;font-size:13px;color:var(--mute);line-height:1.4}
+.exp-sub{font:600 13px var(--mono);letter-spacing:.06em;color:var(--mute);margin:6px 0 -4px}
 .livebtn{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;background:var(--acc);color:var(--acc-ink)!important;border-radius:8px;padding:6px 12px}
 .livebtn i{width:7px;height:7px;border-radius:50%;background:#4cc38a;box-shadow:0 0 0 3px rgba(76,195,138,.3)}
 .links{align-items:center}
@@ -329,7 +336,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="mark" href="#top"><i>MS</i>Michal Sprung</a>
-    <div class="navlinks"><a href="#work">Work</a><a href="#more">Projects</a><a href="#toolbox">Skills</a><a href="#path">Experience</a><a href="#contact">Contact</a></div>
+    <div class="navlinks"><a href="#path">Experience</a><a href="#work">Work</a><a href="#more">Projects</a><a href="#toolbox">Skills</a><a href="#contact">Contact</a></div>
     <button class="iconbtn" id="themebtn" aria-label="Toggle colour theme" title="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
 </nav>
@@ -338,14 +345,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-intro">
-        <span class="nowpill"><b></b>Recently: Nebius × KamaTech bootcamp · Compute Efficiency Platform for AIRCC</span>
+        <a class="nowpill" href="#path" style="text-decoration:none;color:inherit"><b></b>Nebius × KamaTech Ultra Code bootcamp · AIRCC GPU platform ↓</a>
         <div class="hero-id"><figure class="me" id="me" hidden><img src="img/me.webp" alt="Michal Sprung"></figure><h1>Michal Sprung<span>Software engineer: backend systems &amp; AI.</span></h1></div>
-        <p class="lede">I build software you can <strong>watch working</strong>: a real-time game server on Kubernetes, a .NET API with caching, auth and rate limiting, LLM agents that stop and ask a human before acting, and a data platform that shows where a GPU cluster's hours actually go. Behind all of it: layered code, automated tests and CI.</p>
+        <p class="lede">I just finished the <strong>Nebius × KamaTech Ultra Code bootcamp</strong>, where our team built a platform that shows where a shared GPU cluster loses capacity, from 143K+ real job records. I build software you can <strong>watch working</strong>: a real-time game server on Kubernetes, a .NET API with caching, auth and rate limiting, and LLM agents that stop and ask a human before acting. Behind all of it: layered code, automated tests and CI.</p>
         <div class="roles"><b>Open to</b><span class="pri">Software Engineer</span><span class="pri">Backend Engineer</span><span class="pri">AI Engineer</span><span class="pri">GenAI Engineer</span><span class="sec">ML Engineer</span><span class="sec">Data Scientist</span><span class="sec">Full-stack</span></div>
         <div class="cta">
-          <a class="btn primary" href="#work">See the work ↓</a>
+          <a class="btn primary" href="#path">The Nebius project ↓</a>
+          <a class="btn" href="#work">See the work ↓</a>
           <a class="btn" href="https://github.com/michal329" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="btn" href="#contact">Contact</a>
         </div>
       </div>
       <aside class="reel-block" aria-label="Project reel">
@@ -365,6 +372,29 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </header>
 
 <main>
+<section id="path" style="background:var(--sunk)">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">Experience</span><div><h2>Nebius × KamaTech Ultra Code bootcamp.</h2><p>An industry project for AIRCC, run with Nebius: from raw scheduler data to recommendations for a real GPU cluster.</p></div></div>
+    <div class="exp featured">
+      <div class="exp-top"><div><span class="kicker">INDUSTRY PROJECT · AUG – NOV 2026</span><h3>GPU Compute Efficiency Platform</h3><p class="org">Nebius × KamaTech Ultra Code Bootcamp, for AIRCC (AI Research &amp; Computing Center) · Team of 4</p></div><a class="btn primary" href="#aircc">See the project ↓</a></div>
+      <p>GPUs are AIRCC's most expensive resource, yet much of the time they sat idle while other jobs waited in the queue. Selected for the industry project phase, our team of four researched the cluster's Slurm accounting data, built dashboards and advice models, and delivered findings and scheduling proposals to AIRCC and Nebius.</p>
+      <div class="stats">
+        <div class="stat"><b>143K+</b><span>GPU job attempts analysed, July–September 2026</span></div>
+        <div class="stat"><b>5</b><span>Grafana dashboards on PostgreSQL, with a replay of any past period</span></div>
+        <div class="stat"><b>3</b><span>advice models: runtime, wait time, memory</span></div>
+        <div class="stat"><b>96%</b><span>of completed jobs fit the runtime model's limits, a third shorter than requested</span></div>
+        <div class="stat"><b>99.5%</b><span>of 39.6K timeout GPU-hours saved by one checkpoint before the limit</span></div>
+      </div>
+      <p class="exp-sub">MY PART</p>
+      <ul>
+        <li><b>Runtime model, end to end:</b> quantile gradient boosting (scikit-learn), retrained weekly, that suggests time limits a third shorter than requested while 96% of completed jobs in a held-out month still finish inside them, with its own PostgreSQL table and Grafana dashboard.</li>
+        <li><b>Failures and timeouts:</b> non-completed runs held 46.7% of August's GPU-hours, 91% of it in runs of 6 hours or more; showed that one checkpoint on Slurm's pre-limit signal would save 99.5% of the timeout GPU-hours.</li>
+        <li><b>Shared data loader:</b> data-quality checks in the loader every analysis reads from, working through pull requests and code review.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="work" style="padding-top:24px">
   <div class="wrap">
     <div class="sec-head"><span class="label">Selected work</span><div><h2>Three systems, shown working.</h2><p>Each case shows the product, my part in it, and real code from the repository.</p></div></div>
@@ -759,21 +789,7 @@ return (centered / scale).flatten().tolist()  # 63-dim, scale invariant</code></
   </div>
 </section>
 
-<section id="path" style="background:var(--sunk)">
-  <div class="wrap">
-    <div class="sec-head"><span class="label">Experience</span><div><h2>Experience.</h2></div></div>
-    <div class="exp">
-      <div class="exp-top"><div><span class="when">AUG – NOV 2026</span><h3>Industry Project · Compute Efficiency Platform</h3><p class="org">Nebius × KamaTech Ultra Code Bootcamp, for AIRCC (AI Research &amp; Computing Center)</p></div><a class="btn" href="#aircc">See the project ↑</a></div>
-      <p>Selected for the industry project phase. A team of four built a prototype that shows where AIRCC's shared GPU cluster loses capacity.</p>
-      <ul>
-        <li>As a team, built it on Slurm data for 143K+ GPU job attempts: five Grafana dashboards on PostgreSQL with a replay of any past period, three advice models, and findings and two scheduling proposals delivered to AIRCC and Nebius.</li>
-        <li>Owned the runtime model end to end: quantile gradient boosting (scikit-learn), retrained weekly, that suggests time limits a third shorter than requested while 96% of completed jobs in a held-out month still finish inside them, with its own table and dashboard.</li>
-        <li>Investigated failed and timed-out jobs: non-completed runs held 46.7% of August's GPU-hours, 91% of it in runs of 6 hours or more; showed that one checkpoint on Slurm's pre-limit signal would save 99.5% of the 39.6K timeout GPU-hours.</li>
-        <li>Added data-quality checks to the team's shared Slurm data loader, working through pull requests and code review.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+
 
 <section id="contact">
   <div class="wrap">

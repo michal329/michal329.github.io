@@ -1,989 +1,486 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta property="og:title" content="Michal Sprung · AI Engineer">
-<meta property="og:description" content="GenAI agents, ML and computer vision, backend and full-stack projects with live demos.">
-<meta property="og:image" content="https://michal329.github.io/media/agent-poster.jpg">
-<title>Michal Sprung</title>
-<meta name="description" content="Michal Sprung — software engineer building backend systems, real-time engines and AI agents.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michal Sprung · AI and Software Engineer</title>
+<meta name="description" content="Michal Sprung, AI and software engineer in Jerusalem. AI and data intern at Nebius, LLM agents and tested backend systems, built as a marble machine you can play with.">
+<link rel="canonical" href="https://michal329.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michal329.github.io/">
+<meta property="og:title" content="Michal Sprung, AI and software engineer">
+<meta property="og:description" content="A portfolio built as a marble machine. Every stop is a working project you can play with.">
+<meta property="og:image" content="https://michal329.github.io/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Michal Sprung","jobTitle":"AI and Software Engineer","url":"https://michal329.github.io/","sameAs":["https://github.com/michal329","https://www.linkedin.com/in/michal-sprung-481696412/"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap">
 <style>
-:root{
-  --bg:#f4f5f8; --surface:#ffffff; --sunk:#eceef4; --ink:#151832; --mute:#5b6080; --rule:#dadde8;
-  --acc:#3b47d6; --acc-ink:#ffffff; --acc-soft:#e3e6ff; --amber:#c27c0e; --amber-soft:#fbefd6; --ok:#1f8a5b;
-  --code-bg:#0f1229; --code-ink:#d6d9f2; --code-mute:#7c82aa; --code-k:#9aa3ff; --code-s:#9fe0b9; --code-n:#f5b342; --code-f:#ffb3c7;
-  --shadow:0 1px 0 rgba(21,24,50,.04),0 18px 40px -24px rgba(21,24,50,.28);
-  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1229; --surface:#171b38; --sunk:#131733; --ink:#eceef8; --mute:#9aa0c4; --rule:#2b315c;
-  --acc:#8c96ff; --acc-ink:#0f1229; --acc-soft:#242a5c; --amber:#f5b342; --amber-soft:#3a2f17; --ok:#4cc38a;
-  --code-bg:#0b0e22; --shadow:0 18px 40px -24px rgba(0,0,0,.7); color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --bg:#0f1229; --surface:#171b38; --sunk:#131733; --ink:#eceef8; --mute:#9aa0c4; --rule:#2b315c;
-  --acc:#8c96ff; --acc-ink:#0f1229; --acc-soft:#242a5c; --amber:#f5b342; --amber-soft:#3a2f17; --ok:#4cc38a;
-  --code-bg:#0b0e22; --shadow:0 18px 40px -24px rgba(0,0,0,.7); color-scheme:dark;}
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-a{color:var(--acc);text-underline-offset:3px}
-img,video{max-width:100%;display:block}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
-.label{font:600 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.02em}
-h2{font-size:clamp(30px,4.2vw,46px);line-height:1.04;font-weight:800}
-h3{font-size:22px;line-height:1.15;font-weight:700}
-p{margin:0}
-.mono{font-family:var(--mono)}
-
-/* nav */
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
-.mark{font:800 18px var(--display);letter-spacing:-.03em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark i{width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 12px var(--mono);font-style:normal}
-.navlinks{display:flex;gap:4px;margin-left:auto}
-.navlinks a{color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border-radius:8px}
-.navlinks a:hover{color:var(--ink);background:var(--sunk)}
-.iconbtn{border:1px solid var(--rule);background:var(--surface);color:var(--ink);width:36px;height:36px;border-radius:9px;cursor:pointer;display:grid;place-items:center}
-@media (max-width:720px){.navlinks{display:none}.iconbtn{margin-left:auto}}
-
-/* hero */
-.hero{padding-block:clamp(36px,6vw,72px) 40px}
-.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(28px,4vw,56px);align-items:start}
-@media (max-width:960px){.hero-grid{grid-template-columns:1fr}}
-.nowpill{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--body);color:var(--mute);border:1px solid var(--rule);background:var(--surface);border-radius:99px;padding:6px 12px 6px 8px}
-.nowpill b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
-.hero h1{font-size:clamp(46px,7vw,84px);line-height:.95;font-weight:800;letter-spacing:-.035em;margin-top:22px}
-.hero h1 span{color:var(--acc);display:block;font-size:.56em;line-height:1.05;margin-top:.18em;letter-spacing:-.025em}
-.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:34em;margin-top:22px}
-.lede strong{color:var(--ink);font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;font:600 15px var(--body);text-decoration:none;border:1px solid var(--rule);color:var(--ink);background:var(--surface);cursor:pointer}
-.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn:hover{transform:translateY(-1px)}
-.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:1px solid var(--rule)}
-.proof div{padding:16px 14px 0 0}
-.proof b{display:block;font:800 30px/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.proof span{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
-@media (max-width:560px){.proof{grid-template-columns:repeat(2,1fr);row-gap:14px}}
-
-.reel{background:var(--code-bg);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--rule)}
-.reel-tabs{display:flex;gap:2px;padding:8px;background:#0b0e22;overflow-x:auto}
-.reel-tabs button{flex:1;white-space:nowrap;border:0;background:transparent;color:#9aa0c4;font:600 12.5px var(--mono);padding:9px 10px;border-radius:8px;cursor:pointer}
-.reel-tabs button[aria-selected="true"]{background:#1d2245;color:#eceef8}
-.reel video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0f1229}
-.reel-cap{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;color:#9aa0c4;font-size:13px;background:#0b0e22}
-.reel-cap a{color:#c9cdf0}
-
-/* sections */
-section{padding-block:clamp(56px,8vw,96px)}
-.sec-head{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:40px;align-items:baseline}
-.sec-head p{color:var(--mute);max-width:44em;margin-top:12px}
-@media (max-width:760px){.sec-head{grid-template-columns:1fr;gap:8px}}
-
-/* case study */
-.case{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,48px);padding-block:44px;border-top:1px solid var(--rule)}
-.case.flip{grid-template-columns:1fr 1.15fr}
-.case>*,.hero-grid>*,.kf>*{min-width:0}
-.case.flip .media{order:2}
-@media (max-width:960px){.case,.case.flip{grid-template-columns:1fr}.case.flip .media{order:0}}
-.case h3{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.025em}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 16px;font:500 13px var(--body);color:var(--mute)}
-.meta .badge{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--acc-soft);color:var(--acc)}
-.meta .badge.amber{background:var(--amber-soft);color:var(--amber)}
-.case .summary{font-size:17px;max-width:36em}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-top:24px;overflow-x:auto}
-.tabs button{border:0;background:none;font:600 14px var(--body);color:var(--mute);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
-.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--acc)}
-.panel{padding-top:18px}
-.panel ul{margin:0;padding-left:0;list-style:none;display:grid;gap:10px}
-.panel li{position:relative;padding-left:22px}
-.panel li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--acc)}
-.panel li b{font-weight:600}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.stack span{font:500 12px var(--mono);padding:4px 8px;border:1px solid var(--rule);border-radius:6px;color:var(--mute);background:var(--surface)}
-.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-weight:600;font-size:14px}
-
-.frame{background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-.frame video{width:100%;background:#0f1229}
-.frame figcaption,.cap{font-size:13px;color:var(--mute);padding:10px 14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.vctl{display:flex;gap:6px}
-.vctl button{font:600 11px var(--mono);border:1px solid var(--rule);background:var(--bg);color:var(--mute);border-radius:6px;padding:3px 7px;cursor:pointer}
-.vctl button[aria-pressed="true"]{color:var(--acc);border-color:var(--acc)}
-figure{margin:0}
-
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);border-radius:12px;background:var(--surface);margin-top:14px}
-.stats div{padding:12px 14px;border-left:1px solid var(--rule)}
-.stats div:first-child{border-left:0}
-.stats b{font:800 22px/1.1 var(--display);display:block;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.stats span{font-size:12px;color:var(--mute);line-height:1.3;display:block;margin-top:3px}
-@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--rule)}}
-
-.gallery{margin-top:14px}
-.g-main{background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
-.g-main img{width:100%;aspect-ratio:949/620;object-fit:contain;background:#fff}
-.g-cap{font-size:14px;margin-top:10px;min-height:3.2em}
-.g-cap b{font-weight:600}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#fff}
-.thumbs button[aria-pressed="true"]{border-color:var(--acc)}
-.thumbs img{aspect-ratio:3/2;object-fit:cover;width:100%}
-
-/* code */
-.code{background:var(--code-bg);color:var(--code-ink);border-radius:12px;overflow:hidden;border:1px solid #232850}
-.code-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 14px;border-bottom:1px solid #232850;font:500 12px var(--mono);color:var(--code-mute)}
-.code-head button{font:600 11px var(--mono);background:#1d2245;color:#c9cdf0;border:0;border-radius:6px;padding:4px 8px;cursor:pointer}
-.code pre{margin:0;padding:14px 16px;overflow:auto;max-height:380px;font:400 13px/1.6 var(--mono);tab-size:4}
-.code .why{padding:10px 16px 14px;font:400 13.5px/1.5 var(--body);color:#aeb3d6;border-top:1px solid #232850}
-.hljs-keyword,.hljs-built_in,.hljs-literal{color:var(--code-k)}
-.hljs-string{color:var(--code-s)} .hljs-number{color:var(--code-n)} .hljs-comment{color:var(--code-mute);font-style:italic}
-.hljs-title,.hljs-title.function_{color:var(--code-f)} .hljs-params{color:var(--code-ink)} .hljs-meta,.hljs-decorator{color:var(--code-n)}
-
-/* chess */
-.kf{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-top:22px}
-.kf>#board{flex:1 1 280px;max-width:420px}.kf>.kf-side{flex:1 1 190px}
-@media (max-width:760px){.kf{grid-template-columns:1fr}}
-#board{position:relative;width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;touch-action:manipulation;user-select:none;box-shadow:var(--shadow);border:1px solid var(--rule)}
-#board .sq{position:absolute;width:12.5%;height:12.5%}
-#board .pc{position:absolute;width:12.5%;height:12.5%;pointer-events:none;will-change:transform}
-#board .pc img{width:100%;height:100%}
-#board .cd{position:absolute;left:0;right:0;top:0;background:rgba(15,18,41,.42)}
-#board .dot{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;pointer-events:none}
-#board .dot::after{content:"";width:26%;height:26%;border-radius:50%;background:var(--acc);opacity:.75}
-#board .sel{position:absolute;width:12.5%;height:12.5%;box-shadow:inset 0 0 0 3px var(--acc);pointer-events:none}
-#board .over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,18,41,.62);color:#fff;text-align:center;font:800 30px var(--display)}
-#board .over small{display:block;font:500 14px var(--body);margin-top:6px}
-.kf-side{display:grid;gap:12px;font-size:14px}
-.kf-side .rule{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;color:var(--mute)}
-.kf-side .rule b{color:var(--ink);font-weight:600}
-.kf-side .rule i{font:600 12px var(--mono);font-style:normal;width:28px;height:28px;border-radius:7px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}
-#kfstatus{font:600 13px var(--mono);color:var(--ink)}
-
-/* engine footage captions */
-.capbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:center;pointer-events:none}
-.capbar span{opacity:0;background:rgba(15,18,41,.86);color:#fff;font:500 14px var(--body);padding:8px 12px;border-radius:8px;max-width:100%;text-align:center;transition:opacity .25s}
-.vwrap{position:relative}
-
-/* gesture canvas */
-#hand{width:100%;aspect-ratio:4/3;background:#0f1229;display:block}
-
-/* more projects */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-@media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:620px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:opacity .25s,transform .25s,border-color .25s}
-.card .kind{font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
-.card p{font-size:14.5px;color:var(--mute)}
-.card .stack{padding-top:6px}
-.card a.more{font-weight:600;font-size:14px}
-.card.dim{opacity:.32}
-.card.hit{border-color:var(--acc);transform:translateY(-2px)}
-.card img{border-radius:8px;border:1px solid var(--rule);aspect-ratio:16/10;object-fit:cover;width:100%}
-.card details{font-size:14px}
-.card summary{cursor:pointer;font-weight:600;color:var(--acc)}
-.card details .code{margin-top:10px}
-.card details pre{max-height:260px;font-size:12px}
-
-/* toolbox */
-.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px}
-@media (max-width:760px){.tool-grid{grid-template-columns:1fr}}
-.tool-grid h3{font-size:17px;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{font:500 13.5px var(--body);border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
-.chips button[data-p]{border-style:solid}
-.chips button:not([data-p]){color:var(--mute);cursor:default}
-.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips button sup{font:600 10px var(--mono);color:var(--acc);margin-left:3px}
-.chips button[aria-pressed="true"] sup{color:var(--bg)}
-#toolnote{margin-top:22px;font-size:14px;color:var(--mute);min-height:1.6em}
-#toolnote b{color:var(--ink)}
-
-/* path */
-.path{display:grid;gap:0;border-left:2px solid var(--rule);margin-left:6px}
-.step{position:relative;padding:0 0 30px 28px}
-.step::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
-.step.now::before{background:var(--acc)}
-.step .when{font:600 12px var(--mono);color:var(--mute);letter-spacing:.06em}
-.step h3{font-size:20px;margin-top:4px}
-.step p{color:var(--mute);margin-top:6px;max-width:44em}
-
-/* contact */
-.contact{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:end}
-@media (max-width:760px){.contact{grid-template-columns:1fr}}
-.contact h2{color:var(--bg)}
-.contact p{opacity:.75;margin-top:12px;max-width:30em}
-.contact .rows{display:grid;gap:10px}
-.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid color-mix(in srgb,var(--bg) 22%,transparent);border-radius:10px;padding:10px 12px}
-.crow span{font:500 14px var(--mono);overflow-wrap:anywhere}
-.crow a,.crow button{color:var(--bg);font:600 13px var(--body);background:color-mix(in srgb,var(--bg) 14%,transparent);border:0;border-radius:7px;padding:6px 10px;text-decoration:none;cursor:pointer;white-space:nowrap}
-footer{padding-block:28px 40px;color:var(--mute);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-/* hero layout v2 */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
-@media (max-width:960px){.hero-grid{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(46px,6.4vw,78px);line-height:.95;font-weight:800;letter-spacing:-.035em;margin-top:22px}
-.hero h1 span{color:var(--acc);display:block;font-size:.4em;line-height:1.15;margin-top:.45em;letter-spacing:-.015em;font-weight:700}
-.reel-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.reel-hint{font-size:13px;color:var(--mute)}
-.reel .reel-cap,.reel-cap{display:block;background:none;padding:0;font-size:14px;color:var(--mute);margin-top:12px;line-height:1.5}
-.reel-cap a{font-weight:600;white-space:nowrap;color:var(--acc)}
-.panel .pipe li{padding-left:0}.panel .pipe li::before{display:none}
-.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--rule)}
-.proof div{padding:18px 18px 0 0}
-@media (max-width:560px){.proof{grid-template-columns:repeat(2,1fr);row-gap:14px}}
-/* AIRCC pipeline list */
-.pipe{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.pipe li{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
-.pipe li:first-child{border-top:0;padding-top:4px}
-.pipe i{font:600 12px var(--mono);font-style:normal;width:30px;height:30px;border-radius:8px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}
-.pipe b{display:block;font-weight:600}
-.pipe span{color:var(--mute);font-size:15px}
-/* demo dashboard */
-.dash{margin-top:14px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px;display:grid;gap:12px}
-.dash-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-.dash-head b{color:var(--ink)}
-.demo-tag{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);background:var(--amber-soft);border-radius:6px;padding:4px 8px}
-.dash-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.dash-kpis div{background:var(--sunk);border-radius:10px;padding:10px 12px}
-.dash-kpis span{display:block;font-size:12px;color:var(--mute);line-height:1.3}
-.dash-kpis b{font:800 24px/1.2 var(--display);font-variant-numeric:tabular-nums}
-#spark{width:100%;height:110px;display:block}
-#spark .grid{stroke:var(--rule);stroke-width:1}
-#spark .area{fill:var(--acc);opacity:.12}
-#spark .ln{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}
-#spark .pt{fill:var(--acc)}
-.feed{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start;min-height:150px}
-.feed li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:13.5px;animation:feedin .4s ease-out}
-.feed b{font:600 12px var(--mono)}
-.feed small{display:block;color:var(--mute);font-size:12px}
-.sev{font:600 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;border-radius:5px;padding:3px 6px;margin-top:1px}
-.sev.warn{background:var(--amber-soft);color:var(--amber)}
-.sev.crit{background:color-mix(in srgb,#e5484d 16%,transparent);color:#d33a40}
-.sev.info{background:var(--acc-soft);color:var(--acc)}
-.sev.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
-@keyframes feedin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-/* v3: hero photo + roles */
-.hero-id{display:flex;align-items:center;gap:clamp(16px,2.4vw,26px);margin-top:22px}
-.hero-id h1{margin-top:0}
-.me{flex:none;width:clamp(96px,11vw,140px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;margin:0;position:relative;background:var(--acc-soft);box-shadow:var(--shadow)}
-.me img{width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.03)}
-.me::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 55%,color-mix(in srgb,var(--acc) 22%,transparent));mix-blend-mode:multiply;pointer-events:none}
-.roles{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font-size:14px;color:var(--mute)}
-.roles b{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-right:4px}
-.roles span{font-weight:600;border-radius:8px;padding:5px 10px}
-.roles .pri{background:var(--acc);color:var(--acc-ink)}
-.roles .sec{border:1px solid var(--rule);color:var(--ink);background:var(--surface)}
-@media (max-width:480px){.hero-id{flex-direction:column;align-items:flex-start}}
-/* v3: uniform project cards */
-.grid{align-items:stretch}
-.card{gap:10px}
-.card .viz{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#0f1229;border:1px solid var(--rule);margin-bottom:4px}
-.card .viz canvas,.card .viz img{width:100%;height:100%;display:block;object-fit:cover;border:0;border-radius:0;aspect-ratio:auto}
-.card .viz.term{padding:14px 16px;font:400 12px/1.65 var(--mono);color:#c9cdf0;display:flex;flex-direction:column;gap:2px;position:relative}
-.t-u{color:#eceef8;font-weight:600}.t-c{color:#9aa3ff;overflow-wrap:anywhere}.t-a{color:#9fe0b9}
-.t-tag{position:absolute;right:10px;bottom:8px;font-size:10px;color:#7c82aa;letter-spacing:.06em;text-transform:uppercase}
-.card .viz.flow{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:12px 14px;color:#c9cdf0}
-.viz.flow div{background:#1d2245;border:1px solid #2b315c;border-radius:8px;padding:6px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.viz.flow b{font:600 13px var(--body);color:#eceef8}
-.viz.flow span{font:400 11px var(--mono);color:#959bc0;text-align:right}
-.viz.flow i{font-style:normal;color:#7c88ff;font-size:11px;line-height:1;text-align:center;transform:rotate(90deg)}
-.card .stack{margin-top:auto;padding-top:6px}
-.card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--rule);font-weight:600;font-size:14px}
-.linkbtn{font:600 14px var(--body);color:var(--acc);background:none;border:0;cursor:pointer;padding:0}
-#codedlg{border:0;padding:0;background:transparent;width:min(760px,calc(100vw - 32px))}
-#codedlg::backdrop{background:rgba(15,18,41,.6)}
-#codedlg pre{max-height:70vh}
-/* v3: skills */
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
-.sk{padding:18px 0;border-top:1px solid var(--rule)}
-.sk h3{font-size:17px;margin-bottom:6px}
-.sk p{color:var(--mute);font-size:15.5px;line-height:1.7}
-@media (max-width:760px){.skills{grid-template-columns:1fr}}
-/* v3: experience */
-.exp{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;max-width:900px}
-.exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.exp .when{font:600 12px var(--mono);color:var(--ok);letter-spacing:.08em}
-.exp h3{font-size:24px;margin-top:6px}
-.exp .org{color:var(--mute);margin-top:4px}
-.exp ul{margin:0;padding-left:20px;display:grid;gap:8px}
-.exp li::marker{color:var(--acc)}
-.exp.featured{max-width:none;border-color:var(--acc);box-shadow:var(--shadow)}
-.exp .kicker{display:inline-block;font:600 12px var(--mono);letter-spacing:.08em;color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:4px 10px;margin-bottom:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 6px}
-.stat{background:var(--sunk);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
-.stat b{display:block;font:700 clamp(24px,3.2vw,32px)/1.1 var(--display);color:var(--ink)}
-.stat span{display:block;margin-top:6px;font-size:13px;color:var(--mute);line-height:1.4}
-.exp-sub{font:600 13px var(--mono);letter-spacing:.06em;color:var(--mute);margin:6px 0 -4px}
-.livebtn{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;background:var(--acc);color:var(--acc-ink)!important;border-radius:8px;padding:6px 12px}
-.livebtn i{width:7px;height:7px;border-radius:50%;background:#4cc38a;box-shadow:0 0 0 3px rgba(76,195,138,.3)}
-.links{align-items:center}
-.footl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.card-foot .livebtn{font-size:13px;padding:5px 10px}
+/* One fixed palette in both themes: petrol machine, blush rooms, brass track, vermilion marble. */
+:root{color-scheme:light;--pet:#0b3a44;--deep:#072a32;--mid:#14525e;--blush:#ffdccb;--paper:#fff4ee;--brass:#e3b465;--red:#ff4f2e;--rust:#c5310f;--ink:#0a2a32;--soft:#3d5a61;--disp:"Gabarito","Trebuchet MS",system-ui,sans-serif;--mono:"Fira Code",Consolas,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{margin:0;background:var(--pet);color:var(--ink);font:17px/1.6 "Figtree","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.06;margin:0;text-wrap:balance;letter-spacing:-.015em}h2{font-size:clamp(32px,4.4vw,52px);font-weight:800}h3{font-size:22px;font-weight:700}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;border:2px solid currentColor;background:none;color:inherit;font:600 16px "Figtree",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.go{background:var(--red);border-color:var(--red);color:#1f0701}.btn:disabled{opacity:.45;cursor:default;transform:none}
+.in{max-width:1240px;margin:0 auto}
+.stop{position:relative;padding:176px max(5vw,16px) 84px}.stop.r .in{padding-right:76px}.stop.l .in{padding-left:76px}
+.dark{color:#fff1e9;--soft:#b7d0d4}.lead{font-size:19px;margin-top:18px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{margin-top:24px;display:grid;gap:14px}.facts li{padding-left:28px;position:relative;max-width:62ch}.facts li::before{content:"";position:absolute;left:0;top:.45em;width:13px;height:13px;border-radius:50%;background:var(--red);box-shadow:inset -3px -3px 0 #0003}
+.with{margin-top:22px;font-size:15px;color:var(--soft)}
+details{margin-top:22px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px}summary::before{content:"+";font:700 22px/1 var(--disp);width:28px;height:28px;border-radius:50%;background:var(--brass);color:var(--ink);display:grid;place-items:center}details[open]>summary::before{content:"–"}
+pre{margin:8px 0 0;padding:18px;border-radius:14px;background:var(--deep);color:#e9f1f0;font:400 13.5px/1.65 var(--mono);overflow-x:auto}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,5vw,72px);align-items:center}.stop.l .duo>.rig{order:-1}
+.rig{background:var(--paper);color:var(--ink);--soft:#3d5a61;border-radius:26px;padding:clamp(18px,2.4vw,30px);box-shadow:0 14px 0 #0002;position:relative}
+#track,#top-layer{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}#track{z-index:1}#top-layer{z-index:3}
+#world{position:relative}.stop>.in{position:relative;z-index:2}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}.stop.l .duo>.rig{order:0}.stop .in,.stop.r .in{padding-right:0!important;padding-left:36px!important}.stop{padding-top:150px;padding-bottom:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{position:sticky;top:0;z-index:20;background:var(--pet);color:#fff1e9}nav div{max-width:1240px;margin:auto;padding:10px 0;display:flex;align-items:center;gap:6px}nav{padding-inline:max(5vw,16px)}
+nav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:99px}nav a:hover{background:var(--mid)}nav .me{font:800 20px var(--disp);padding-left:0;margin-right:auto;display:flex;gap:10px;align-items:center;white-space:nowrap}nav .me:hover{background:none}nav .me::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb39f 0 16%,var(--red) 40%,#d63512)}
+nav .btn{min-height:44px;font-size:15px;padding:0 16px;margin-left:8px;border-color:var(--brass);color:var(--brass);white-space:nowrap}
+@media(max-width:860px){nav a:not(.me){display:none}}
+.hero{padding:clamp(12px,2vw,28px) max(5vw,16px) 30px;color:#fff1e9;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;min-height:min(720px,calc(100vh - 110px))}
+h1{font-size:clamp(38px,5vw,64px);font-weight:800;line-height:1}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:#cfe0e2;margin-top:22px;max-width:44ch}.hero .role{color:var(--brass);font-weight:600;margin:0 0 14px}
+#machine{width:100%;height:auto;display:block;overflow:visible}#machine text{font:700 19px var(--disp);fill:#fff1e9}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0}#machine{max-width:620px;margin:auto}#machine text{font-size:23px}}
+#cluster{background:var(--mid)}
+.big{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:26px}.big div{max-width:190px;font-size:15px;line-height:1.35;color:var(--soft)}.big b{display:block;font:800 44px/1 var(--disp);color:var(--brass);margin-bottom:6px}
+.lim label{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600;margin-top:6px}.lim output{font:800 34px/1 var(--disp);white-space:nowrap}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:4px 0 10px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:var(--pet)}input[type=range]::-moz-range-track{height:14px;border-radius:9px;background:var(--pet)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-10px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffb39f 0 14%,var(--red) 40%,#d63512)}input[type=range]::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:var(--red)}
+.rows{display:grid;gap:14px;margin-top:6px}.row span{display:flex;justify-content:space-between;font-size:15px;font-weight:600;gap:10px}.bar{height:34px;border-radius:9px;background:#f3d3c3;position:relative;overflow:hidden;margin-top:4px}.bar i{position:absolute;top:0;bottom:0;left:0;border-radius:9px;transition:width .25s,left .25s}
+.verdict{margin-top:18px;padding:14px 18px;border-radius:14px;background:var(--blush);font-weight:600;min-height:80px;display:flex;align-items:center}
+#agent{background:var(--blush)}
+.src{display:grid;gap:10px;margin-top:16px}.src label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--blush);cursor:pointer;min-height:60px;line-height:1.3}.src label:has(:not(:checked)){background:#f4e6de;color:#5c6a6d}.src input{width:24px;height:24px;accent-color:var(--rust);margin:0}.src small{display:block;font-size:14px;color:var(--soft)}
+.log{font:500 14px/1.7 var(--mono);background:var(--deep);color:#dcebec;border-radius:14px;padding:14px 16px;margin-top:14px;min-height:104px;overflow-wrap:anywhere}.log b{color:var(--brass);font-weight:500}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#chess{background:var(--pet)}
+#board{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;touch-action:manipulation;user-select:none;cursor:pointer}
+#board .sq,#board .pc,#board .dot,#board .sel{position:absolute;width:12.5%;height:12.5%}#board .pc,#board .dot,#board .sel{pointer-events:none}#board .pc img{width:100%;height:100%;display:block}
+#board .cd{position:absolute;left:0;right:0;top:0;background:#072a3266}#board .dot{display:grid;place-items:center;z-index:4}#board .dot::after{content:"";width:28%;height:28%;border-radius:50%;background:var(--red)}#board .sel{box-shadow:inset 0 0 0 4px var(--red)}
+#board .over{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#072a32cc;color:#fff;text-align:center;font:800 36px var(--disp)}#board .over small{display:block;font:500 16px "Figtree",sans-serif;margin-top:8px}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}#kfstatus{font-weight:600;flex:1 1 200px;line-height:1.35}
+#projects{background:var(--paper)}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}.shelf article{border-radius:22px;padding:0 0 20px;background:var(--blush);overflow:hidden;display:flex;flex-direction:column}.shelf article>*:not(svg){margin-inline:20px}.shelf svg{width:100%;height:170px;background:var(--mid);display:block;margin-bottom:18px}.shelf .wide{grid-column:span 2}
+.shelf p{font-size:16px;line-height:1.5;margin-top:10px}.shelf .t{font-size:14px;color:var(--soft);margin-top:12px}.shelf .links{margin-top:auto;padding-top:14px;gap:4px 18px}.shelf .links a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:1080px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.shelf{grid-template-columns:minmax(0,1fr)}.shelf .wide{grid-column:auto}}
+@keyframes drop{0%{transform:translateY(0)}60%,100%{transform:translateY(var(--d,60px))}}@keyframes slide{0%,10%{transform:translateX(0)}50%,60%{transform:translateX(var(--d,60px))}100%{transform:translateX(0)}}@keyframes blink{0%,45%{opacity:1}50%,95%{opacity:.2}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes swing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.sp{animation:spin 9s linear infinite;transform-box:fill-box;transform-origin:center}.sp.b{animation-direction:reverse}.bl{animation:blink 2.4s infinite}
+#tests{background:var(--pet)}
+.dots{display:grid;gap:26px;margin-top:38px}.dots li{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}.dots b{font:800 38px/1 var(--disp);color:var(--brass);display:block}.dots span{color:var(--soft);font-size:16px}
+.dots div{display:flex;flex-wrap:wrap;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb39f 0 14%,var(--red) 42%)}
+@media(max-width:700px){.dots li{grid-template-columns:minmax(0,1fr);gap:10px}.dots i{width:10px;height:10px}.dots div{gap:4px}}
+#skills{background:var(--blush)}
+.cab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:38px;background:var(--pet);padding:16px;border-radius:26px}.cab div{background:var(--paper);border-radius:14px;padding:22px 22px 26px;position:relative}.cab div::before{content:"";display:block;width:54px;height:12px;border-radius:9px;background:var(--brass);box-shadow:0 4px 0 #a97c33;margin-bottom:20px}.cab p{margin-top:8px;font-size:16px}
+@media(max-width:900px){.cab{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cab{grid-template-columns:minmax(0,1fr);padding:10px}}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:64px}.road li{border-top:10px solid var(--pet);padding-top:18px;position:relative}.road li::before{content:"";position:absolute;top:-18px;left:0;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb39f 0 14%,var(--red) 42%);border:3px solid var(--blush)}.road small{font-size:15px;color:var(--soft);display:block;margin-bottom:4px}.road p{margin-top:8px;font-size:16px}
+@media(max-width:800px){.road{grid-template-columns:minmax(0,1fr)}}
+#contact{background:var(--red);color:#1f0701;padding-bottom:70px}#contact h2{font-size:clamp(36px,5.4vw,68px)}#contact .lead{color:#1f0701}
+.reach{margin-top:28px;display:grid;gap:4px}.reach li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;border-bottom:2px solid #1f070140;padding:8px 0;font:700 clamp(17px,2vw,22px) var(--disp)}.reach .btn{min-height:44px;font-size:15px}.reach span{overflow-wrap:anywhere}
+#bowl{width:100%;height:auto;display:block;overflow:visible}#landed{text-align:center;margin:14px auto 0;font-weight:600;min-height:3.2em}
+footer{background:var(--deep);color:#b7d0d4;padding:24px max(5vw,16px);font-size:15px;position:relative;z-index:4}footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+dialog{border:0;border-radius:26px;padding:clamp(22px,4vw,40px);width:min(720px,calc(100vw - 28px));max-height:calc(100vh - 28px);background:var(--paper);color:var(--ink)}dialog::backdrop{background:#072a32cc}dialog .facts{gap:12px;margin-top:20px}
 </style>
+<link rel="stylesheet" href="assets/marble.css">
 </head>
 <body>
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="mark" href="#top"><i>MS</i>Michal Sprung</a>
-    <div class="navlinks"><a href="#path">Experience</a><a href="#work">Work</a><a href="#more">Projects</a><a href="#toolbox">Skills</a><a href="#contact">Contact</a></div>
-    <button class="iconbtn" id="themebtn" aria-label="Toggle colour theme" title="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-intro">
-        <a class="nowpill" href="#path" style="text-decoration:none;color:inherit"><b></b>Nebius × KamaTech Ultra Code bootcamp · AIRCC GPU platform ↓</a>
-        <div class="hero-id"><figure class="me" id="me" hidden><img src="img/me.webp" alt="Michal Sprung"></figure><h1>Michal Sprung<span>Software engineer: backend systems &amp; AI.</span></h1></div>
-        <p class="lede">I just finished the <strong>Nebius × KamaTech Ultra Code bootcamp</strong>, where our team built a platform that shows where a shared GPU cluster loses capacity, from 143K+ real job records. I build software you can <strong>watch working</strong>: a real-time game server on Kubernetes, a .NET API with caching, auth and rate limiting, and LLM agents that stop and ask a human before acting. Behind all of it: layered code, automated tests and CI.</p>
-        <div class="roles"><b>Open to</b><span class="pri">Software Engineer</span><span class="pri">Backend Engineer</span><span class="pri">AI Engineer</span><span class="pri">GenAI Engineer</span><span class="sec">ML Engineer</span><span class="sec">Data Scientist</span><span class="sec">Full-stack</span></div>
-        <div class="cta">
-          <a class="btn primary" href="#path">The Nebius project ↓</a>
-          <a class="btn" href="#work">See the work ↓</a>
-          <a class="btn" href="https://github.com/michal329" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-      <aside class="reel-block" aria-label="Project reel">
-        <div class="reel-head"><span class="label">Project reel</span><span class="reel-hint">3 short films · pick one</span></div>
-        <div class="reel" id="reel">
-          <div class="reel-tabs" role="tablist" aria-label="Project reel">
-            <button role="tab" aria-selected="true" data-v="agent">Research agent</button>
-            <button role="tab" aria-selected="false" data-v="aircc">AIRCC platform</button>
-            <button role="tab" aria-selected="false" data-v="chess">Chess engine</button>
-          </div>
-          <video id="reelvid" src="media/agent-hitl.mp4" poster="media/agent-poster.jpg" muted autoplay loop playsinline preload="metadata"></video>
-        </div>
-        <p class="reel-cap"><span id="reelcap">Motion walkthrough of the human-in-the-loop flow: search → pause → review → resume.</span> <a href="#agent" id="reellink">Read the case study ↓</a></p>
-      </aside>
-    </div>
+<nav aria-label="Main"><div><a class="me" href="#top">Michal Sprung</a><span id="navlinks"><a href="#cluster">Nebius</a><a href="#agent">Research Agent</a><a href="#trip">Trip Agent</a><a href="#chess">Chess</a><a href="#shop">.NET</a><a href="#projects">More</a><a href="#contact">Contact</a><button type="button" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path class="on" d="M16.5 9q2.4 3 0 6M19 6.5q4.600 5.500 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span><button class="btn" id="brief-open" aria-label="30-second version"><span class="long">30-second version</span><span class="short">30 sec</span></button><button class="btn" id="menubtn" aria-expanded="false" aria-controls="navlinks">Menu</button></div></nav>
+<div id="world">
+<svg id="track" aria-hidden="true"></svg>
+<header class="hero" id="top"><div class="in">
+<div>
+<p class="role">AI and software engineer, Jerusalem</p>
+<h1>I’m Michal. I build AI you can watch working.</h1>
+<p>Most recently AI &amp; Data Intern at Nebius.</p>
+<div class="route" id="route" role="group" aria-label="One marble, five stops"></div>
+<div class="links"><a class="btn go" href="#cluster">Follow the marble</a><a class="btn" href="Michal_Sprung_CV.pdf" target="_blank">Read my CV</a></div>
+<p class="count" id="count" hidden>You are marble no. <b id="jobid"></b></p>
 </div>
-</header>
+<svg id="machine" viewBox="0 0 760 650" role="img" aria-label="A brass marble machine. A wheel lifts marbles to the top; they roll down past a model and a human check to a result bell, and go round again."></svg>
+</div></header>
 
-<main>
-<section id="path" style="background:var(--sunk)">
-  <div class="wrap">
-    <div class="sec-head"><span class="label">Experience</span><div><h2>Nebius × KamaTech Ultra Code bootcamp.</h2><p>An industry project for AIRCC, run with Nebius: from raw scheduler data to recommendations for a real GPU cluster.</p></div></div>
-    <div class="exp featured">
-      <div class="exp-top"><div><span class="kicker">INDUSTRY PROJECT · AUG – NOV 2026</span><h3>GPU Compute Efficiency Platform</h3><p class="org">Nebius × KamaTech Ultra Code Bootcamp, for AIRCC (AI Research &amp; Computing Center) · Team of 4</p></div><a class="btn primary" href="#aircc">See the project ↓</a></div>
-      <p>GPUs are AIRCC's most expensive resource, yet much of the time they sat idle while other jobs waited in the queue. Selected for the industry project phase, our team of four researched the cluster's Slurm accounting data, built dashboards and advice models, and delivered findings and scheduling proposals to AIRCC and Nebius.</p>
-      <div class="stats">
-        <div class="stat"><b>143K+</b><span>GPU job attempts analysed, July–September 2026</span></div>
-        <div class="stat"><b>5</b><span>Grafana dashboards on PostgreSQL, with a replay of any past period</span></div>
-        <div class="stat"><b>3</b><span>advice models: runtime, wait time, memory</span></div>
-        <div class="stat"><b>96%</b><span>of completed jobs fit the runtime model's limits, a third shorter than requested</span></div>
-        <div class="stat"><b>99.5%</b><span>of 39.6K timeout GPU-hours saved by one checkpoint before the limit</span></div>
-      </div>
-      <p class="exp-sub">MY PART</p>
-      <ul>
-        <li><b>Runtime model, end to end:</b> quantile gradient boosting (scikit-learn), retrained weekly, that suggests time limits a third shorter than requested while 96% of completed jobs in a held-out month still finish inside them, with its own PostgreSQL table and Grafana dashboard.</li>
-        <li><b>Failures and timeouts:</b> non-completed runs held 46.7% of August's GPU-hours, 91% of it in runs of 6 hours or more; showed that one checkpoint on Slurm's pre-limit signal would save 99.5% of the timeout GPU-hours.</li>
-        <li><b>Shared data loader:</b> data-quality checks in the loader every analysis reads from, working through pull requests and code review.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+<section class="stop r dark" id="cluster"><div class="in duo">
+<div>
+<span class="anchor" id="path"></span><span class="anchor" id="aircc"></span>
+<p class="job-title">AI &amp; Data Intern, Nebius <small>August – November 2026</small></p>
+<h2>Finding the GPU time nobody was using</h2>
+<p class="lead">AIRCC’s shared GPU cluster kept people waiting while reserved GPUs sat idle. Our team of four found out why. I built the model that fixes the time limits.</p>
+<div class="big"><div><b>143K+</b>real GPU jobs analysed by the team</div><div><b>⅓</b>shorter time limits from my model</div><div><b>96%</b>of completed jobs still finish in time</div></div>
+<details><summary>What I did there</summary><ul class="facts">
+<li><b>The runtime model, end to end.</b> Quantile gradient boosting in scikit-learn, retrained weekly, tested on a month it never saw, with its own PostgreSQL table and Grafana dashboard.</li>
+<li><b>Failure and timeout analysis.</b> In simulation, one checkpoint before the time limit saves 99.5% of the GPU time lost to timeouts. It became a proposal to AIRCC and Nebius.</li>
+<li><b>Team engineering.</b> Pull requests, code review and a shared data loader.</li>
+</ul><p class="with">Python, pandas, scikit-learn, PostgreSQL, Grafana, Docker, Slurm. A working prototype on exported job records, not connected to the live cluster.</p></details>
+</div>
+<div class="rig lim">
+<h3>Try it: how long should this job reserve a GPU?</h3>
+<label for="limit"><span>You ask for</span><output id="limit-o" for="limit">14 hours</output></label>
+<input type="range" id="limit" min="2" max="24" value="14" step="1">
+<div class="rows">
+<div class="row"><span>The job really runs<em id="t-run" style="font-style:normal">5.2 h</em></span><div class="bar"><i id="b-run" style="background:var(--pet)"></i></div></div>
+<div class="row"><span>Your limit blocks the GPU for<em id="t-lim" style="font-style:normal"></em></span><div class="bar"><i id="b-lim" style="background:var(--brass)"></i></div></div>
+<div class="row"><span>The model suggests<em id="t-sug" style="font-style:normal"></em></span><div class="bar"><i id="b-sug" style="background:var(--red)"></i><i id="b-free" style="background:repeating-linear-gradient(115deg,#0b3a4433 0 8px,#0000 8px 16px)"></i></div></div>
+</div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+<details><summary>The rule behind it</summary><pre><code>def suggest(pred_p90_sec, limit_sec):
+    return np.minimum(limit_sec,
+        np.maximum(MIN_SUGGEST_SEC, round_up(pred_p90_sec)))</code></pre></details>
+<p class="note">One made-up job, using my model’s real rule.</p>
+</div></div>
+<div class="in arcade"><div id="rig" aria-label="Beat the cluster, a scheduling game">
+<div><h3>Beat the real cluster</h3><p style="margin-top:10px">It kept 42.7% of its GPU time busy. You have 40 seconds.</p>
+<div id="gauge"><b id="util">0%</b><span>GPUs busy</span></div><div class="meter"><i id="utilbar"></i><span></span><em>real: 42.7%</em></div>
+<p id="rigmsg">Drop waiting jobs into nodes that have enough empty sockets.</p>
+<div class="rig-btns"><button type="button" class="btn go" id="play">Play</button><button type="button" class="btn" id="share" hidden>Share score</button></div></div>
+<div><div id="nodes"></div><p class="wait">Waiting jobs</p><div id="queue"></div></div>
+</div></div></section>
 
-<section id="work" style="padding-top:24px">
-  <div class="wrap">
-    <div class="sec-head"><span class="label">Selected work</span><div><h2>Three systems, shown working.</h2><p>Each case shows the product, my part in it, and real code from the repository.</p></div></div>
-
-    <!-- AIRCC -->
-    <article class="case" id="aircc">
-      <div class="media">
-        <figure class="frame">
-          <video id="airccvid" src="media/aircc-pipeline.mp4" poster="media/aircc-poster.jpg" controls playsinline preload="none"></video>
-          <figcaption><span>Concept animation (36 s) of our first design, with live ingest and alerts; the delivered prototype works on exported job records instead. All values are synthetic.</span><span class="vctl" data-for="airccvid"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="0.75" aria-pressed="false">0.75×</button></span></figcaption>
-        </figure>
-        <div class="dash" aria-label="Demo dashboard with synthetic data">
-          <div class="dash-head"><span><b>Fleet monitor</b> · last 60 min</span><span class="demo-tag">Concept demo · synthetic data</span></div>
-          <div class="dash-kpis">
-            <div><span>Fleet GPU utilisation</span><b id="k-util">—</b></div>
-            <div><span>Idle GPUs now</span><b id="k-idle">—</b></div>
-            <div><span>Open findings</span><b id="k-find">—</b></div>
-          </div>
-          <svg id="spark" viewBox="0 0 520 120" preserveAspectRatio="none" role="img" aria-label="Synthetic fleet GPU utilisation over the last hour"></svg>
-          <ul id="feed" class="feed" aria-live="polite"></ul>
-        </div>
-      </div>
-      <div>
-        <span class="label">For AIRCC · Nebius × KamaTech industry project</span>
-        <h3 style="margin-top:10px">Compute Efficiency Platform</h3>
-        <div class="meta"><span class="badge">Bootcamp project · Aug–Nov 2026</span><span>Data · ML · backend</span><span>Team of 4</span></div>
-        <p class="summary">AIRCC (AI Research &amp; Computing Center) runs a shared GPU cluster. GPUs are its most expensive resource, yet much of the time they sat idle while other jobs waited in the queue, and nobody had one view of where the capacity was going. As a team of four we took it from raw scheduler data to recommendations: we researched <b>143K+ GPU job attempts</b> from Slurm accounting exports in three cycles, built <b>five Grafana dashboards</b> on PostgreSQL and <b>three advice models</b>, and delivered findings and two scheduling proposals to AIRCC and Nebius. It is a working prototype on July–September 2026 job records, not yet connected to the live cluster.</p>
-        <div class="tabs" role="tablist" data-group="aircc">
-          <button role="tab" aria-selected="true" data-tab="aircc-pipe">Platform</button>
-          <button role="tab" aria-selected="false" data-tab="aircc-res">Results</button>
-          <button role="tab" aria-selected="false" data-tab="aircc-role">My part</button>
-          <button role="tab" aria-selected="false" data-tab="aircc-code">Code</button>
-        </div>
-        <div class="panel" id="aircc-pipe">
-          <ol class="pipe">
-            <li><i>1</i><div><b>Load</b><span>One shared loader cleans the exported Slurm accounting dumps: resource strings, memory units, node ranges, job states, timestamps and sandbox jobs.</span></div></li>
-            <li><i>2</i><div><b>Analyse</b><span>Three research cycles of reproducible case scripts (who waits and why, where idle GPU time sits, why jobs fail or time out), each written up with its confidence level and checked on other months.</span></div></li>
-            <li><i>3</i><div><b>Advise</b><span>Three models that learn from past jobs: suggested time limits, a wait-time forecast and a memory right-sizer. They only advise; they never change a request.</span></div></li>
-            <li><i>4</i><div><b>Store</b><span>Each step writes CSVs that a COPY-based loader puts into PostgreSQL.</span></div></li>
-            <li><i>5</i><div><b>Visualise</b><span>Five Grafana dashboards generated from code (Wait Time, GPU Utilization, Requests above one GPU's share, Wait Forecast, Suggested Time Limits), with a replay of any past period.</span></div></li>
-            <li><i>6</i><div><b>Propose</b><span>Two proposals for AIRCC and Nebius: cap CPU and memory per GPU, and warn jobs before their time limit so they can checkpoint.</span></div></li>
-          </ol>
-        </div>
-        <div class="panel" id="aircc-res" hidden>
-          <ul>
-            <li><b>Utilisation.</b> GPU-hour-weighted utilisation was <b>42.7%</b> across 92K runs with telemetry. Removing short or 30–60-minute jobs moves it by less than 0.1 points, so job length is not the lever.</li>
-            <li><b>Where the idle hours are.</b> Runs that did not complete hold 49% of the idle GPU-hours, and 10.5% of runs (long single-GPU and multi-GPU jobs) hold 77% of all GPU-hours.</li>
-            <li><b>Wait time.</b> Measured from submit, waits were overstated: <b>44%</b> of that time came before the job was even eligible to run. The account's quota and the user's own queue drive the wait; the shape of the request explains at most 2%.</li>
-            <li><b>Stranded GPUs.</b> 9.7% of runs ask for more CPU or memory than one GPU's share of a node, leaving <b>9,523 GPU-hours</b> idle while a 1-GPU job waited. Proposal: cap CPU and memory per GPU, with an exception path that counts the extra against the account's quota.</li>
-            <li><b>Time limits.</b> 62,644 GPU-hours (16% of the fleet) ended at the time limit. Proposal: warn and signal a checkpoint before the limit.</li>
-            <li><b>Models.</b> Suggested time limits a third shorter with 96% of completed jobs still finishing inside them; a wait forecast (LightGBM) whose typical estimate is clearly closer to reality than a rule of thumb; and a memory right-sizer that, in a short test, freed a large share of requested memory while almost all runs stayed within it.</li>
-            <li><b>How we worked.</b> One question per case script, every finding written up with its confidence level and checked on other months, and every model tested on days it never saw. The models only advise; they never change a request.</li>
-          </ul>
-        </div>
-        <div class="panel" id="aircc-role" hidden>
-          <ul>
-            <li><b>Runtime model, end to end.</b> Quantile gradient boosting (scikit-learn), tuned, with a safety margin calibrated on the last 14 days. Trained on July–August and tested on September, it suggests limits a third shorter than requested while <b>96% of completed jobs</b> still finish inside them; with weekly retraining every week stays between 86% and 96%. I also added its PostgreSQL table, its load step and the Suggested Time Limits dashboard.</li>
-            <li><b>Failed and cancelled jobs.</b> In August, non-completed jobs held <b>46.7% of allocated GPU-hours</b>, 91% of it in runs of 6 hours or more, so how much is truly lost depends on checkpointing. One system event killed 60 jobs on 20 nodes within 3 minutes (6,010 GPU-hours), and exit code <span class="mono">0:53</span>, reported as "cancelled before start", turned out to be a signal on jobs that did start.</li>
-            <li><b>Timeouts.</b> Validated the ~40K timeout GPU-hours and simulated fixes: one checkpoint on Slurm's pre-limit signal would save <b>99.5%</b> of them, and per-user suggested limits would cut reserved walltime by 47%.</li>
-            <li><b>Shared loader.</b> Sandbox-job exclusion, GPU-telemetry flags and coverage checks in the loader every analysis reads from.</li>
-            <li><b>First dashboards.</b> Built the first Grafana + PostgreSQL version of the dashboards, with a replay clock; the team later rewrote them in the project's final structure.</li>
-            <li><b>Team.</b> Four people, one pull-request and code-review workflow, findings reported to AIRCC and Nebius.</li>
-          </ul>
-        </div>
-        <div class="panel" id="aircc-code" hidden>
-          <div class="code"><div class="code-head"><span>app/logic/prediction/runtime_prediction.py · fit() and suggest()</span><button data-copy>Copy</button></div>
-<pre><code class="language-python">def fit(train: pd.DataFrame, q: float, features: list[str] = FEATURES, params: dict | None = None
-        ) -&gt; HistGradientBoostingRegressor:
-    """Quantile model on log runtime. Reads train[features]; predict with the same column list."""
-    params = {**PARAMS, **(params or {})}
-    categorical = [features.index("tier_code")] if "tier_code" in features else None
-    model = HistGradientBoostingRegressor(loss="quantile", quantile=q, categorical_features=categorical,
-                                          random_state=0, **params)
-    return model.fit(train[features], train["log_run"])
-
-
-def suggest(pred_p90_sec: pd.Series, limit_sec: pd.Series) -&gt; pd.Series:
-    return np.minimum(limit_sec, np.maximum(MIN_SUGGEST_SEC, round_up(pred_p90_sec)))</code></pre>
-          <p class="why">One quantile model per target on log runtime. The suggestion is the p90 prediction rounded up to a step a user would type, never below 15 minutes and never above the original request, so it is advice, not a cut.</p></div>
-        </div>
-        <div class="stack"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>PostgreSQL</span><span>Grafana</span><span>SQLAlchemy</span><span>Docker</span><span>Slurm</span></div>
-      </div>
-    </article>
-
-    <!-- Chess -->
-    <article class="case flip" id="chess">
-      <div class="media">
-        <figure class="frame">
-          <div class="vwrap"><video id="kfvid" src="media/kfchess-engine.mp4" poster="media/kfchess-poster.jpg" muted loop playsinline autoplay preload="metadata" style="aspect-ratio:800/860"></video><div class="capbar"><span id="kfcap"></span></div></div>
-          <figcaption><span>Real engine footage: my <span class="mono">GameEngine</span> and <span class="mono">BoardRenderer</span>, driven by a script and recorded frame by frame</span></figcaption>
-        </figure>
-      </div>
-      <div>
-        <span class="label">Real-time systems · game engine</span>
-        <h3 style="margin-top:10px">Kung Fu Chess</h3>
-        <div class="meta"><span class="badge">Client–server</span><span>Python · asyncio · websockets · Docker · Kubernetes</span></div>
-        <p class="summary">Chess with the turns removed. Both players move whenever they like, pieces take visible travel time, every arrival triggers a cooldown, and a piece can <b>jump</b> to dodge. An attacker that lands on an airborne piece is destroyed instead.</p>
-        <div class="tabs" role="tablist" data-group="chess">
-          <button role="tab" aria-selected="true" data-tab="chess-play">Play it</button>
-          <button role="tab" aria-selected="false" data-tab="chess-arch">Architecture</button>
-          <button role="tab" aria-selected="false" data-tab="chess-code">Code</button>
-        </div>
-        <div class="panel" id="chess-play">
-          <div class="kf">
-            <div id="board" aria-label="Playable Kung Fu Chess board"></div>
-            <div class="kf-side">
-              <div id="kfstatus">You play White. Black moves on its own.</div>
-              <div class="rule"><i>1</i><span><b>No turns.</b> Click a white piece, then a highlighted square.</span></div>
-              <div class="rule"><i>2</i><span><b>Travel time.</b> Pieces fly square by square, so you can dodge.</span></div>
-              <div class="rule"><i>3</i><span><b>Jump.</b> Click a selected piece again. An attacker landing on it mid-air dies.</span></div>
-              <div class="rule"><i>4</i><span><b>Win</b> by capturing the king.</span></div>
-              <button class="btn" id="kfreset" style="justify-self:start">Restart</button>
-            </div>
-          </div>
-          <p style="font-size:13px;color:var(--mute);margin-top:12px">A compact JavaScript port of the rules for the browser, using the project's real sprite art. The original engine is Python.</p>
-        </div>
-        <div class="panel" id="chess-arch" hidden>
-          <ul>
-            <li><b>Stateless engine.</b> <span class="mono">GameEngine</span> takes an explicit <span class="mono">GameState</span> on every call and keeps no game state on <span class="mono">self</span>, so the same engine runs offline tests and the server.</li>
-            <li><b>Registry-dispatched piece rules</b> (<span class="mono">dict[kind → rule_fn]</span>) instead of if/elif chains. Value-object model: <span class="mono">Position</span>, <span class="mono">Piece</span>, <span class="mono">Board</span>.</li>
-            <li><b>Observer events.</b> Rendering, move history and the server's network bridge all subscribe to the engine. None of them is referenced by it.</li>
-            <li><b>A deterministic test DSL</b> (<span class="mono">Board:</span> / <span class="mono">Commands:</span> with <span class="mono">wait &lt;ms&gt;</span>) replays real-time scenarios exactly, without sleeping.</li>
-            <li><b>Multiplayer server.</b> An asyncio websocket server that owns the game state: login with salted PBKDF2 hashing, rooms, ±100 ELO matchmaking and a SQLite user store, plus a written design for scaling to 100M users (sharded game servers, NATS, Redis, PostgreSQL).</li>
-            <li><b>Runs on Kubernetes.</b> A Deployment, a Service and a PersistentVolumeClaim, kept at one replica on purpose because games live in memory. A CI job deploys it to a kind cluster, deletes the pod and checks that accounts survive the restart; all 291 tests run in GitHub Actions.</li>
-            <li>Synthesised from three independent implementations, keeping the strongest design decision from each.</li>
-          </ul>
-        </div>
-        <div class="panel" id="chess-code" hidden>
-          <div class="code"><div class="code-head"><span>kfchess/engine/game_engine.py · _resolve_due_move()</span><button data-copy>Copy</button></div>
-<pre><code class="language-python">vacated = {pm.from_pos for pm in state.pending}
-effective_board = _VacatedOriginsView(state.board, vacated)
-
-# Anything at rest on the route stops the mover one square short.
-stop_pos = self._collision_resolver.stop_before_block(pending_move, effective_board)
-if stop_pos is not None:
-    if stop_pos != pending_move.from_pos:
-        state.board.move(pending_move.from_pos, stop_pos)
-        self._set_cooldown(state, stop_pos)
-        self._notify(MoveCompletedEvent(...))
-    return
-
-# Landing on an airborne enemy: the jump wins, the attacker is removed.
-defender = self._collision_resolver.airborne_defender(
-    pending_move.to_pos, pending_move.piece.color, state.airborne)
-if defender is not None:
-    state.board.set(pending_move.from_pos, None)
-    self._notify(AirborneCaptureEvent(defender=defender.piece,
-                                      pos=defender.pos,
-                                      attacker=pending_move.piece))
-    return</code></pre>
-          <p class="why">Nothing is reserved when a move is queued. Collisions are decided by what is actually at rest at the moment of arrival, which keeps the rules uniform and testable.</p></div>
-        </div>
-        <div class="stack"><span>Python</span><span>pygame</span><span>asyncio</span><span>websockets</span><span>SQLite</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span><span>Observer</span><span>SOLID</span><span>pytest</span></div>
-        <div class="links"><a class="livebtn" href="demos/chess/" target="_blank" rel="noopener"><i></i>Play full screen ↗</a><a href="https://github.com/michal329/KungFuChess" target="_blank" rel="noopener">Repository ↗</a></div>
-      </div>
-    </article>
-
-    <!-- Agent -->
-    <article class="case" id="agent">
-      <div class="media">
-        <figure class="frame">
-          <video src="media/agent-hitl.mp4" poster="media/agent-poster.jpg" controls playsinline preload="none" id="agentvid"></video>
-          <figcaption><span>Motion walkthrough recreating the app's real flow; sources shown are illustrative</span><span class="vctl" data-for="agentvid"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="0.75" aria-pressed="false">0.75×</button></span></figcaption>
-        </figure>
-        <div class="code" style="margin-top:14px"><div class="code-head"><span>agents/info_agent.py</span><button data-copy>Copy</button></div>
-<pre><code class="language-python">llm = ChatGroq(
-    model=settings.GROQ_MODEL,
-    temperature=0.2,
-    model_kwargs={"parallel_tool_calls": False},  # never search + approve in one turn
-)
-
-agent = create_agent(
+<section class="stop l" id="agent"><div class="in duo">
+<div>
+<h2>Second stop: an agent that waits for a person</h2>
+<p class="lead">My research agent searches the web, then pauses itself. Nothing gets written until someone approves the sources. That someone is you.</p>
+<details><summary>How it works</summary><ul class="facts">
+<li><b>The pause is in the code, not the prompt.</b> LangChain’s human-in-the-loop middleware interrupts the LangGraph run every time, and parallel tool calls are off, so the model can’t approve itself.</li>
+<li><b>Approval edits the paused call.</b> The run resumes carrying only the sources the reviewer kept.</li>
+<li><b>Rejection is useful.</b> The reviewer’s notes go back to the model and it searches again.</li>
+<li><b>Tested without an LLM.</b> 22 pytest tests mock the model, state and tools, and run in CI next to a Docker health check.</li>
+</ul>
+<p class="with">Python, LangChain, LangGraph, Groq, Tavily, Streamlit, Docker, GitHub Actions.</p></details>
+<div class="links"><a class="btn" href="https://github.com/michal329/LangChain_HITL_Research_Agent" target="_blank" rel="noopener">Read the code</a><a class="btn" href="demos/agent/" target="_blank">Try the full flow</a></div>
+</div>
+<div class="rig" id="gate-rig">
+<h3 id="gate-h">Your marble is waiting for approval</h3>
+<div class="src" id="src"></div>
+<div class="act"><button class="btn go" id="approve">Approve and open the gate</button><button class="btn" id="reject">Reject, search again</button></div>
+<div class="log" id="log" aria-live="polite"></div>
+<details><summary>The lines that make it stop</summary><pre><code>agent = create_agent(
     model=llm,
     tools=[search, approve],
     system_prompt=system_prompt,
-    middleware=[HumanInTheLoopMiddleware(interrupt_on={"approve": True})],
+    middleware=[HumanInTheLoopMiddleware(
+        interrupt_on={"approve": True})],
     checkpointer=MemorySaver(),
-)</code></pre>
-        <p class="why">The checkpoint lives in the graph, not in the prompt. The <span class="mono">approve</span> tool always interrupts, and parallel tool calls are off, so the model can't self-approve its own search results.</p></div>
-      </div>
-      <div>
-        <span class="label">Generative AI · agents</span>
-        <h3 style="margin-top:10px">LangChain HITL Research Agent</h3>
-        <div class="meta"><span class="badge amber">Human-in-the-loop</span><span>LangGraph · Groq · Tavily · Streamlit</span></div>
-        <p class="summary">An autonomous research assistant that searches the web, groups what it finds, then <b>pauses its own graph</b> until a person approves the sources. Only then does it write the report. Reviewers can approve a subset, or reject with feedback that sends the agent back to search.</p>
-        <div class="tabs" role="tablist" data-group="agent">
-          <button role="tab" aria-selected="true" data-tab="agent-how">How it works</button>
-          <button role="tab" aria-selected="false" data-tab="agent-code">Resume protocol</button>
-        </div>
-        <div class="panel" id="agent-how">
-          <ul>
-            <li><b>Search.</b> The agent calls Tavily, and results are cached in a thread-safe source service.</li>
-            <li><b>Interrupt.</b> The agent proposes sources through the <span class="mono">approve</span> tool, and middleware halts the LangGraph run.</li>
-            <li><b>Review board.</b> A Streamlit panel lets the reviewer filter, check or uncheck sources, then approve (4/5) or reject with notes.</li>
-            <li><b>Resume.</b> An <i>Edit</i> command rewrites the paused tool call so it carries only the approved sources. A <i>Reject</i> command returns the feedback to the model.</li>
-            <li>Clean service architecture (UI ↔ services ↔ tools) and 22 mocked pytest tests, run in GitHub Actions CI together with a Docker build and health check.</li>
-          </ul>
-        </div>
-        <div class="panel" id="agent-code" hidden>
-          <div class="code"><div class="code-head"><span>services/approval_service.py</span><button data-copy>Copy</button></div>
-<pre><code class="language-python">def build_approval_command(selected_sources) -&gt; Command:
-    """Resume the paused graph with only the sources the human kept."""
-    decision = {
-        "type": "edit",
-        "edited_action": {
-            "name": "approve",
-            "args": {"sources": format_approved_sources(selected_sources)},
-        },
-    }
-    return Command(resume={"decisions": [decision]})
+)</code></pre></details>
+<p class="note">A small replay of the real flow with sample sources. The full app runs in Streamlit.</p>
+</div></div></section>
+
+<section class="stop r dark" id="trip"><div class="in duo">
+<div>
+<h2>Third stop: one agent, built twice</h2>
+<p class="lead">A travel-planning agent. First I wrote every part of its harness by hand on the raw Claude API. Then I rebuilt it on the Claude Agent SDK, to see exactly what the SDK does for you.</p>
+<div class="big"><div><b>9/9</b>scenario checks passed by the SDK version</div><div><b>83%</b>of prompt tokens read from cache</div></div>
+<details><summary>How it works</summary><ul class="facts">
+<li><b>Six tools of its own.</b> It reads listing pages, checks distances on a real map, and keeps a shortlist and a memory.</li>
+<li><b>Context on a budget.</b> A 50–200 KB page comes back as at most 2,500 characters by default.</li>
+<li><b>Tested offline.</b> 44 tests with a fake client: no key, no network. The live measurements are from the SDK version; the raw API version is covered by the offline tests.</li>
+</ul><p class="with">Python, Claude API, Claude Agent SDK, prompt caching, OpenStreetMap, pytest.</p></details>
+<div class="links"><a class="btn" href="https://github.com/michal329/trip-agent" target="_blank" rel="noopener">Read the code</a></div>
+</div>
+<div class="rig">
+<h3>How much of an agent do you write yourself?</h3>
+<div class="pick"><button type="button" id="h-api">By hand</button><button type="button" id="h-sdk">Agent SDK</button></div>
+<ul class="parts" id="parts"></ul>
+<p class="sum" id="partsum" aria-live="polite"></p>
+<div class="memo"><h3>Now try to change its mind</h3>
+<div class="chips"><span>4 friends</span><span>Eilat</span><span id="budget">Under 2,000 ILS</span></div>
+<p class="bub" id="bub" aria-live="polite">I remember these. I won’t quietly overwrite them.</p>
+<div class="act"><button type="button" class="btn" id="m-ask"></button><button type="button" class="btn go" id="m-yes" hidden>Yes, change it</button><button type="button" class="btn" id="m-no" hidden>No, keep it</button></div></div>
+<p class="note">Line counts are from the repository’s report. The conversation is a small replay of its memory rule.</p>
+</div></div></section>
+
+<section class="stop l" id="chess"><div class="in duo">
+<div>
+<h2>Fourth stop: chess with the turns taken out</h2>
+<p class="lead">Both sides move whenever they like, and pieces can jump to dodge. Underneath is a real-time multiplayer server, running on Kubernetes.</p>
+<div class="big"><div><b>291</b>automated tests</div><div><b>0</b>turns</div></div>
+<details><summary>How it works</summary><ul class="facts">
+<li><b>A stateless engine.</b> Game state is passed in on every call, so the same engine runs offline tests and the live server.</li>
+<li><b>Time you can replay.</b> A small test language sets up a board, issues moves and waits exact milliseconds, without ever sleeping.</li>
+<li><b>A proper server.</b> WebSockets, login with salted hashing, rooms, and matchmaking by rating.</li>
+<li><b>It survives a crash.</b> CI deploys it to Kubernetes, deletes the pod, and checks that the accounts are still there.</li>
+</ul>
+<p class="with">Python, asyncio, websockets, pygame, SQLite, Docker, Kubernetes, GitHub Actions.</p></details>
+<div class="links"><a class="btn" href="https://github.com/michal329/KungFuChess" target="_blank" rel="noopener">Read the code</a><a class="btn" href="demos/chess/" target="_blank" rel="noopener">Play full screen</a></div>
+</div>
+<div class="rig">
+<h3 style="margin-bottom:14px">You’re white. Don’t wait your turn.</h3>
+<div id="board" role="application" aria-label="Playable Kung Fu Chess board, mouse or touch"></div>
+<div class="under"><div id="kfstatus" aria-live="off"></div><button class="btn" id="kfreset">Restart</button></div>
+<p class="note">Click a piece, then a marked square. Click a selected piece again to make it jump. Black starts when you do. This is a JavaScript port; the original engine is Python.</p>
+</div></div></section>
+
+<section class="stop r dark" id="shop"><div class="in duo">
+<div>
+<h2>Fifth stop: a .NET API that shrugs off a crash</h2>
+<p class="lead">The backend of an online shop. When its cache goes down, customers don’t notice. Pull the plug and see.</p>
+<div class="big"><div><b>47</b>xUnit tests, unit and SQL Server integration</div><div><b>30 s</b>circuit breaker when Redis fails</div></div>
+<details><summary>How it works</summary><ul class="facts">
+<li><b>Clean layers.</b> Controllers, services and repositories on .NET 9 with async EF Core.</li>
+<li><b>Locked by default.</b> JWT in an HTTP-only cookie, role-based authorization, BCrypt passwords, and rate limiting per client.</li>
+<li><b>One write clears every cached list.</b> Product keys carry a version, so a change makes the old ones unreachable.</li>
+</ul><p class="with">C#, ASP.NET Core, EF Core, SQL Server, Redis, xUnit, Angular.</p></details>
+<div class="links"><a class="btn" href="https://github.com/michal329/shopApi" target="_blank" rel="noopener">Read the code</a><a class="btn" href="demos/shop/" target="_blank">Visit the shop</a></div>
+</div>
+<div class="rig" id="shoprig">
+<h3>Pull the plug on the cache</h3>
+<svg id="flow" viewBox="0 0 440 244" role="img" aria-label="A request travels from you to the API, then to Redis or the database">
+<path d="M46 120H180M180 120C250 120 260 58 352 58M180 120C250 120 260 186 352 186" fill="none" stroke="#a97c33" stroke-width="22" stroke-linecap="round"/><path d="M46 120H180M180 120C250 120 260 58 352 58M180 120C250 120 260 186 352 186" fill="none" stroke="#0b3a44" stroke-width="14" stroke-linecap="round"/>
+<circle cx="46" cy="120" r="34" fill="#0b3a44"/><rect x="136" y="82" width="88" height="76" rx="18" fill="#0b3a44"/>
+<g id="redis"><rect x="296" y="20" width="112" height="76" rx="18" fill="#c5310f"/></g><g id="plug"><path d="M408 58h26M418 48v20" stroke="#0a2a32" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M296 160v52c0 24 112 24 112 0v-52" fill="#0b3a44"/><ellipse cx="352" cy="160" rx="56" ry="15" fill="#14525e"/>
+<g id="req"><circle r="13" fill="#0a2a32"/><circle r="11" fill="#ff4f2e"/><circle cx="-4" cy="-4" r="3" fill="#fff" opacity=".8"/></g>
+<text x="46" y="180" style="fill:#0a2a32">You</text><text x="180" y="182" style="fill:#0a2a32">API</text><text x="352" y="40">Redis</text><text x="352" y="219">SQL Server</text></svg>
+<div class="act"><button type="button" class="btn go" id="s-send">Send a request</button><button type="button" class="btn" id="s-plug">Unplug Redis</button><button type="button" class="btn" id="s-edit">Edit a product</button></div>
+<div class="log" id="shoplog" aria-live="polite"></div>
+<p class="note">A small model of the real cache service. The 30-second break is sped up to 8.</p>
+</div></div></section>
 
 
-def build_rejection_command(feedback: str) -&gt; Command:
-    """Send the reviewer's notes back; the agent searches again."""
-    return Command(resume={"decisions": [{"type": "reject", "message": feedback}]})</code></pre></div>
-        </div>
-        <div class="stack"><span>Python</span><span>LangChain</span><span>LangGraph</span><span>Groq</span><span>Tavily</span><span>Streamlit</span><span>pytest</span></div>
-        <div class="links"><a class="livebtn" href="https://claude.ai/artifact/NunsMJfhLG43n4eVp2nHX5" target="_blank" rel="noopener"><i></i>Try the live demo ↗</a><a href="https://github.com/michal329/LangChain_HITL_Research_Agent" target="_blank" rel="noopener">Repository ↗</a></div>
-      </div>
-    </article>
-  </div>
-</section>
+<section class="stop l" id="projects"><div class="in">
+<h2>The workshop: five smaller machines</h2>
+<p class="lead">Smaller builds, one idea each.</p>
+<div class="shelf" id="shelf"></div>
+</div></section>
 
-<section id="more" style="background:var(--sunk)">
-  <div class="wrap">
-    <div class="sec-head"><span class="label">More projects</span><div><h2>Backend, agents, ML and full-stack apps.</h2><p>Smaller builds, each focused on one technique. Open "View code" to read the core of each.</p></div></div>
-    <div class="grid" id="cards">
+<section class="stop r dark" id="tests"><div class="in">
+<h2>451 tests keep the machines honest</h2>
+<p class="lead">Every marble below is one automated test in my public repositories.</p>
+<ul class="dots" id="dots"></ul>
+</div></section>
 
-      <article class="card">
-        <div class="viz flow" aria-hidden="true">
-          <div><b>Controllers</b><span>REST · JWT cookie</span></div><i>→</i>
-          <div><b>Services</b><span>rules · Redis cache</span></div><i>→</i>
-          <div><b>Repositories</b><span>EF Core</span></div><i>→</i>
-          <div><b>SQL Server</b><span>database-first</span></div>
-        </div>
-        <span class="kind">Backend · .NET</span>
-        <h3>Shop API</h3>
-        <p>A layered e-commerce REST API on .NET 9 with Clean Architecture. JWT authentication in an HTTP-only cookie with deny-by-default, role-based authorization and BCrypt passwords; Redis cache-aside with version-based invalidation and a circuit breaker that falls back to the database when Redis is down; and sliding-window rate limiting per client. 47 xUnit tests (unit and SQL Server integration). An Angular storefront in a separate repo consumes it.</p>
-        <div class="stack"><span>C#</span><span>ASP.NET Core</span><span>EF Core</span><span>SQL Server</span><span>Redis</span><span>JWT</span><span>xUnit</span></div>
-        <div class="card-foot"><span class="footl"><a class="livebtn" href="demos/shop/" target="_blank" rel="noopener"><i></i>Live demo ↗</a><a href="https://github.com/michal329/shopApi" target="_blank" rel="noopener">Repository ↗</a></span><button class="linkbtn" data-code="code-shop">View code</button></div>
-        <template id="code-shop" data-file="ErrorHandlingMiddleware.cs (pattern)"><pre><code class="language-csharp">public async Task Invoke(HttpContext context)
-{
-    try { await _next(context); }
-    catch (Exception ex)
-    {
-        _logger.LogError(ex, "Unhandled exception");
-        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-        await context.Response.WriteAsJsonAsync(new { error = "Something went wrong" });
-    }
-}</code></pre></template>
-      </article>
+<section class="stop l" id="skills"><div class="in">
+<h2>What’s in the parts cabinet</h2>
+<div class="cab">
+<div><h3>LLMs and agents</h3><p>LangChain, LangGraph, LlamaIndex, Claude API and Agent SDK, MCP, RAG, embeddings, function calling, human-in-the-loop, retrieval evaluation</p></div>
+<div><h3>Machine learning and data</h3><p>scikit-learn, pandas, NumPy, PyTorch, gradient boosting, quantile regression, feature engineering, time-series validation</p></div>
+<div><h3>Computer vision</h3><p>OpenCV, MediaPipe, CNNs, ResNet, transfer learning, real-time tracking</p></div>
+<div><h3>Backend and web</h3><p>Python, FastAPI, C#, ASP.NET Core, EF Core, Node.js, Express, React, Angular, TypeScript</p></div>
+<div><h3>Data stores and dashboards</h3><p>PostgreSQL, SQL Server, Redis, SQLite, Grafana, ETL</p></div>
+<div><h3>Shipping it</h3><p>Docker, Kubernetes, GitHub Actions, pytest, xUnit, Linux, code review, SOLID, clean architecture</p></div>
+</div>
+<ul class="road">
+<li><small>2024 – 2026</small><h3>Practical Software Engineer diploma</h3><p>MAHAT, with a grade average of 97.</p></li>
+<li><small>KamaTech Extra Code</small><h3>AI specialization</h3><p>An intensive programming bootcamp, before the internship.</p></li>
+<li><small>August – November 2026</small><h3>AI &amp; Data Intern, Nebius</h3><p>GPU efficiency platform for AIRCC, in a team of four. <a href="#cluster">See it above</a>.</p></li>
+</ul>
+</div></section>
 
-      <article class="card">
-        <div class="viz term" aria-hidden="true">
-          <div class="t-u">› 4 friends, Eilat, Dec 17–20, under 2,000 ILS, near a bus stop</div>
-          <div class="t-c">→ read_page(listing_url)</div>
-          <div class="t-c">→ find_nearby(place, "bus stop")</div>
-          <div class="t-c">→ shortlist(add, reason="within budget")</div>
-          <div class="t-a">Agent: 3 places fit. Budget saved to memory.</div>
-          <div class="t-tag">example session</div>
-        </div>
-        <span class="kind">Claude Agent SDK · Messages API · context engineering</span>
-        <h3>Trip Agent: one agent, two harnesses</h3>
-        <p>A travel-planning agent built twice on purpose: a hand-written harness on the raw Messages API (loop, history, memory, context, compaction, prompt caching) and one on the Claude Agent SDK. It keeps persistent memory and a shortlist, will not silently overwrite a conflicting requirement, and cuts 50–200 KB pages down to a few thousand characters. The SDK run passes all 9 scenario checks at an 83% prompt-cache hit rate.</p>
-        <div class="stack"><span>Claude Agent SDK</span><span>Messages API</span><span>Prompt caching</span><span>OpenStreetMap</span><span>pytest</span></div>
-        <div class="card-foot"><a href="https://github.com/michal329/trip-agent" target="_blank" rel="noopener">Repository ↗</a></div>
-      </article>
+<section class="stop r" id="contact"><div class="in duo">
+<div>
+<h2>End of the line. Let’s talk.</h2>
+<p class="lead">I’m looking for a role as an AI, GenAI or ML engineer, or in software and backend work close to AI. Based in Jerusalem, and glad to work hybrid in Jerusalem or the Tel Aviv area.</p>
+<ul class="reach">
+<li><span id="mail">sprung5866769@gmail.com</span><button class="btn" data-copy="sprung5866769@gmail.com">Copy email</button></li>
+<li><span>053-4198035</span><button class="btn" data-copy="053-4198035">Copy phone</button></li>
+<li><span>WhatsApp 055-5576983</span><a class="btn" href="https://wa.me/972555576983" target="_blank" rel="noopener">Open chat</a></li>
+<li><span>LinkedIn</span><a class="btn" href="https://www.linkedin.com/in/michal-sprung-481696412/" target="_blank" rel="noopener">Open profile</a></li>
+<li><span>CV</span><a class="btn" href="Michal_Sprung_CV.pdf" target="_blank">Read the PDF</a></li>
+<li><span>github.com/michal329</span><a class="btn" href="https://github.com/michal329" target="_blank" rel="noopener">Open GitHub</a></li>
+</ul>
+</div>
+<div><svg id="bowl" viewBox="0 0 460 330" aria-hidden="true"></svg><p id="landed" aria-live="polite"></p></div>
+</div></section>
+<svg id="top-layer" aria-hidden="true"></svg>
+</div>
+<footer><div><span>© 2026 Michal Sprung</span><span>Drawn in code. No template, no images beyond the chess pieces.</span></div></footer>
 
-      <article class="card">
-        <div class="viz flow" aria-hidden="true">
-          <div><b>Markdown docs</b><span>load + chunk</span></div><i>→</i>
-          <div><b>Cohere</b><span>multilingual embeddings</span></div><i>→</i>
-          <div><b>Relevance check</b><span>retry once</span></div><i>→</i>
-          <div><b>Cohere LLM</b><span>answers from context</span></div>
-        </div>
-        <span class="kind">Retrieval-augmented generation · event-driven</span>
-        <h3>RAG with LlamaIndex</h3>
-        <p>Hebrew question answering over Markdown files, built as a LlamaIndex Workflow of typed events: validate the question, retrieve the top 5 chunks from an in-memory index, check their relevance and retry once with an expanded query, then answer only from the retrieved context. 10/10 top-1 hits in a retrieval evaluation; tests run in CI.</p>
-        <div class="stack"><span>LlamaIndex</span><span>Cohere</span><span>Gradio</span><span>pytest</span></div>
-        <div class="card-foot"><span class="footl"><a class="livebtn" href="https://claude.ai/artifact/HhaPttZhmWy6iQmCgWexk4" target="_blank" rel="noopener"><i></i>Live demo ↗</a><a href="https://github.com/michal329/Rag-with-LamaIndex" target="_blank" rel="noopener">Repository ↗</a></span><button class="linkbtn" data-code="code-rag">View code</button></div>
-        <template id="code-rag" data-file="src/main.py · RAGWorkflow.validate_results()"><pre><code class="language-python">@step
-async def validate_results(self, ctx: Context, ev: RetrievalDoneEvent) -&gt; SynthesisReadyEvent | RetrySearchEvent | StopEvent:
-    should_retry_now, reason = should_retry(ev.nodes)
-    if should_retry_now:
-        retry_count = await ctx.store.get("retry_count")
-        if retry_count &gt;= 1:
-            return StopEvent(
-                result="לא מצאתי תוצאות מספיק רלוונטיות במאגר. נסה לנסח את השאלה אחרת או הוסף מידע נוסף."
-            )
+<div class="pip" id="pip">
+<div class="pip-say" id="pipbox" role="dialog" aria-labelledby="piphead" hidden><header><span id="piphead"></span><button type="button" class="pip-x" id="pipx">Close</button></header><div id="piptext"></div><div class="pip-q" id="pipq"></div></div>
+<button type="button" class="pip-btn" id="pipbtn" aria-label="Ask Pip the pawn about Michal" aria-expanded="false" aria-controls="pipbox"><svg viewBox="0 0 62 74" aria-hidden="true"><g fill="#ffdccb" stroke="#072a32" stroke-width="3" stroke-linejoin="round"><path d="M20 38h22l7 22H13z"/><rect x="7" y="58" width="48" height="12" rx="6"/><circle cx="31" cy="23" r="19"/></g><rect x="19" y="37" width="24" height="7" rx="3.5" fill="#ff4f2e" stroke="#072a32" stroke-width="2.5"/><g class="pip-lid"><circle cx="24" cy="22" r="6" fill="#fff"/><circle cx="38" cy="22" r="6" fill="#fff"/><g id="pippupils" fill="#072a32"><circle cx="24" cy="22" r="3"/><circle cx="38" cy="22" r="3"/></g></g><path d="M27 32q4 3.4 8 0" fill="none" stroke="#072a32" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div>
 
-        await ctx.store.set("retry_count", retry_count + 1)
-        expanded_query = expand_query_for_retry(ev.query, reason)
-        return RetrySearchEvent(query=expanded_query, reason=reason)
-
-    await ctx.store.set("retrieved_nodes", ev.nodes)
-    return SynthesisReadyEvent(query=ev.query, nodes=ev.nodes)</code></pre></template>
-      </article>
-
-      <article class="card">
-        <div class="viz term" aria-hidden="true">
-          <div class="t-u">› What's the weather in Haifa tomorrow?</div>
-          <div class="t-c">→ weather-Israel__open_weather_forecast_israel()</div>
-          <div class="t-c">→ weather-Israel__enter_weather_forecast_city_israel(city="Haifa")</div>
-          <div class="t-c">→ weather-Israel__get_weather_page_content_israel()</div>
-          <div class="t-a">Claude: Here's tomorrow's forecast for Haifa…</div>
-          <div class="t-tag">example session</div>
-        </div>
-        <span class="kind">Claude · MCP · browser automation</span>
-        <h3>Multi-server MCP agent</h3>
-        <p>A Claude-powered host that discovers tools across several MCP servers and namespaces them so names never collide. It loops on tool calls until the task is done. The tool servers drive a real browser with Playwright, so one question replaces a manual click-through lookup.</p>
-        <div class="stack"><span>Anthropic API</span><span>MCP</span><span>Playwright</span><span>asyncio</span></div>
-        <div class="card-foot"><a href="https://github.com/michal329/Weather-MCP-with-Playwright" target="_blank" rel="noopener">Repository ↗</a><button class="linkbtn" data-code="code-mcp">View code</button></div>
-        <template id="code-mcp" data-file="host.py · tool namespacing"><pre><code class="language-python">for client in self.mcp_clients:
-    response = await client.session.list_tools()
-    for tool in response.tools:
-        exposed_name = f"{client.client_name}__{tool.name}"
-        if exposed_name in self.tool_clients:
-            raise RuntimeError(f"Duplicate tool name detected: {exposed_name}")
-        self.tool_clients[exposed_name] = (client, tool.name)
-        available_tools.append({
-            "name": exposed_name,
-            "description": f"[{client.client_name}] {tool.description}",
-            "input_schema": tool.inputSchema,
-        })</code></pre></template>
-      </article>
-
-      <article class="card">
-        <div class="viz"><canvas id="hand" width="480" height="300" aria-label="Animated hand-landmark HUD cycling through gestures"></canvas></div>
-        <span class="kind">Computer vision · ML</span>
-        <h3>Hybrid Gesture Mouse</h3>
-        <p>Control the cursor with your hand. MediaPipe tracks 21 landmarks, and a Random Forest classifies them into 6 postures. EMA smoothing, majority voting and confidence gating keep it stable. Input reaches the OS through Win32 calls.</p>
-        <div class="stack"><span>MediaPipe</span><span>scikit-learn</span><span>OpenCV</span><span>state machine</span></div>
-        <div class="card-foot"><a href="https://github.com/michal329/hybrid-gesture-mouse" target="_blank" rel="noopener">Repository ↗</a><button class="linkbtn" data-code="code-gesture">View code</button></div>
-        <template id="code-gesture" data-file="tracking/normalization.py"><pre><code class="language-python">coords = np.array([[lm.x, lm.y, lm.z] for lm in hand_landmarks.landmark])
-centered = coords - coords[0]                 # translation invariance: wrist at origin
-scale = np.linalg.norm(centered[9]) or 1.0    # wrist → middle-finger MCP
-return (centered / scale).flatten().tolist()  # 63-dim, scale invariant</code></pre></template>
-      </article>
-
-      <article class="card">
-        <div class="viz term" aria-hidden="true">
-          <div class="t-u">› Add a task: send the weekly report by Friday</div>
-          <div class="t-c">→ add_task(title="Send weekly report", task_type="work", end_date="2026-10-02")</div>
-          <div class="t-a">Added "Send weekly report", due Friday.</div>
-          <div class="t-tag">example session</div>
-        </div>
-        <span class="kind">Gemini · function calling</span>
-        <h3>Conversational task agent</h3>
-        <p>Task management through conversation. Gemini function calling routes each request to the right operation. The agent loop runs the tool, feeds the result back and repeats until it can answer.</p>
-        <div class="stack"><span>Google Gemini</span><span>function calling</span><span>Python</span></div>
-        <div class="card-foot"><span class="footl"><a class="livebtn" href="https://claude.ai/artifact/VZDNUSdz9ZaUQd7BEtf866" target="_blank" rel="noopener"><i></i>Live demo ↗</a><a href="https://github.com/michal329/function-calling-project" target="_blank" rel="noopener">Repository ↗</a></span><button class="linkbtn" data-code="code-fc">View code</button></div>
-        <template id="code-fc" data-file="agent_service.py · dispatch"><pre><code class="language-python">FUNCTIONS = {
-    "get_tasks": todo_service.get_tasks,
-    "add_task": todo_service.add_task,
-    "delete_task": todo_service.delete_task,
-}
-# each FunctionDeclaration carries a JSON schema the model fills in;
-# the loop executes FUNCTIONS[call.name](**call.args) and replies with the result</code></pre></template>
-      </article>
-
-      <article class="card">
-        <div class="viz"><img src="img/hadasim-map.webp" alt="Live map with blue pins for nearby students and red pins for students more than 3 km away" loading="lazy"></div>
-        <span class="kind">Full stack · maps</span>
-        <h3>School-trip tracker</h3>
-        <p>Teachers see every student on a live map. Anyone more than 3 km from the group is flagged in red, with their exact distance. The UI is fully Hebrew and right-to-left.</p>
-        <div class="stack"><span>React</span><span>Leaflet</span><span>Node / Express</span><span>MSSQL</span></div>
-        <div class="card-foot"><span class="footl"><a class="livebtn" href="demos/trip/" target="_blank" rel="noopener"><i></i>Live demo ↗</a><a href="https://github.com/michal329/hadasim-project" target="_blank" rel="noopener">Repository ↗</a></span></div>
-      </article>
-
-    </div>
-  </div>
-  <dialog id="codedlg" aria-labelledby="codedlg-title">
-    <div class="code"><div class="code-head"><span id="codedlg-title"></span><span style="display:flex;gap:6px"><button data-copy>Copy</button><button id="codedlg-close" aria-label="Close">Close</button></span></div><div id="codedlg-body"></div></div>
-  </dialog>
-</section>
-
-<section id="toolbox">
-  <div class="wrap">
-    <div class="sec-head"><span class="label">Skills &amp; tools</span><div><h2>What I work with.</h2><p>Backend and AI, on a solid software-engineering base.</p></div></div>
-    <div class="skills">
-      <div class="sk wide"><h3>Generative AI &amp; agents</h3><p>AI agents · LLM APIs · Claude API · Prompt engineering · Embeddings · RAG · LlamaIndex · MCP (Model Context Protocol) · LangChain · LangGraph · Groq · Gemini function calling · Streamlit · Gradio · Tesseract OCR</p></div>
-      <div class="sk wide"><h3>Machine learning &amp; computer vision</h3><p>Machine learning · Deep learning · Computer vision · NumPy · pandas · scikit-learn · TensorFlow · PyTorch · OpenCV · MediaPipe · Spark · Gradient boosting · Quantile regression · Feature engineering · Time-series validation · Statistical analysis</p></div>
-      <div class="sk"><h3>Programming languages</h3><p>Python · C# · C · C++ · Java · JavaScript · TypeScript · SQL · Go (learning)</p></div>
-      <div class="sk"><h3>Backend &amp; web</h3><p>ASP.NET Core · Web API · Entity Framework Core · Redis · JWT · Rate limiting · FastAPI · Node.js · Express · React · Angular · HTML5 · CSS</p></div>
-      <div class="sk"><h3>Automation &amp; integrations</h3><p>REST APIs · JSON · Webhooks · MCP tool servers · Browser automation (Playwright) · Make · n8n · Zapier · ERP (Priority)</p></div>
-      <div class="sk"><h3>Data</h3><p>PostgreSQL · SQL Server · MySQL · MongoDB · TimescaleDB · BigQuery · Dataform · Grafana · ETL · matplotlib</p></div>
-      <div class="sk"><h3>DevOps &amp; environments</h3><p>Git · GitHub · GitHub Actions · Docker · Kubernetes · AWS · Linux · Windows · macOS · SLURM</p></div>
-      <div class="sk"><h3>Engineering practice</h3><p>Algorithms · Data structures &amp; graphs · Design patterns · SOLID · Clean Architecture · Test-driven development · Real-time systems · Finite state machines · Operating systems</p></div>
-      <div class="sk"><h3>Mathematics</h3><p>Calculus · Discrete mathematics · Linear algebra · Statistics &amp; probability</p></div>
-      <div class="sk"><h3>Languages</h3><p>Hebrew (native) · English</p></div>
-    </div>
-  </div>
-</section>
-
-
-
-<section id="contact">
-  <div class="wrap">
-    <div class="contact">
-      <div><h2>Contact</h2><p><b>Looking for software engineering roles</b> in <b>backend, systems and AI</b>, including AI, GenAI and ML engineering.</p></div>
-      <div class="rows">
-        <div class="crow"><span id="email">sprung5866769@gmail.com</span><button data-copytext="sprung5866769@gmail.com">Copy</button></div>
-        <div class="crow"><span>Phone · 053-4198035</span><button data-copytext="053-4198035">Copy</button></div>
-        <div class="crow"><span>WhatsApp · 055-5576983</span><a href="https://wa.me/972555576983" target="_blank" rel="noopener">Chat ↗</a></div>
-        <div class="crow"><span>github.com/michal329</span><a href="https://github.com/michal329" target="_blank" rel="noopener">Open ↗</a></div>
-        <div class="crow" id="lirow" hidden><span>LinkedIn</span><a id="lilink" href="#" target="_blank" rel="noopener">Open ↗</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer><div class="wrap"><span>© 2026 Michal Sprung</span><span>Hand-built page · footage rendered from the projects' own code</span></div></footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<button type="button" class="letgo" id="letgo" hidden><svg viewBox="-13 -13 26 26" aria-hidden="true"></svg>Let it through</button>
+<dialog id="brief" aria-labelledby="brief-h">
+<h2 id="brief-h" style="font-size:34px">Michal Sprung, in 30 seconds</h2>
+<ul class="facts">
+<li><b>What I am:</b> an AI and software engineer in Jerusalem, looking for AI, GenAI, ML or AI-focused backend roles.</li>
+<li><b>AI &amp; Data Intern at Nebius:</b> August to November 2026, on a GPU efficiency platform for AIRCC in a team of four. My runtime model suggests time limits a third shorter, and 96% of completed jobs still finish in time.</li>
+<li><b>Agents:</b> a LangGraph research agent with human approval, a RAG workflow, an MCP host, and one agent built on both the raw Claude API and the Agent SDK.</li>
+<li><b>Engineering:</b> 451 automated tests across six projects, plus CI, Docker and Kubernetes.</li>
+<li><b>Training:</b> Practical Software Engineer diploma, average 97, and the KamaTech AI specialization.</li>
+<li><b>Languages:</b> Hebrew (native) and English.</li>
+</ul>
+<div class="links"><button class="btn go" data-copy="sprung5866769@gmail.com">Copy my email</button><a class="btn" href="Michal_Sprung_CV.pdf" target="_blank">Full CV</a><button class="btn" id="brief-close">Back to the machine</button></div>
+<p class="note">sprung5866769@gmail.com, 053-4198035</p>
+</dialog>
 <script>
-const LINKEDIN = ''; // e.g. 'https://www.linkedin.com/in/your-handle'
-if (LINKEDIN) { lirow.hidden = false; lilink.href = LINKEDIN; }
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* profile photo: shown once img/me.webp exists */
-(() => { const f = document.getElementById('me'), i = f.querySelector('img'); const ok = () => f.hidden = false; if (i.complete && i.naturalWidth) ok(); else i.addEventListener('load', ok); })();
+/* ---------- shared drawing bits ---------- */
+const gear=(x,y,r,n,fill,cls='')=>{let d='';for(let i=0;i<n*4;i++){const a=(i+.5)/(n*4)*Math.PI*2,R=i%4<2?r:r*.83;d+=(i?'L':'M')+(x+Math.cos(a)*R).toFixed(1)+' '+(y+Math.sin(a)*R).toFixed(1)}
+  return `<g class="sp ${cls}"><path d="${d}Z" fill="${fill}"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#0b3a44"/><circle cx="${x}" cy="${y}" r="${r*.2}" fill="${fill}"/><path d="M${x-r*.6} ${y}H${x+r*.6}M${x} ${y-r*.6}V${y+r*.6}" stroke="${fill}" stroke-width="${r*.13}"/></g>`};
+const ball=(x,y,r,c='#ff4f2e',x2='')=>`<g ${x2}><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.33}" cy="${y-r*.36}" r="${r*.26}" fill="#fff" opacity=".75"/></g>`;
+/* polyline with rounded corners */
+const round=(p,r)=>{let d=`M${p[0]}`;for(let i=1;i<p.length-1;i++){const[a,b,c]=[p[i-1],p[i],p[i+1]],u=(q)=>{const l=Math.hypot(q[0]-b[0],q[1]-b[1])||1,k=Math.min(r,l/2)/l;return[b[0]+(q[0]-b[0])*k,b[1]+(q[1]-b[1])*k]};d+=`L${u(a)}Q${b} ${u(c)}`}return d+`L${p.at(-1)}`};
+const chute=(d,w=22)=>`<path d="${d}" transform="translate(0 4)" fill="none" stroke="#0004" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#a97c33" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e3b465" stroke-width="${w-3}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#072a32" stroke-width="${w-9}" stroke-linejoin="round" stroke-linecap="round"/>`;
 
-/* theme toggle */
-themebtn.onclick = () => {
-  const r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  r.dataset.theme = cur === 'dark' ? 'light' : 'dark';
-};
+/* ---------- hero machine: a closed loop, lift wheel up, chutes down ---------- */
+(()=>{
+const m=$('machine'),C=[505,335],R=225,N=10,T=20000,P=T/N;
+const rails=[[505,110],[70,165],[52,235],[415,290],[440,352],[90,412],[66,482],[330,540],[505,560]];
+const d=round(rails,26),spokes=[...Array(N)].map((_,i)=>{const a=i/N*Math.PI*2;return`<path d="M0 0L${Math.cos(a)*R} ${Math.sin(a)*R}" stroke="#e3b465" stroke-width="7"/>`}).join('');
+m.innerHTML=`<circle cx="430" cy="320" r="318" fill="#14525e"/><circle cx="430" cy="320" r="250" fill="#1b6370"/>
+<path d="M0 632H760" stroke="#072a32" stroke-width="26" stroke-linecap="round"/><path d="M505 335L405 622M505 335L622 622" stroke="#072a32" stroke-width="22" stroke-linecap="round"/><path d="M70 150V622M52 620V480" stroke="#072a32" stroke-width="14"/><path d="M330 535V622M230 260V622" stroke="#072a32" stroke-width="10"/>
+${gear(655,560,66,14,'#ffdccb')}${gear(560,598,34,8,'#e3b465','b')}
+<g id="wheel" transform="translate(${C})"><circle r="${R}" fill="none" stroke="#a97c33" stroke-width="20"/><circle r="${R}" fill="none" stroke="#e3b465" stroke-width="13"/><circle r="${R*.56}" fill="none" stroke="#e3b465" stroke-width="7"/>${spokes}<circle r="40" fill="#ffdccb"/><circle r="15" fill="#0b3a44"/></g>
+<g id="cups"></g>${chute(d,30)}<path id="hp" d="${d}" fill="none"/><g id="balls"></g>
+<g><rect x="172" y="206" width="138" height="94" rx="16" fill="#072a32"/><rect x="172" y="200" width="138" height="94" rx="16" fill="#ffdccb"/><text x="241" y="258" text-anchor="middle" style="fill:#0a2a32;font-size:25px">Model</text><circle class="bl" cx="196" cy="222" r="6" fill="#ff4f2e"/><circle class="bl" style="animation-delay:-1.2s" cx="216" cy="222" r="6" fill="#0b3a44"/></g>
+<g transform="translate(238 386)"><path d="M-22 26V-34M22 26V-34" stroke="#ffdccb" stroke-width="9" stroke-linecap="round"/><g id="hgate"><rect x="-27" y="-22" width="54" height="13" rx="6" fill="#ff4f2e"/></g></g>
+<text x="118" y="128">Data in</text><text x="196" y="446">Human check</text>
+<g id="bell" style="transform-origin:128px 470px"><path d="M100 500c4-10 6-16 6-26a22 22 0 0 1 44 0c0 10 2 16 6 26z" transform="translate(0 -28)" fill="#e3b465" stroke="#a97c33" stroke-width="3"/></g><text x="166" y="478">Result</text>`;
+const hp=$('hp'),L=hp.getTotalLength(),pts=[],cs=[];
+for(let l=0;l<=L;l+=4){const p=hp.getPointAtLength(l);pts.push([p.x,p.y])}
+/* gravity feel: speed builds on every slope and resets in the bend */
+let v=0,t=0,time=[0],prev=1;for(let i=1;i<pts.length;i++){const dx=pts[i][0]-pts[i-1][0],s=Math.sign(dx)||prev;if(s!==prev)v=.8;prev=s;v=Math.min(3.4,v+.03);t+=1/Math.max(.8,v);time.push(t)}
+const railT=4*P;time.forEach((x,i)=>time[i]=x/t*railT);
+const total=T/2+railT,M=total/P;
+$('cups').innerHTML=[...Array(N)].map(()=>`<path d="M-19 -6a19 19 0 0 0 38 0z" fill="#ffdccb" stroke="#072a32" stroke-width="3"/>`).join('');
+$('balls').innerHTML=[...Array(M)].map(()=>ball(0,0,14)).join('');
+const cups=[...$('cups').children],bs=[...$('balls').children];
+const at=x=>{let a=0,b=time.length-1;while(b-a>1){const c=a+b>>1;time[c]<x?a=c:b=c}return pts[b]};
+let gateA=0,bellA=0;
+const draw=now=>{
+  $('wheel').setAttribute('transform',`translate(${C}) rotate(${-now/T*360})`);
+  cups.forEach((c,k)=>{const a=Math.PI/2-(now/T+k/N)*Math.PI*2;c.setAttribute('transform',`translate(${C[0]+Math.cos(a)*R} ${C[1]+Math.sin(a)*R+6})`)});
+  let near=0,ring=0;
+  bs.forEach((b,k)=>{const q=(now+k*P)%total;let p,c='#ff4f2e';
+    if(q<T/2){const a=Math.PI/2-q/T*Math.PI*2;p=[C[0]+Math.cos(a)*R,C[1]+Math.sin(a)*R-4];c='#ffdccb'}
+    else{p=at(q-T/2);if(p[1]<200||(p[1]<272&&p[0]<241))c='#ffdccb';if(p[1]>330&&p[1]<430&&p[0]<330&&p[0]>180)near=1;if(p[1]>470&&p[0]<150)ring=1}
+    b.setAttribute('transform',`translate(${p[0]} ${p[1]})`);b.firstChild.setAttribute('fill',c)});
+  gateA+=((near?1:0)-gateA)*.2;bellA+=(ring-bellA)*.12;
+  $('hgate').setAttribute('transform',`translate(0 ${-26*gateA})`);$('bell').setAttribute('transform',`rotate(${Math.sin(now/45)*13*bellA} 128 440)`)};
+let on=true,clock=5300,boost=0,was=0;draw(clock);
+m.style.cursor='pointer';m.addEventListener('click',()=>{boost=Math.min(9,boost+5);window.chime?.(4)});
+if(!calm){const ho=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)requestAnimationFrame(tick)});let run=0;const tick=n=>{if(!on||run===n)return;run=n;const dt=Math.min(50,n-was);was=n;clock+=dt*(1+boost);boost*=Math.exp(-dt/900);draw(clock);requestAnimationFrame(tick)};ho.observe(m)}
+})();
 
-/* syntax highlight */
-try { hljs.highlightAll(); } catch (e) {}
+/* ---------- stop 1: time limit ---------- */
+const RUN=5.2,P90=6.4,MAX=24,pc=h=>h/MAX*100+'%';
+const lim=()=>{const h=+$('limit').value,s=Math.min(h,Math.max(.25,Math.ceil(P90))),cut=h<RUN,free=h-s;
+  $('limit-o').textContent=h+' hours';$('t-lim').textContent=h+' h';$('t-sug').textContent=s+' h';$('t-run').textContent=RUN+' h';
+  $('b-run').style.width=pc(RUN);$('b-lim').style.width=pc(h);$('b-sug').style.width=pc(s);$('b-free').style.left=pc(s);$('b-free').style.width=pc(free);
+  $('verdict').textContent=cut?`Too short: the job is cut off at ${h} hours, before it finishes. The model only ever shortens, so it won’t rescue this one.`:free>0?`Ask for ${s} hours instead of ${h}. The job still finishes, and the scheduler can plan the next one ${free} ${free>1?'hours':'hour'} earlier.`:`${h} hours is already tight, so the model leaves it alone.`};
+$('limit').addEventListener('input',lim);lim();
 
-/* copy buttons */
-function copy(text, btn) {
-  const done = () => { const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => btn.textContent = o, 1400); };
-  navigator.clipboard?.writeText(text).then(done, () => { const s = getSelection(), rg = document.createRange(); rg.selectNodeContents(btn.parentElement.parentElement.querySelector('code') || email); s.removeAllRanges(); s.addRange(rg); });
+/* ---------- stop 2: approval gate ---------- */
+const SETS=[[['Survey of agent evaluation methods','Paper, matches the question'],['Vendor blog: “10 agent tricks”','Marketing, no references'],['Official framework documentation','Primary source, up to date']],[['Benchmark paper on tool-using agents','Paper, matches the question'],['Conference talk on human oversight','Practical examples, recorded talk'],['Open-source evaluation toolkit','Primary source, active repository']]];
+let round_=0,open=false,arm=0;
+const say=a=>$('log').innerHTML=a.map(x=>`<div>${x}</div>`).join('');
+const setSrc=()=>{$('src').innerHTML=SETS[round_%2].map((s,i)=>`<label><input type="checkbox" id="s${i}" ${s[1].startsWith('Marketing')?'':'checked'}><span>${s[0]}<small>${s[1]}</small></span></label>`).join('');picked()};
+const picked=()=>{const n=$('src').querySelectorAll(':checked').length;$('approve').disabled=open||!n};
+$('src').addEventListener('change',picked);
+$('approve').onclick=()=>{const n=$('src').querySelectorAll(':checked').length;open=true;picked();$('reject').disabled=true;$('src').querySelectorAll('input').forEach(i=>i.disabled=true);$('gate-h').textContent='Approved. The marble is moving.';
+  say([`<b>resume</b> decision = edit, ${n} source${n>1?'s':''} kept`,'<b>agent</b> writing the summary from approved sources only','<b>done</b> thank you for checking']);kick();window.marbles?.(26)};
+$('reject').onclick=()=>{round_++;setSrc();say(['<b>resume</b> decision = reject','<b>agent</b> searched again with your feedback','<b>interrupt</b> waiting for a person…'])};
+setSrc();say(['<b>search</b> 3 sources found and grouped','<b>approve</b> tool called by the agent','<b>interrupt</b> waiting for a person…']);
+
+/* ---------- workshop shelf ---------- */
+const G='https://github.com/michal329/',V=s=>`<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`,Bx=(x,y,w,h,f,r=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const mv=(k,x,d,dl,dur=3)=>`<g style="--d:${d}px;animation:${k} ${dur}s ${dl}s infinite ease-in-out">${x}</g>`;
+const ITEMS=[
+['Event-driven RAG','Answers Hebrew questions from a folder of notes. It checks its own retrieval and retries once before it answers. 10 of 10 on a small top-1 retrieval test.','LlamaIndex, Cohere, Gradio',[['Code','Rag-with-LamaIndex'],['Demo','demos/rag/']],
+ V(`<path d="M50 40H270L195 100V150H125V100Z" fill="#e3b465"/><path d="M50 40H270L262 47H58Z" fill="#a97c33"/><path d="M78 62H242M98 78H222" stroke="#0b3a44" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>${[90,130,170,215].map((x,i)=>ball(x,22+i%2*6,10,i==2?'#ff4f2e':'#ffdccb')).join('')}${mv('drop',ball(160,112,12),50,0)}`)],
+['Multi-server MCP agent','A Claude host that plugs into two tool servers at once. One of them drives a real browser, because the site has no API.','MCP, Claude API, Playwright',[['Code','Weather-MCP-with-Playwright']],
+ V(`${Bx(110,18,100,52,'#ffdccb',14)}<circle class="bl" cx="140" cy="44" r="8" fill="#ff4f2e"/><circle cx="180" cy="44" r="8" fill="#0b3a44"/><path d="M135 70C135 105 80 85 80 118M185 70C185 105 240 85 240 118" fill="none" stroke="#e3b465" stroke-width="9"/>${Bx(38,112,84,44,'#0b3a44',12)}${Bx(198,112,84,44,'#0b3a44',12)}${Bx(58,126,44,8,'#e3b465',4)}${Bx(218,126,44,8,'#e3b465',4)}${Bx(58,140,28,8,'#ffdccb',4)}${Bx(218,140,28,8,'#ffdccb',4)}`)],
+['Conversational task agent','Manage a to-do list by chatting, in English or Hebrew. If two tasks match, it asks instead of guessing.','Groq, FastAPI, SQLite, React',[['Code','task-agent'],['Demo','demos/tasks/']],
+ V(`${Bx(60,24,200,36,'#fff4ee',18)}<path d="M84 60L78 78L106 60Z" fill="#fff4ee"/>${Bx(82,38,110,8,'#0b3a44',4)}${[0,1,2].map(i=>Bx(70+i*66,96,50,52,i==1?'#e3b465':'#0b3a44',12)).join('')}${mv('drop',ball(161,82,10),38,0)}<path d="M82 122l9 9 16-18M214 122l9 9 16-18" fill="none" stroke="#ffdccb" stroke-width="6" stroke-linecap="round"/>`)],
+['Hybrid Gesture Mouse','Move the cursor with your hand. A trained classifier turns 21 hand points into 6 gestures.','MediaPipe, OpenCV, scikit-learn',[['Code','hybrid-gesture-mouse']],
+ V((()=>{const f=[[[160,152],[128,132],[106,110],[90,92]],[[160,152],[138,92],[132,58],[128,28]],[[160,152],[160,86],[160,48],[160,16]],[[160,152],[181,90],[188,56],[192,28]],[[160,152],[200,102],[214,78],[224,56]]];return f.map(p=>`<path d="M${p.join('L')}" fill="none" stroke="#e3b465" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`).join('')+f.map((p,k)=>p.slice(1).map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="8" fill="${i==2?'#ff4f2e':'#fff4ee'}" ${i==2?`class="bl" style="animation-delay:${-k*.45}s"`:''}/>`).join('')).join('')+'<circle cx="160" cy="152" r="11" fill="#fff4ee"/>'})())],
+['School-trip tracker','A live map for teachers, in Hebrew and right to left. Any student more than 3 km from the group turns red, with the exact distance.','React, Leaflet, Node.js, SQL Server',[['Code','hadasim-project'],['Demo','demos/trip/']],
+ V(`<path d="M0 120C60 90 90 150 150 120S260 60 320 90V170H0Z" fill="#0b3a44"/><circle cx="145" cy="88" r="66" fill="#ffdccb" opacity=".22"/><circle cx="145" cy="88" r="66" fill="none" stroke="#ffdccb" stroke-width="4" stroke-dasharray="8 9"/>${[[120,70],[160,60],[172,104],[128,112],[146,88]].map(p=>ball(p[0],p[1],9,'#fff4ee')).join('')}${mv('slide',ball(196,72,11),64,0,5)}`)]];
+$('shelf').innerHTML=ITEMS.map(([h,p,t,l,v,w])=>`<article class="">${h.startsWith('Hybrid')?v.replace('slice','meet'):v}<h3>${h}</h3><p>${p}</p><p class="t">${t}</p><div class="links">${l.map(([n,u])=>`<a href="${u.startsWith('demos')?u:G+u}" target="_blank" rel="noopener" aria-label="${n}: ${h}">${n=='Code'?'Read the code':'Open the demo'}</a>`).join('')}</div></article>`).join('');
+
+/* ---------- tests ---------- */
+$('dots').innerHTML=[[291,'Kung Fu Chess engine and server'],[47,'Shop API'],[44,'Trip Agent'],[33,'Task agent'],[22,'Research agent'],[14,'RAG workflow']].map(([n,l])=>`<li><p><b>${n}</b><span>${l}</span></p><div aria-hidden="true">${'<i></i>'.repeat(n)}</div></li>`).join('');
+
+/* ---------- bowl ---------- */
+$('bowl').innerHTML=`<ellipse cx="230" cy="318" rx="190" ry="12" fill="#0003"/><path d="M205 250h50l26 62H179z" fill="#072a32"/><path d="M40 128H420C420 214 330 262 230 262S40 214 40 128Z" fill="#0b3a44"/><path d="M52 150C66 214 140 250 230 250c40 0 78-7 110-20-100 4-200-20-250-80Z" fill="#14525e"/><ellipse cx="230" cy="128" rx="204" ry="40" fill="#a97c33"/><ellipse cx="230" cy="122" rx="204" ry="40" fill="#e3b465"/><ellipse cx="230" cy="122" rx="186" ry="30" fill="#072a32"/>`;
+
+/* ---------- the marble's faces: at each stop it becomes the thing that system handles ---------- */
+const ln='fill="none" stroke="#fff4ee" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"';
+const FACE={
+  cluster:['GPU job',`<g ${ln}><rect x="-4" y="-4" width="8" height="8" rx="1.500"/><path d="M-2 -4v-2.500M2 -4v-2.500M-2 4v2.500M2 4v2.500M-4 -2h-2.500M-4 2h-2.500M4 -2h2.500M4 2h2.500"/></g>`],
+  agent:['Needs a yes',`<path d="M-2.800 -2.600a2.900 2.900 0 1 1 4.300 2.500q-1.500 .8 -1.500 2.300" ${ln}/><circle cy="5.200" r="1.200" fill="#fff4ee"/>`],
+  yes:['Approved',`<path d="M-4.500 .3l3 3.200 6 -6.800" ${ln}/>`],
+  trip:['Message','<path d="M-4 -5h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-3.500l-3 3v-3h-1.500a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2z" fill="#fff4ee"/><path d="M-3 -2.300h6M-3 .4h3.500" stroke="#c5310f" stroke-width="1.300" stroke-linecap="round"/>'],
+  chess:['Your move','<path d="M0 -6.500a2.700 2.700 0 0 1 1.700 4.800c.2 2.300 .9 3.700 2.300 5.200h-8c1.400 -1.500 2.100 -2.900 2.300 -5.200a2.700 2.700 0 0 1 1.700 -4.800zM-4.800 4.300h9.600v2h-9.600z" fill="#fff4ee"/>'],
+  shop:['API request',`<path d="M-2.500 -5q-2 0 -2 2v1.500q0 1.500 -1.500 1.500q1.500 0 1.500 1.500v1.500q0 2 2 2M2.500 -5q2 0 2 2v1.500q0 1.500 1.500 1.500q-1.500 0 -1.500 1.500v1.500q0 2 -2 2" ${ln}/><circle r="1.200" fill="#fff4ee"/>`],
+  contact:['Hello!',`<circle cx="-3" cy="-2" r="1.400" fill="#fff4ee"/><circle cx="3" cy="-2" r="1.400" fill="#fff4ee"/><path d="M-4.500 2q4.500 4.500 9 0" ${ln}/>`]};
+const coin=k=>`<circle r="12.500" fill="#1f0701"/><circle r="11.300" fill="#ff4f2e"/><path d="M-8 -4.500a9.200 9.200 0 0 1 5 -4.200" fill="none" stroke="#ffb39f" stroke-width="1.600" stroke-linecap="round"/>${FACE[k][1]}`;
+$('route').innerHTML=[['cluster','Nebius'],['agent','Research Agent'],['trip','Trip Agent'],['chess','Kung Fu Chess'],['shop','.NET Shop API']].map(([k,n],i)=>`<a href="#${k}" aria-label="${n}" title="${n}" style="--i:${i}"><svg viewBox="-13 -13 26 26" aria-hidden="true">${coin(k)}</svg></a>`).join('');
+$('letgo').firstChild.innerHTML=coin('agent');
+$('letgo').onclick=()=>{if($('approve').disabled)$('gate-rig').scrollIntoView();else $('approve').click()};
+
+/* ---------- the page-long track ---------- */
+const trk=$('track'),top_=$('top-layer'),world=$('world');
+let S=[],len=0,gateL=0,endL=0,cur=0,vel=0,raf=0,last=0,landed=null;
+top_.innerHTML=`<g id="gateg"><path d="M-24 26V-26M24 26V-26" stroke="#0b3a44" stroke-width="10" stroke-linecap="round"/><g id="arm" style="transition:transform .5s"><rect x="-32" y="-7" width="64" height="14" rx="7" fill="#c5310f"/><path d="M-14 -7l-8 14M4 -7l-8 14M22 -7l-8 14" stroke="#fff4ee" stroke-width="5"/></g></g><g id="mb"><g id="mbs"><g id="plain"><circle r="12.5" fill="#1f0701"/><circle r="11" fill="#ff4f2e"/><g id="spin"><path d="M-8 -3a9 9 0 0 1 16 0" fill="none" stroke="#ffdccb" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="-4" cy="-4" r="2.6" fill="#fff" opacity=".85"/></g><g id="face"></g></g><g id="tag"><rect id="tagb" rx="14" height="28" fill="#fff4ee" stroke="#072a32" stroke-width="2.500"/><text id="tagt" y="19"></text></g></g>`;
+let path,tops=[],stage='',small_=false,tagOff=0;
+const NOTE=['cluster','agent','yes','trip','chess','shop','contact'];
+const face=k=>{if(k===stage)return;const first=!stage;stage=k;const f=FACE[k];
+  $('plain').style.display=f?'none':'';$('face').innerHTML=f?coin(k):'';
+  const s=f?(small_?1.35:1.85):1;$('mbs').style.transform=`scale(${s})`;
+  if(!calm)$('mbs').animate([{transform:'scale(.5)'},{transform:`scale(${s*1.35})`,offset:.55},{transform:`scale(${s})`}],{duration:460,easing:'ease-out'});
+  const t=$('tag');clearTimeout(tagOff);t.style.opacity=f?1:0;
+  if(f){$('tagt').textContent=f[0];const w=$('tagt').getComputedTextLength()+24;$('tagb').setAttribute('width',w);
+    t.setAttribute('transform',small_?`translate(24 -14)`:`translate(${-w/2} -60)`);$('tagt').setAttribute('x',12);
+    if(small_)tagOff=setTimeout(()=>t.style.opacity=0,1300)}
+  if(first||!f)return;window.chime?.(NOTE.indexOf(k));
+  const rig=document.querySelector(`#${k==='yes'?'agent':k} .rig`);
+  if(rig&&!calm)rig.animate([{outline:'0 solid #e3b465',outlineOffset:'0px'},{outline:'7px solid #e3b465',outlineOffset:'5px',offset:.35},{outline:'0 solid #e3b46500',outlineOffset:'26px'}],{duration:900,easing:'ease-out'})};
+const build=()=>{
+  const o=world.getBoundingClientRect(),W=o.width,H=o.height,small=small_=innerWidth<=900,y=e=>e.getBoundingClientRect().top-o.top,hero=document.querySelector('.hero'),hb=y(hero)+hero.offsetHeight;
+  for(const s of[trk,top_]){s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px'}
+  const mr=$('machine').getBoundingClientRect(),p=[[mr.left-o.left+mr.width*(small?.5:.3),hb-34]];let g;
+  document.querySelectorAll('.stop').forEach(s=>{const r=s.querySelector('.in').getBoundingClientRect(),a=y(s),x=small||s.classList.contains('l')?r.left-o.left+14:r.right-o.left-14;
+    if(small)p.push([W-34,a+36]);
+    p.push([x,a+(small?96:112)]);
+    if(s.id=='agent'){const b=$('approve').getBoundingClientRect();g=[x,b.top-o.top+b.height/2]}
+    if(s.id=='contact'){const b=$('bowl').getBoundingClientRect(),bx=b.left-o.left+b.width/2,by=b.top-o.top;if(small){p.push([x,by-34],[bx,by-6],[bx,by+b.height*.385])}else{p.pop();p.push([bx,a+128],[bx,by+b.height*.385])}}
+    else p.push([x,a+s.offsetHeight-(small?14:26)])});
+  const d=round(p,small?18:34);trk.innerHTML=chute(d,30)+`<path id="tp" d="${d}" fill="none" stroke="#ff4f2e" stroke-width="7" stroke-linecap="round"/>`;tops=[...document.querySelectorAll('.stop')].map(s=>[y(s)+(small?70:90),s.id]);stage='';path=$('tp');
+  const t=len?cur/len:0;len=path.getTotalLength();S=[];let my=0;for(let l=0;l<=len;l+=6){const q=path.getPointAtLength(l);my=Math.max(my,q.y);S.push(my)}
+  endL=len;gateL=S.findIndex(v=>v>=g[1]-(small?26:34))*6;cur=t*len;$('gateg').setAttribute('transform',`translate(${g})`);kick()};
+const goal=()=>{const vh=innerHeight,mx=document.documentElement.scrollHeight-vh,f=mx>0?scrollY/mx:0,ty=scrollY-world.offsetTop+vh*(.42+.5*f);
+  let a=0,b=S.length-1;if(f>.995)return open?endL:Math.min(endL,gateL);while(b-a>1){const c=a+b>>1;S[c]<=ty?a=c:b=c}
+  const l=Math.min(endL,a*6);return open?l:Math.min(l,gateL)};
+const place=()=>{const q=path.getPointAtLength(cur);$('mb').setAttribute('transform',`translate(${q.x} ${q.y})`);$('spin').setAttribute('transform',`rotate(${cur/11*57.3})`);$('face').setAttribute('transform',`rotate(${calm?0:Math.sin(cur/70)*16})`);path.style.strokeDasharray=`${cur} ${len+99}`;
+  const at_=tops.filter(t=>t[0]<=q.y).at(-1)?.[1]||'';face(at_==='agent'&&open?'yes':FACE[at_]?at_:'plain');
+  const st=cur>=endL-4?'in':!open&&cur>=gateL-4?'gate':'';if(st!==landed){landed=st;const el=$('landed');if(st=='in'){window.marbles?.(60);el.textContent='Made it.'}else{el.innerHTML='';if(!open){const a=document.createElement('a');a.href='#gate-rig';a.textContent='Your marble is waiting';el.append(a)}}}};
+const step=n=>{const dt=Math.min(40,n-last||16);last=n;const g=goal(),e=g-cur,want=Math.max(-4.5,Math.min(4.5,e*.0075));vel+=(want-vel)*Math.min(1,dt*.014);cur+=vel*dt;
+  if(calm||(Math.abs(e)<1&&Math.abs(vel)<.03)){cur=g;vel=0;place();raf=0;return}
+  if(cur<0)cur=0;if(!open&&cur>gateL){cur=gateL;vel=0}if(cur>endL){cur=endL;vel=0}place();raf=requestAnimationFrame(step)};
+function kick(){$('arm').style.transform=open?'translate(-30px,-34px) rotate(-78deg)':'';if(!raf&&path){last=performance.now();raf=requestAnimationFrame(step)}}
+const nudge=()=>{$('letgo').hidden=open||$('agent').getBoundingClientRect().bottom>innerHeight*.35};
+addEventListener('scroll',()=>{kick();nudge()},{passive:true});$('approve').addEventListener('click',nudge);
+let w0=0;const ro=new ResizeObserver(()=>{const k=world.offsetWidth+'x'+world.offsetHeight;if(k!==w0){w0=k;build()}});ro.observe(world);build();document.fonts?.ready.then(build);
+
+/* ---------- copy buttons and the short version ---------- */
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const o=b.dataset.o??=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent=b.dataset.copy}setTimeout(()=>b.textContent=o,2200)});
+$('brief-open').onclick=()=>$('brief').showModal();$('brief-close').onclick=()=>$('brief').close();$('brief').onclick=e=>{if(e.target==$('brief'))$('brief').close()};
 }
-document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b.closest('.code').querySelector('code').innerText, b));
-document.querySelectorAll('[data-copytext]').forEach(b => b.onclick = () => copy(b.dataset.copytext, b));
-
-/* tabs */
-document.querySelectorAll('.tabs').forEach(tl => {
-  const btns = [...tl.querySelectorAll('button')];
-  btns.forEach(b => b.onclick = () => {
-    btns.forEach(x => { x.setAttribute('aria-selected', x === b); document.getElementById(x.dataset.tab).hidden = x !== b; });
-  });
-});
-
-/* video speed controls */
-document.querySelectorAll('.vctl').forEach(c => {
-  const v = document.getElementById(c.dataset.for);
-  c.querySelectorAll('button').forEach(b => b.onclick = () => {
-    v.playbackRate = +b.dataset.rate; c.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  });
-});
-
-/* hero reel */
-const REEL = {
-  agent: ['media/agent-hitl.mp4', 'media/agent-poster.jpg', 'Motion walkthrough of the human-in-the-loop flow: search → pause → review → resume.', '#agent'],
-  aircc: ['media/aircc-pipeline.mp4', 'media/aircc-poster.jpg', 'Concept animation of our first AIRCC design (live ingest and alerts); the delivered prototype works on exported job records. Synthetic data.', '#aircc'],
-  chess: ['media/kfchess-engine.mp4', 'media/kfchess-poster.jpg', 'Real footage from the Python engine: a pawn jumps to dodge, and the queen dies landing on it.', '#chess'],
-};
-document.querySelectorAll('.reel-tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.reel-tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  const [src, poster, cap, href] = REEL[b.dataset.v];
-  reelvid.poster = poster; reelvid.src = src; reelvid.muted = true; reelvid.play().catch(() => {});
-  reelcap.textContent = cap; reellink.href = href;
-});
-
-/* engine-footage captions, synced to video time (seconds) */
-const KFC = [[0.2, 2.4, 'Both sides move at once. No turns.'], [2.5, 7.9, 'Moves take travel time: 1 s per square'], [7.9, 9.3, 'Black queues a queen strike on f2…'], [9.3, 10.9, '…f2 jumps. The queen lands on an airborne pawn and is destroyed.'], [11.9, 13.1, 'Shaded square = cooldown after arrival'], [13.1, 17, 'Bishop takes the king. Game over.']];
-kfvid.addEventListener('timeupdate', () => { const t = kfvid.currentTime, c = KFC.find(x => t >= x[0] && t < x[1]); kfcap.textContent = c ? c[2] : ''; kfcap.style.opacity = c ? 1 : 0; });
-
-/* AIRCC demo dashboard: synthetic data only */
-(() => {
-  const spark = document.getElementById('spark'), feed = document.getElementById('feed');
-  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const N = 60, pts = [];
-  let v = 62;
-  for (let i = 0; i < N; i++) { v = Math.min(92, Math.max(28, v + (rnd() - .5) * 9)); pts.push(v); }
-  const EVENTS = [
-    ['IDLE_GPU', 'warn', 'node-07 · 4 GPUs under 10% for 62 min', 'job 48213 · demo-b'],
-    ['IO_STALL', 'crit', 'node-12 · io_wait 41%', 'storage throughput is limiting the job'],
-    ['CPU_BOTTLENECK', 'crit', 'job 48247 · CPU 97%, GPU 71%', 'GPUs waiting on preprocessing'],
-    ['OVER_RESERVATION', 'info', 'demo-d · 4.1× time reserved vs used', 'shorter limits would cut queue wait'],
-    ['RECOVERED', 'ok', 'node-07 · utilisation back above 60%', 'finding closed automatically'],
-  ];
-  let ev = 0, open = 0;
-  const SEV = { warn: 'Warning', crit: 'Critical', info: 'Insight', ok: 'Resolved' };
-  function push() {
-    const [code, sev, text, sub] = EVENTS[ev++ % EVENTS.length];
-    open = sev === 'ok' ? Math.max(0, open - 1) : Math.min(9, open + 1);
-    const li = document.createElement('li');
-    const now = new Date(); const hh = String(now.getHours()).padStart(2, '0'), mm = String(now.getMinutes()).padStart(2, '0');
-    li.innerHTML = `<span class="sev ${sev}">${SEV[sev]}</span><div><b>${code}</b> ${text}<small>${sub} · ${hh}:${mm}</small></div>`;
-    feed.prepend(li);
-    while (feed.children.length > 3) feed.lastChild.remove();
-  }
-  function draw() {
-    const W = 520, H = 120, x = i => i / (N - 1) * W, y = p => H - 8 - (p - 20) / 80 * (H - 16);
-    const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p).toFixed(1)}`).join(' ');
-    spark.innerHTML =
-      [25, 50, 75].map(g => `<line x1="0" x2="${W}" y1="${y(g)}" y2="${y(g)}" class="grid"/>`).join('') +
-      `<path d="${line} L${W} ${H} L0 ${H}Z" class="area"/><path d="${line}" class="ln"/>` +
-      `<circle cx="${x(N - 1)}" cy="${y(pts[N - 1])}" r="4" class="pt"/>`;
-    const util = pts[N - 1];
-    document.getElementById('k-util').textContent = Math.round(util) + '%';
-    document.getElementById('k-idle').textContent = String(Math.max(0, Math.round((80 - util) / 6)));
-    document.getElementById('k-find').textContent = String(open);
-  }
-  push(); push();
-  draw();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setInterval(() => { pts.shift(); const last = pts[pts.length - 1]; pts.push(Math.min(92, Math.max(28, last + (Math.random() - .5) * 10))); draw(); }, 1000);
-  setInterval(push, 4500);
-})();
-
-/* code dialog for project cards */
-document.querySelectorAll('[data-code]').forEach(b => b.onclick = () => {
-  const t = document.getElementById(b.dataset.code);
-  document.getElementById('codedlg-title').textContent = t.dataset.file;
-  const body = document.getElementById('codedlg-body'); body.innerHTML = t.innerHTML;
-  try { body.querySelectorAll('code').forEach(c => hljs.highlightElement(c)); } catch (e) {}
-  const d = document.getElementById('codedlg'); d.showModal ? d.showModal() : d.setAttribute('open', '');
-});
-document.getElementById('codedlg-close').onclick = () => document.getElementById('codedlg').close();
-document.getElementById('codedlg').addEventListener('click', e => { if (e.target.id === 'codedlg') e.target.close(); });
-
-/* ---------- gesture HUD canvas ---------- */
-(() => {
-  const cv = document.getElementById('hand'), g = cv.getContext('2d');
-  const POSES = [
-    ['move', 0.94, [0, 1, 0, 0, 0]], ['click', 0.88, [2, 2, 0, 0, 0]], ['scroll_up', 0.91, [0, 1, 1, 1, 0]], ['idle', 0.97, [1, 1, 1, 1, 1]], ['drag', 0.86, [3, 3, 3, 0, 0]]];
-  const BASE = [[0, 0], [-0.32, -0.18], [-0.12, -0.42], [0.06, -0.46], [0.22, -0.42], [0.36, -0.34]];
-  const DIRS = [[-0.9, -0.6], [-0.25, -1], [0, -1], [0.2, -1], [0.4, -0.92]];
-  const LEN = [0.2, 0.2, 0.22, 0.2, 0.16];
-  function joints(state) {
-    const pts = [[0, 0]];
-    for (let f = 0; f < 5; f++) {
-      const s = state[f], m = BASE[f + 1]; pts.push(m);
-      let [dx, dy] = DIRS[f], p = m;
-      for (let k = 0; k < 3; k++) {
-        let ext = s === 1 || (f === 0 && s === 0 && false);
-        let a = s === 1 ? 0 : s === 0 ? 0.9 + k * 0.6 : 0.35 + k * 0.35; // curl angle per joint
-        if (s >= 2) { // pinch: bend toward thumb/index meeting point
-          const tgt = [-0.18, -0.62]; const q = [p[0] + (tgt[0] - p[0]) * (k + 1) / 3, p[1] + (tgt[1] - p[1]) * (k + 1) / 3]; pts.push(q); p = q; continue;
-        }
-        const ca = Math.cos(a), sa = Math.sin(a), sign = f === 0 ? -1 : 1;
-        const d = [dx * ca - dy * sa * sign, dy * ca + dx * sa * sign];
-        p = [p[0] + d[0] * LEN[f], p[1] + d[1] * LEN[f] * (k ? .9 : 1)]; pts.push(p);
-        if (f === 0 && s === 0) p = p;
-      }
-    }
-    return pts; // 1 + 5*(1+3) = 21
-  }
-  const CH = [[0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [0, 17, 18, 19, 20], [5, 9, 13, 17]];
-  let cur = joints(POSES[0][2]), votes = [];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function frame(now) {
-    const W = cv.width, H = cv.height, period = 2600, idx = Math.floor(now / period) % POSES.length, k = (now % period) / period;
-    const target = joints(POSES[idx][2]);
-    cur = cur.map((p, i) => [p[0] + (target[i][0] - p[0]) * .12, p[1] + (target[i][1] - p[1]) * .12]);
-    g.fillStyle = '#0f1229'; g.fillRect(0, 0, W, H);
-    g.strokeStyle = '#2b315c'; g.setLineDash([6, 6]); g.strokeRect(70, 24, 240, 262); g.setLineDash([]);
-    g.font = '600 11px JetBrains Mono, monospace'; g.fillStyle = '#7c82aa'; g.fillText('ACTIVE ZONE', 76, 40);
-    const jitter = t => Math.sin(now / 170 + t) * 1.2;
-    const P = cur.map((p, i) => [190 + p[0] * 215 + jitter(i), 262 + p[1] * 215 + jitter(i * 2)]);
-    g.lineWidth = 3; g.strokeStyle = '#8c96ff';
-    CH.forEach(c => { g.beginPath(); c.forEach((j, n) => n ? g.lineTo(...P[j]) : g.moveTo(...P[j])); g.stroke(); });
-    P.forEach((p, i) => { g.beginPath(); g.arc(p[0], p[1], i % 4 === 0 && i ? 5 : 4, 0, 7); g.fillStyle = i % 4 === 0 && i ? '#f5b342' : '#eceef8'; g.fill(); });
-    // HUD
-    const [name, conf] = POSES[idx];
-    if (Math.floor(now / 200) !== frame.lv) { frame.lv = Math.floor(now / 200); votes.push(k < .18 ? POSES[(idx + POSES.length - 1) % POSES.length][0] : name); votes = votes.slice(-7); }
-    g.fillStyle = '#eceef8'; g.font = '800 22px Bricolage Grotesque, sans-serif'; g.fillText(name, 330, 70);
-    g.font = '600 11px JetBrains Mono, monospace'; g.fillStyle = '#7c82aa'; g.fillText('STATE', 330, 46); g.fillText('CONFIDENCE', 330, 104); g.fillText('VOTES (7)', 330, 160);
-    g.fillStyle = '#2b315c'; g.fillRect(330, 112, 120, 8); g.fillStyle = conf > .75 ? '#4cc38a' : '#f5b342'; g.fillRect(330, 112, 120 * (conf - .04 + Math.sin(now / 300) * .03), 8);
-    votes.forEach((v, i) => { g.fillStyle = v === name ? '#8c96ff' : '#3a3f6e'; g.fillRect(330 + i * 17, 170, 13, 13); });
-    g.fillStyle = '#7c82aa'; g.fillText('EMA α 0.25', 330, 214); g.fillText('debounce 0.4 s', 330, 232); g.fillText((58 + Math.round(Math.sin(now / 900) * 2)) + ' FPS', 330, 250);
-    if (!reduce) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
-
-/* ---------- playable Kung Fu Chess (browser port) ---------- */
+</script>
+<script>
+/* ---------- playable Kung Fu Chess, a browser port of the Python engine's rules ---------- */
 (() => {
   const B = document.getElementById('board');
   const MOVE_MS = 450, COOL_MS = 1100, JUMP_MS = 750;
-  let pieces, sel, over, botT;
+  let pieces, sel, over, botT, live = false, seen = false;
   const START = ['RNBQKBNR', 'PPPPPPPP'];
   function reset() {
-    pieces = []; sel = null; over = null; botT = performance.now() + 1500;
+    pieces = []; sel = null; over = null; live = false;
     for (let c = 0; c < 8; c++) {
       pieces.push(mk('B', START[0][c], 0, c), mk('B', 'P', 1, c), mk('W', 'P', 6, c), mk('W', START[0][c], 7, c));
     }
@@ -1026,7 +523,7 @@ document.getElementById('codedlg').addEventListener('click', e => { if (e.target
       for (let i = 1; i < n; i++) if (atRest(m.fr + sr * i, m.fc + sc * i)) { r = m.fr + sr * (i - 1); c = m.fc + sc * (i - 1); break; }
     }
     const def = pieces.find(q => q !== p && q.jump && q.r === r && q.c === c && q.color !== p.color);
-    if (def && r === m.r && c === m.c) { kill(p); flash(def.color === 'W' ? `Your ${name(def)} jumped — the attacking ${name(p)} is destroyed` : `Black's ${name(def)} jumped — your ${name(p)} is destroyed`); return; }
+    if (def && r === m.r && c === m.c) { kill(p); flash(def.color === 'W' ? `Your ${name(def)} jumped, and the attacking ${name(p)} is destroyed` : `Black's ${name(def)} jumped, and your ${name(p)} is destroyed`); return; }
     const occ = atRest(r, c);
     if (occ && occ !== p) {
       if (occ.color === p.color || (p.kind === 'P' && c === m.fc)) { // blocked at arrival: stop one square short
@@ -1042,7 +539,7 @@ document.getElementById('codedlg').addEventListener('click', e => { if (e.target
   let flashT = 0, flashMsg = '';
   function flash(m) { flashMsg = m; flashT = now() + 2200; }
   function bot(t) {
-    if (t < botT || over) return;
+    if (!live || t < botT || over) return;
     botT = t + 650 + Math.random() * 900;
     const mine = pieces.filter(p => p.color === 'B' && !busy(p, t));
     // dodge: jump if a white piece is about to land on us
@@ -1065,11 +562,11 @@ document.getElementById('codedlg').addEventListener('click', e => { if (e.target
       pieces.forEach(p => { if (p.jump && p.jump.t1 <= t) { p.jump = null; p.cool = t + COOL_MS * .5; } });
       bot(t);
     }
-    draw(t); requestAnimationFrame(tick);
+    draw(t); if (seen) requestAnimationFrame(tick);
   }
   function draw(t = now()) {
     if (!B.firstChild) {
-      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const s = document.createElement('div'); s.className = 'sq'; s.style.cssText = `left:${c * 12.5}%;top:${r * 12.5}%;background:${(r + c) % 2 ? '#3b4270' : '#d9dcf0'}`; s.dataset.r = r; s.dataset.c = c; B.appendChild(s); }
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const s = document.createElement('div'); s.className = 'sq'; s.style.cssText = `left:${c * 12.5}%;top:${r * 12.5}%;background:${(r + c) % 2 ? '#4f8791' : '#ffe9df'}`; s.dataset.r = r; s.dataset.c = c; B.appendChild(s); }
       B.insertAdjacentHTML('beforeend', '<div id="kfmarks"></div>');
     }
     pieces.forEach(p => {
@@ -1089,19 +586,22 @@ document.getElementById('codedlg').addEventListener('click', e => { if (e.target
     if (over) h += `<div class="over"><div>${over === 'W' ? 'You win' : 'Black wins'}<small>Click Restart to play again</small></div></div>`;
     if (marks.innerHTML !== h) marks.innerHTML = h;
     const st = document.getElementById('kfstatus');
-    const msg = flashT > t ? flashMsg : `White ${pieces.filter(p => p.color === 'W').length} · Black ${pieces.filter(p => p.color === 'B').length}`;
+    const msg = flashT > t ? flashMsg : !live && !over ? 'Your move starts the clock.' : `White ${pieces.filter(p => p.color === 'W').length} · Black ${pieces.filter(p => p.color === 'B').length}`;
     if (st.textContent !== msg) st.textContent = msg;
   }
   B.addEventListener('click', e => {
     if (over) return;
     const rect = B.getBoundingClientRect(), c = Math.floor((e.clientX - rect.left) / rect.width * 8), r = Math.floor((e.clientY - rect.top) / rect.height * 8), t = now();
     if (sel && sel.r === r && sel.c === c && !busy(sel, t)) { sel.jump = { t0: t, t1: t + JUMP_MS }; sel = null; return; }
-    if (sel && !busy(sel, t) && legal(sel, r, c)) { queue(sel, r, c, t); sel = null; return; }
+    if (sel && !busy(sel, t) && legal(sel, r, c)) { queue(sel, r, c, t); sel = null; if (!live) { live = true; botT = t + 900; } return; }
     const p = atRest(r, c); sel = p && p.color === 'W' ? p : null;
   });
   document.getElementById('kfreset').onclick = () => { pieces?.forEach(p => p.el.remove()); reset(); };
-  reset(); requestAnimationFrame(tick);
+  reset(); draw();
+  const bo = new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(tick); }); bo.observe(B);
 })();
+
 </script>
+<script src="assets/marble.js"></script>
 </body>
 </html>

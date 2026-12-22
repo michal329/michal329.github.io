@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>HITL Research Agent</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f4f5f8; --surface:#fff; --sunk:#eceef4; --ink:#151832; --mute:#5b6080; --rule:#dadde8;
+  --acc:#3b47d6; --acc-ink:#fff; --acc-soft:#e3e6ff; --amber:#a96a06; --amber-soft:#fbefd6; --ok:#1f8a5b; --ok-soft:#dcf3e8; --bad:#c2343a;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1229;--surface:#171b38;--sunk:#131733;--ink:#eceef8;--mute:#9aa0c4;--rule:#2b315c;--acc:#8c96ff;--acc-ink:#0f1229;--acc-soft:#242a5c;--amber:#f5b342;--amber-soft:#3a2f17;--ok:#4cc38a;--ok-soft:#173a2b;--bad:#ff7a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1229;--surface:#171b38;--sunk:#131733;--ink:#eceef8;--mute:#9aa0c4;--rule:#2b315c;--acc:#8c96ff;--acc-ink:#0f1229;--acc-soft:#242a5c;--amber:#f5b342;--amber-soft:#3a2f17;--ok:#4cc38a;--ok-soft:#173a2b;--bad:#ff7a7a;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:24px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.label{font:600 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.mode{font:600 12px var(--mono);padding:5px 10px;border-radius:99px;display:inline-flex;gap:8px;align-items:center}
+.mode i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.mode.live{background:var(--ok-soft);color:var(--ok)} .mode.demo{background:var(--amber-soft);color:var(--amber)}
+h1{font:800 clamp(32px,4.6vw,48px)/1.02 var(--display);letter-spacing:-.03em;margin:14px 0 8px}
+.lede{color:var(--mute);max-width:52em;margin:0}
+.note{font-size:13.5px;color:var(--mute);margin-top:8px;max-width:60em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:24px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.graph{order:-1}}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:16px}
+form.ask{display:flex;gap:10px;padding:14px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+form.ask input{flex:1 1 260px;min-width:0;height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 14px;font:400 15px var(--body)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:10px;font:600 15px var(--body);border:1px solid var(--rule);color:var(--ink);background:var(--surface);cursor:pointer}
+.btn.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.chips button{font:500 13px var(--body);border:1px dashed var(--rule);background:none;color:var(--mute);border-radius:8px;padding:5px 10px;cursor:pointer}
+#log{padding:18px;display:grid;gap:14px;min-height:320px}
+.msg{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.av{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font:600 12px var(--mono);background:var(--sunk);color:var(--mute)}
+.msg.ai .av{background:var(--acc);color:var(--acc-ink)}
+.bub{background:var(--sunk);border-radius:12px;padding:12px 14px;min-width:0}
+.call{font:400 12.5px var(--mono);color:var(--acc);overflow-wrap:anywhere}
+.thinking{color:var(--mute);font-style:italic}
+.board{border:2px solid var(--amber);background:var(--surface);border-radius:14px;padding:16px}
+.board-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.pause{font:600 12px var(--mono);color:var(--amber);background:var(--amber-soft);padding:4px 8px;border-radius:6px}
+.board h3{font:700 19px var(--display);margin:8px 0 2px}
+.board .sub{font-size:14px;color:var(--mute)}
+.filter{width:100%;height:38px;margin:12px 0 8px;border:1px solid var(--rule);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 12px;font:400 14px var(--body)}
+.src{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;margin-top:8px;cursor:pointer}
+.src input{width:18px;height:18px;margin-top:3px;accent-color:var(--acc)}
+.src b{font-weight:600}
+.src .m{font:400 12px var(--mono);color:var(--mute)}
+.src p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.src.off{opacity:.5}
+.grp{font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+.actions{display:grid;gap:10px;margin-top:14px}
+.actions textarea{width:100%;min-height:60px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 12px;font:400 14px var(--body);resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.report h4{font:700 17px var(--display);margin:6px 0}
+.report ul{margin:6px 0;padding-left:20px}
+.report p{margin:6px 0}
+.cite{font:600 11px var(--mono);color:var(--acc)}
+.err{color:var(--bad);font-size:14px}
+.graph{padding:18px;position:sticky;top:16px}
+.node{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:10px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.node i{width:30px;height:30px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font:600 11px var(--mono);font-style:normal;color:var(--mute)}
+.node b{font-size:14px;display:block}.node span{font:400 11.5px var(--mono);color:var(--mute)}
+.node.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)} .node.on i{background:var(--acc);color:var(--acc-ink)}
+.node.wait{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)} .node.wait i{background:var(--amber);color:#fff}
+.node.done i{background:var(--ok);color:#fff}
+.edge{width:2px;height:16px;background:var(--rule);margin-left:24px}
+.how{font-size:13px;color:var(--mute);margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font:600 14px system-ui,sans-serif"><a href="../../">← Michal Sprung</a><a href="https://github.com/michal329/LangChain_HITL_Research_Agent" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+
+<div class="wrap">
+  <div class="top"><span class="label">LangChain HITL Research Agent · interactive demo</span><span id="mode" class="mode demo"><i></i>Checking connection…</span></div>
+  <h1>An agent that asks before it writes.</h1>
+  <p class="lede">Give it a topic. The agent proposes sources, then the run <b>pauses</b> until you approve the ones you trust. Only then does it write the report. Reject with feedback and it searches again.</p>
+  <p class="note" id="modenote"></p>
+
+  <div class="layout">
+    <div class="panel">
+      <form class="ask" id="ask"><label class="label" for="topic" hidden>Research topic</label><input id="topic" placeholder="e.g. Advances in solid-state batteries" autocomplete="off"><button class="btn primary" id="go">Research</button><button class="btn" type="button" id="stop" hidden>Stop</button></form>
+      <div class="chips" id="examples"><button type="button">Advances in solid-state batteries</button><button type="button">Retrieval-augmented generation evaluation</button><button type="button">GPU utilisation in shared research clusters</button></div>
+      <div id="log"></div>
+    </div>
+    <aside class="panel graph" aria-label="Agent run graph">
+      <div class="label" style="margin-bottom:12px">Agent run</div>
+      <div class="node" id="n0"><i>US</i><div><b>User</b><span>topic submitted</span></div></div><div class="edge"></div>
+      <div class="node" id="n1"><i>AI</i><div><b>Agent</b><span>plans the research</span></div></div><div class="edge"></div>
+      <div class="node" id="n2"><i>⌕</i><div><b>propose_sources</b><span>candidate sources</span></div></div><div class="edge"></div>
+      <div class="node" id="n3"><i>⏸</i><div><b>approve (HITL)</b><span>run paused for review</span></div></div><div class="edge"></div>
+      <div class="node" id="n4"><i>✎</i><div><b>Report</b><span>approved sources only</span></div></div>
+      <p class="how">The pause is enforced by the app, not requested in a prompt. The report call only ever receives the sources you approved. It mirrors the original's <span style="font-family:var(--mono)">HumanInTheLoopMiddleware</span> and Edit / Reject resume commands.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+let sample = null, live = false, ctl = null, busy = false;
+const state = { topic: '', round: 0, sources: [], feedback: [] };
+
+/* ---- graph ---- */
+function graph(step, waiting) {
+  for (let i = 0; i < 5; i++) { const n = $('n' + i); n.className = 'node' + (i < step ? ' done' : i === step ? (waiting ? ' wait' : ' on') : ''); }
+}
+
+/* ---- log helpers ---- */
+function addMsg(who, html) {
+  const d = document.createElement('div'); d.className = 'msg ' + (who === 'ai' ? 'ai' : 'u');
+  d.innerHTML = `<div class="av">${who === 'ai' ? 'AI' : 'You'}</div><div class="bub">${html}</div>`;
+  $('log').append(d); d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return d.querySelector('.bub');
+}
+function setBusy(b) { busy = b; $('go').disabled = b; $('topic').disabled = b; $('stop').hidden = !b || !live; document.querySelectorAll('#examples button').forEach(x => x.disabled = b); }
+const ERR = { not_granted: 'Claude access was declined for this page. Switching to demo mode.', sampling_disabled: 'Claude isn\'t available for this account. Switching to demo mode.', rate_limited: 'Too many requests right now. Try again in a minute.', session_expired: 'Your claude.ai session expired. Sign in again to use live mode.', refused: 'Claude declined this topic. Try a different one.', invalid_json: 'The agent replied in an unexpected format. Try again.', tools_unavailable: 'Live mode isn\'t available in this view. Switching to demo mode.' };
+function fail(e, bub) {
+  if (e && e.code === 'cancelled') { bub.innerHTML = '<span class="thinking">Stopped.</span>'; return; }
+  bub.innerHTML = `<span class="err">${esc(ERR[e?.code] || 'Something went wrong on the way to Claude. Try again.')}</span>`;
+  if (['not_granted', 'sampling_disabled', 'tools_unavailable'].includes(e?.code)) setMode(false);
+}
+
+/* ---- the agent: step 1, propose sources ---- */
+async function propose() {
+  graph(1); const bub = addMsg('ai', '<span class="thinking">Planning the research…</span>');
+  let list;
+  if (live) {
+    ctl = new AbortController();
+    const fb = state.feedback.length ? `\nThe reviewer REJECTED the previous proposal with this feedback: "${state.feedback.at(-1)}". Address it: propose a new, different set.\nPreviously proposed (do not repeat): ${state.sources.map(s => s.title).join(' | ')}` : '';
+    const prompt = `You are the source-gathering step of a human-in-the-loop research agent. You cannot browse the web, so propose sources from your own knowledge: real, well-known publications, reports, standards, organisations, books or review papers a researcher should consult on the topic below. Never invent URLs or DOIs. If you are unsure of an exact title, name the source type and publisher instead of guessing. Group sources by perspective.${fb}
+
+Topic: ${state.topic}
+
+Reply with only a JSON array of 5 or 6 objects: {"title": string, "publisher": string, "year": string or null, "type": "paper"|"report"|"book"|"standard"|"article"|"organisation", "group": short perspective label, "why": one sentence on what it contributes}.`;
+    graph(2);
+    try { list = await sample.json(prompt, { signal: ctl.signal, modelTier: 'default', cache: false }); }
+    catch (e) { fail(e, bub); graph(-1); setBusy(false); return; }
+    if (!Array.isArray(list) || !list.length) { fail({ code: 'invalid_json' }, bub); graph(-1); setBusy(false); return; }
+  } else {
+    graph(2); await new Promise(r => setTimeout(r, 900));
+    list = DEMO.sources(state.feedback.length);
+  }
+  state.sources = list.slice(0, 6).map((s, i) => ({ id: i, title: String(s.title || 'Untitled'), publisher: String(s.publisher || ''), year: s.year ? String(s.year) : '', type: String(s.type || ''), group: String(s.group || 'General'), why: String(s.why || '') }));
+  bub.innerHTML = `<div class="call">→ propose_sources(topic=${esc(JSON.stringify(state.topic))}) · ${state.sources.length} candidates</div><div class="call" style="margin-top:4px">→ approve(sources=[…]) · <b>interrupted</b></div>`;
+  review();
+}
+
+/* ---- HITL review board ---- */
+function review() {
+  graph(3, true);
+  const wrap = document.createElement('div'); wrap.className = 'board';
+  const groups = [...new Set(state.sources.map(s => s.group))];
+  wrap.innerHTML = `<div class="board-head"><span class="pause">⏸ RUN PAUSED · WAITING FOR YOU</span><span class="label">round ${state.round + 1}</span></div>
+    <h3>Review the proposed sources</h3><div class="sub">The agent can't write anything until you approve. Uncheck anything you don't trust.</div>
+    <label class="label" for="flt" hidden>Filter sources</label><input class="filter" id="flt" placeholder="Filter sources…" autocomplete="off">
+    <div class="list">${groups.map(g => `<div class="grp">${esc(g)}</div>` + state.sources.filter(s => s.group === g).map(s => `
+      <label class="src" data-q="${esc((s.title + ' ' + s.publisher + ' ' + s.why).toLowerCase())}"><input type="checkbox" checked data-id="${s.id}"><div><b>${esc(s.title)}</b><div class="m">${esc([s.publisher, s.year, s.type].filter(Boolean).join(' · '))}</div><p>${esc(s.why)}</p></div></label>`).join('')).join('')}</div>
+    <div class="actions"><div class="row"><button class="btn ok" data-a="approve"></button><button class="btn" type="button" data-a="all">Select all</button></div>
+      <label class="label" for="fb">Or reject with feedback</label><textarea id="fb" placeholder="e.g. Focus on 2024–2026 work and include an industry perspective"></textarea>
+      <div class="row"><button class="btn" data-a="reject">Reject &amp; search again</button></div></div>`;
+  $('log').append(wrap); wrap.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  const boxes = [...wrap.querySelectorAll('input[type=checkbox]')], ap = wrap.querySelector('[data-a=approve]');
+  const sync = () => { const n = boxes.filter(b => b.checked).length; ap.textContent = `Approve selected (${n}/${boxes.length})`; ap.disabled = !n; boxes.forEach(b => b.closest('.src').classList.toggle('off', !b.checked)); };
+  boxes.forEach(b => b.onchange = sync); sync();
+  wrap.querySelector('#flt').oninput = e => { const q = e.target.value.toLowerCase(); wrap.querySelectorAll('.src').forEach(el => el.hidden = !!q && !el.dataset.q.includes(q)); };
+  wrap.querySelector('[data-a=all]').onclick = () => { boxes.forEach(b => b.checked = true); sync(); };
+  const lock = () => { wrap.querySelectorAll('input,textarea,button').forEach(x => x.disabled = true); wrap.style.borderColor = 'var(--rule)'; wrap.querySelector('.pause').textContent = 'REVIEWED'; };
+  ap.onclick = () => { const ids = boxes.filter(b => b.checked).map(b => +b.dataset.id); lock(); addMsg('u', `Approved ${ids.length} of ${boxes.length} sources.`); report(state.sources.filter(s => ids.includes(s.id))); };
+  wrap.querySelector('[data-a=reject]').onclick = () => {
+    const fb = wrap.querySelector('#fb').value.trim(); if (!fb) { wrap.querySelector('#fb').focus(); wrap.querySelector('#fb').placeholder = 'Write what should change, then reject'; return; }
+    lock(); addMsg('u', 'Rejected: ' + esc(fb)); state.feedback.push(fb); state.round++; setBusy(true); propose();
+  };
+  setBusy(false); $('go').disabled = true; $('topic').disabled = true;
+}
+
+/* ---- step 3: report from approved sources only ---- */
+async function report(approved) {
+  setBusy(true); graph(4); const bub = addMsg('ai', '<span class="thinking">Writing the report from your approved sources…</span>');
+  const listing = approved.map((s, i) => `[${i + 1}] ${s.title} (${[s.publisher, s.year].filter(Boolean).join(', ')}): ${s.why}`).join('\n');
+  const render = text => { bub.innerHTML = '<div class="report">' + md(text) + `</div><p class="cite" style="margin-top:10px">Based on ${approved.length} human-approved source${approved.length > 1 ? 's' : ''}</p>`; };
+  if (live) {
+    ctl = new AbortController();
+    const prompt = `Write a concise research briefing on "${state.topic}" using ONLY the approved sources below. Cite them inline as [1], [2]. Do not introduce other sources. You are working from your own knowledge of these sources, not fetched pages, so keep claims general and well-established, and don't state precise figures you aren't sure of.
+
+Approved sources:
+${listing}
+
+Format: a "## " heading, a two-sentence overview, then "## Key points" with 3-5 "- " bullets, then "## Open questions" with 2 bullets. Under 250 words. No other markdown.`;
+    try { await sample(prompt, { signal: ctl.signal, cache: false, onText: ({ text }) => render(text) }); graph(5); }
+    catch (e) { if (e.text) render(e.text); else fail(e, bub); }
+  } else {
+    const text = DEMO.report(approved); let i = 0;
+    await new Promise(res => { const t = setInterval(() => { i += 6; render(text.slice(0, i)); if (i >= text.length) { clearInterval(t); res(); } }, 30); });
+    graph(5);
+  }
+  setBusy(false);
+}
+
+/* ---- minimal safe markdown ---- */
+function md(t) {
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, '<span class="cite">[$1]</span>');
+  let out = '', inList = false;
+  for (const line of t.split('\n')) {
+    const l = line.trim();
+    if (/^[-*] /.test(l)) { if (!inList) { out += '<ul>'; inList = true; } out += '<li>' + inline(l.slice(2)) + '</li>'; continue; }
+    if (inList) { out += '</ul>'; inList = false; }
+    if (/^#{1,4} /.test(l)) out += '<h4>' + inline(l.replace(/^#+ /, '')) + '</h4>';
+    else if (l) out += '<p>' + inline(l) + '</p>';
+  }
+  return out + (inList ? '</ul>' : '');
+}
+
+/* ---- demo mode (no Claude connection): a scripted, clearly-labelled run ---- */
+const DEMO = {
+  sources: round => round === 0 ? [
+    { title: 'Sulfide solid electrolytes: scaling to pilot production', publisher: 'Industry report', year: null, type: 'report', group: 'Manufacturing', why: 'How sulfide electrolytes move from lab cells to pilot lines.' },
+    { title: 'Lithium-metal anodes and dendrite suppression', publisher: 'Review paper', year: null, type: 'paper', group: 'Materials science', why: 'Why lithium-metal anodes matter and what limits them.' },
+    { title: '10 battery facts that will blow your mind', publisher: 'Blog post', year: null, type: 'article', group: 'Popular press', why: 'A light overview with little evidence.' },
+    { title: 'Solid-state cells in EV roadmaps', publisher: 'Market analysis', year: null, type: 'report', group: 'Industry outlook', why: 'Where automakers place solid-state cells on their timelines.' },
+    { title: 'Cost curves for solid electrolyte manufacturing', publisher: 'Research brief', year: null, type: 'paper', group: 'Manufacturing', why: 'What drives cost at scale.' },
+  ] : [
+    { title: 'Recent progress in oxide and sulfide electrolytes', publisher: 'Review paper', year: null, type: 'paper', group: 'Materials science', why: 'A newer comparison of the two leading electrolyte families.' },
+    { title: 'Pilot-line updates from cell manufacturers', publisher: 'Industry report', year: null, type: 'report', group: 'Industry outlook', why: 'What manufacturers say about production readiness.' },
+    { title: 'Safety testing of solid-state cells', publisher: 'Standards body', year: null, type: 'standard', group: 'Safety', why: 'How these cells are evaluated for thermal and mechanical abuse.' },
+    { title: 'Interface engineering for solid electrolytes', publisher: 'Review paper', year: null, type: 'paper', group: 'Materials science', why: 'Why the electrode–electrolyte interface is the main bottleneck.' },
+  ],
+  report: a => `## Solid-state batteries: a briefing (demo)
+Solid-state batteries replace the liquid electrolyte with a solid one, promising higher energy density and better safety. This demo report is pre-written.
+## Key points
+${a.map((s, i) => `- ${s.why} [${i + 1}]`).join('\n')}
+## Open questions
+- How quickly can manufacturing costs fall at scale?
+- Which electrolyte family will dominate first?`,
+};
+
+/* ---- mode ---- */
+function setMode(isLive) {
+  live = isLive; const m = $('mode');
+  m.className = 'mode ' + (isLive ? 'live' : 'demo');
+  m.innerHTML = `<i></i>${isLive ? 'Live · running on Claude' : 'Demo · scripted run'}`;
+  $('modenote').textContent = isLive
+    ? 'Live mode runs on Claude through this page, using your claude.ai account (it asks once before the first call). The original app runs on Groq and Tavily web search. Here the sources come from the model\'s own knowledge, without live web search.'
+    : 'Interactive demo: the sources and report are pre-written, so it needs no sign-in or API key. The pause, review, approve and reject steps follow the original app, which runs on Groq and Tavily web search.';
+  document.querySelectorAll('#examples button').forEach((b, i) => b.hidden = !isLive && i > 0);
+  if (!isLive) { $('topic').value = 'Advances in solid-state batteries'; }
+}
+
+$('ask').onsubmit = e => {
+  e.preventDefault(); if (busy) return;
+  const t = $('topic').value.trim(); if (!t) { $('topic').focus(); return; }
+  state.topic = t.slice(0, 200); state.round = 0; state.sources = []; state.feedback = [];
+  $('log').innerHTML = ''; addMsg('u', esc(state.topic)); graph(0); setBusy(true); propose();
+};
+$('stop').onclick = () => ctl?.abort();
+$('examples').onclick = e => { const b = e.target.closest('button'); if (b && !busy) { $('topic').value = b.textContent; if (!live) $('topic').value = 'Advances in solid-state batteries'; $('ask').requestSubmit(); } };
+graph(-1);
+setMode(false); $('mode').innerHTML = '<i></i>Checking connection…';
+(async () => { try { sample = await window.claude?.use?.('sample'); } catch { sample = null; } setMode(!!sample); })();
+</script>
+
+</body>
+</html>

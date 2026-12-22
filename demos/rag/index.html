@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>Event-Driven RAG System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Gradio-style shell (gr.Interface default theme), single light look like the original app */
+:root{--bg:#fff;--block:#fff;--border:#e5e7eb;--label:#6b7280;--ink:#1f2937;--soft:#f9fafb;--orange:#f97316;--orange-d:#ea580c;--orange-soft:#fff7ed;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--ok:#15803d;--warn:#b45309;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:26px 48px}
+.demo{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--label);border:1px dashed var(--border);border-radius:10px;padding:8px 12px;margin-bottom:22px}
+.mode{font:600 12px var(--mono);padding:4px 9px;border-radius:99px}
+.mode.live{background:#dcfce7;color:var(--ok)} .mode.demo{background:#fef3c7;color:var(--warn)}
+h1{text-align:center;font-size:30px;font-weight:700;margin:0}
+.desc{text-align:center;color:var(--label);margin:6px 0 22px;direction:rtl}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;direction:rtl}
+@media (max-width:800px){.cols{grid-template-columns:1fr}}
+.block{border:1px solid var(--border);border-radius:10px;background:var(--block);padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.blabel{display:inline-block;font-size:13px;color:var(--label);background:var(--soft);border:1px solid var(--border);border-radius:6px;padding:1px 8px;margin-bottom:8px}
+textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font:inherit;color:inherit;resize:vertical;direction:rtl;background:#fff}
+textarea:focus{outline:2px solid #fdba74;border-color:#fdba74}
+#out{min-height:150px;white-space:pre-wrap;direction:rtl}
+.btns{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;height:42px;border-radius:8px;font:600 16px inherit;cursor:pointer;border:1px solid var(--border);background:#f3f4f6;color:var(--ink)}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.primary:hover{background:var(--orange-d)} .btn:disabled{opacity:.55;cursor:not-allowed}
+.examples{margin-top:16px;direction:rtl}
+.examples .blabel{margin-bottom:6px}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.ex button{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--soft);border-radius:6px;padding:4px 10px;cursor:pointer}
+.ex button:hover{border-color:var(--orange);background:var(--orange-soft)}
+h2{font-size:18px;margin:30px 0 10px}
+.trace{display:grid;gap:8px}
+.ev{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:14px}
+@media (max-width:640px){.ev{grid-template-columns:1fr}}
+.ev b{font:600 13px var(--mono);color:var(--orange-d)}
+.ev .d{direction:rtl;text-align:right}
+.chunk{border-top:1px dashed var(--border);padding-top:6px;margin-top:6px;font-size:13.5px}
+.chunk .m{font:400 12px var(--mono);color:var(--label);direction:ltr;text-align:left}
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:800px){.kb{grid-template-columns:1fr}}
+.kb pre{margin:0;white-space:pre-wrap;font:400 12.5px/1.55 var(--mono);direction:rtl;text-align:right;max-height:220px;overflow:auto}
+.note{font-size:13px;color:var(--label);margin-top:10px}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font:600 14px system-ui,sans-serif"><a href="../../">← Michal Sprung</a><a href="https://github.com/michal329/Rag-with-LamaIndex" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+
+<div class="wrap">
+  <div class="demo"><span>Interactive demo of <b>Rag-with-LamaIndex</b>: the same workflow and prompts, running on the project's own Markdown knowledge base.</span><span id="mode" class="mode demo">Checking connection…</span></div>
+  <h1>Event-Driven RAG System</h1>
+  <p class="desc">Workflow מבוסס אירועים ל-RAG על קבצי Markdown</p>
+
+  <div class="cols">
+    <div class="block">
+      <label class="blabel" for="q">שאל שאלה</label>
+      <textarea id="q" rows="4" placeholder="למשל: מה הוא RAG?"></textarea>
+      <div class="btns"><button class="btn" id="clear" type="button">Clear</button><button class="btn primary" id="submit" type="button">Submit</button></div>
+    </div>
+    <div class="block"><span class="blabel">תשובה</span><div id="out"></div></div>
+  </div>
+  <div class="examples"><span class="blabel">Examples</span><div class="ex" id="ex"><button>מה הוא RAG?</button><button>מה השלבים בתכנית העבודה של RAG?</button><button>אילו כלים יש ל-Agentic Coding?</button><button>מה עושה launch() ב-Gradio?</button><button>מה זה Pinecone?</button></div></div>
+
+  <h2>Workflow events</h2>
+  <div class="trace" id="trace"><div class="ev"><b>waiting</b><div class="d">שאלי שאלה כדי לראות את ה-Workflow רץ: validate_input → retrieve_context → validate_results → generate_answer → finish</div></div></div>
+
+  <h2>Knowledge base (data/md_files)</h2>
+  <div class="kb" id="kb"></div>
+  <p class="note" id="modenote"></p>
+</div>
+
+<script>
+const DOCS = {"agentic_coding.md": "# מטלות Agentic Coding\n\n## מהו Agentic Coding?\nAgentic Coding הוא שימוש בכלים כמו Cursor, Claude Code, Kiro וחברים כדי לפתח קוד במהירות על ידי שימוש ב-AI.\n\n## יתרונות\n1. מהירות פיתוח גבוהה\n2. פחות שגיאות\n3. טוב יותר לפרוטוטיפים\n4. טוב יותר להבנת קוד\n\n## כלים זמינים\n- Cursor Editor\n- Claude Code\n- Kiro\n- GitHub Copilot\n- Cody\n", "gradio_intro.md": "# Gradio - ממשקי משתמש ל-LLM\n\n## מהו Gradio?\nGradio הוא ספרייה פייתון לבניית ממשקי משתמש לדגמים של ML ו-LLM.\n\n## דוגמה פשוטה\n```python\nimport gradio as gr\n\ndef greet(name):\n    return f\"Hello {name}!\"\n\niface = gr.Interface(fn=greet, inputs=\"text\", outputs=\"text\")\niface.launch()\n```\n\n## רכיבים זמינים\n- Textbox\n- Textarea\n- Image\n- Slider\n- Dropdown\n- Button\n- ו-הרבה עוד\n\n## שיטת launch()\n`launch()` מפתחת הקובץ באתר מקומי על localhost בפורט 7860.\n", "rag_guide.md": "# RAG - Retrieval-Augmented Generation\n\n## מה זה RAG?\nRAG הוא שיטה לשילוב חיפוש מידע עם יצירת תשובות בעזרת LLM.\n\n## תכניות עבודה\n1. טעינת מסמכים\n2. יצירת embeddings\n3. אינדקסציה בווקטור סטור\n4. חיפוש סמנטי\n5. צירוף תוצאות עם LLM\n\n## שימוש ב-LlamaIndex\nLlamaIndex הוא פרימוורק מעולה ל-RAG עם תמיכה בכמה וקטור סטורים.\n\n## שימוש ב-Cohere\nCohere מספק מודלים לembedding ו-LLM.\n\n## שימוש ב-Pinecone\nPinecone היא מסד נתונים וקטורי מנוהל בענן.\n"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+let sample = null, live = false, busy = false;
+
+/* ---- indexing: split each document into "##" sections (nodes), with title metadata ---- */
+const NODES = [];
+for (const [file, text] of Object.entries(DOCS)) {
+  const title = (text.split('\n')[0] || '').replace(/#/g, '').trim();
+  const parts = text.split(/\n(?=## )/);
+  const hasBody = p => p.split('\n').some(l => l.trim() && !l.trim().startsWith('#'));
+  parts.forEach((p, i) => { if (hasBody(p)) NODES.push({ file, title, text: p.trim(), id: file + '#' + i }); });
+}
+const STOP = new Set('של את על עם זה זו הוא היא מה מהו מהי או גם כמו לא כן יש אין כדי the a an of to in and is for with on by what how'.split(' '));
+const tok = s => s.toLowerCase().replace(/[^\p{L}\p{N}\s.-]/gu, ' ').split(/\s+/).map(w => w.replace(/^[והבלמשכ](?=[א-ת]{3,})/, '')).filter(w => w.length > 1 && !STOP.has(w));
+const DF = new Map(); NODES.forEach(n => { n.tokens = tok(n.title + ' ' + n.text); new Set(n.tokens).forEach(t => DF.set(t, (DF.get(t) || 0) + 1)); });
+const idf = t => Math.log(1 + NODES.length / (1 + (DF.get(t) || 0)));
+const vec = ts => { const v = new Map(); ts.forEach(t => v.set(t, (v.get(t) || 0) + 1)); for (const [t, c] of v) v.set(t, (1 + Math.log(c)) * idf(t)); return v; };
+NODES.forEach(n => n.v = vec(n.tokens));
+const cos = (a, b) => { let d = 0, na = 0, nb = 0; for (const [t, x] of a) { na += x * x; if (b.has(t)) d += x * b.get(t); } for (const x of b.values()) nb += x * x; return d / (Math.sqrt(na * nb) || 1); };
+const retrieve = (q, k = 5) => { const qv = vec(tok(q)); return NODES.map(n => ({ n, score: cos(qv, n.v) })).sort((a, b) => b.score - a.score).slice(0, k); };
+
+/* ---- the same helpers as src/main.py ---- */
+function normalizeQuery(q) { const s = (q || '').trim(); if (!s) throw 'query_empty'; if (s.length < 3) throw 'query_too_short'; return s; }
+const expandQueryForRetry = (q, reason) => reason === 'no_results' ? `ניסיון נוסף: ${q}` : reason === 'low_confidence' ? `תמצית והקשר: ${q}` : q;
+const shouldRetry = (nodes, min = 0.2) => !nodes.length || nodes[0].score === 0 ? [true, 'no_results'] : nodes[0].score < min ? [true, 'low_confidence'] : [false, ''];
+const buildContextBlock = nodes => nodes.length ? nodes.map((x, i) => `[${i + 1}] source=${x.n.file} | title=${x.n.title} | score=${x.score.toFixed(3)}\n${x.n.text}`).join('\n\n') : 'אין קטעי הקשר זמינים.';
+const buildPrompt = (q, ctx) => `הסתמך על ההקשר הבא בלבד כדי לענות על השאלה.\nאם אין בהקשר תשובה, אמור שאינך יודע.\n\nהקשר:\n${ctx}\n\nשאלה: ${q}\nתשובה:`;
+
+/* ---- trace ---- */
+function ev(name, html) { const d = document.createElement('div'); d.className = 'ev'; d.innerHTML = `<b>${esc(name)}</b><div class="d">${html}</div>`; $('trace').append(d); return d; }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---- workflow: validate_input → retrieve_context → validate_results (retry once) → generate_answer → finish ---- */
+async function run(query) {
+  busy = true; $('submit').disabled = true; $('out').textContent = ''; $('trace').innerHTML = '';
+  try {
+    let q;
+    try { q = normalizeQuery(query); ev('StartEvent → validate_input', `query = "${esc(query.trim())}" ✓`); }
+    catch (e) { const msg = e === 'query_empty' ? 'שגיאה: השאילתה ריקה. אנא נסה שנית.' : 'שגיאה: השאילתה קצרה מדי. נסה לתאר את הבעיה בפירוט.'; ev('StopEvent', esc(msg)); $('out').textContent = msg; return; }
+    let retry = 0, nodes;
+    for (;;) {
+      await sleep(250); nodes = retrieve(q, 5).filter(x => x.score > 0);
+      ev(retry ? 'RetrySearchEvent → retrieve_context' : 'InputValidatedEvent → retrieve_context', `similarity_top_k=5 · נמצאו ${nodes.length} קטעים` + nodes.slice(0, 3).map(x => `<div class="chunk"><div class="m">${esc(x.n.file)} · score=${x.score.toFixed(3)}</div>${esc(x.n.text.slice(0, 140))}${x.n.text.length > 140 ? '…' : ''}</div>`).join(''));
+      const [again, reason] = shouldRetry(nodes);
+      if (!again) { ev('RetrievalDoneEvent → validate_results', `best score ${nodes[0].score.toFixed(3)} ≥ סף ← ממשיכים ליצירת תשובה`); break; }
+      if (retry >= 1) { const msg = 'לא מצאתי תוצאות מספיק רלוונטיות במאגר. נסה לנסח את השאלה אחרת או הוסף מידע נוסף.'; ev('StopEvent', esc(msg)); $('out').textContent = msg; return; }
+      retry++; q = expandQueryForRetry(q, reason); ev('validate_results → RetrySearchEvent', `${esc(reason)} ← שאילתה מורחבת: "${esc(q)}"`);
+    }
+    const prompt = buildPrompt(query.trim(), buildContextBlock(nodes));
+    const gen = ev('SynthesisReadyEvent → generate_answer', live ? 'שולח את הפרומפט וההקשר ל-LLM…' : 'מצב הדגמה: מחזיר את הקטע הרלוונטי ביותר (בלי LLM)');
+    if (live) {
+      try { await sample(prompt, { cache: false, onText: ({ text }) => { $('out').textContent = text; } }); gen.querySelector('.d').textContent = 'ה-LLM ענה על סמך ההקשר בלבד ✓'; }
+      catch (e) { if (['not_granted', 'sampling_disabled'].includes(e?.code)) { setMode(false); } $('out').textContent = e?.text || 'שגיאה בפנייה ל-LLM. נסי שוב.'; return; }
+    } else {
+      $('out').textContent = nodes[0].n.text.replace(/^##\s*/, '') + `\n\n(מקור: ${nodes[0].n.file})`;
+    }
+    ev('AnswerReadyEvent → finish', 'StopEvent(result=answer) ✓');
+  } finally { busy = false; $('submit').disabled = false; }
+}
+
+function setMode(isLive) {
+  live = isLive; const m = $('mode');
+  m.className = 'mode ' + (isLive ? 'live' : 'demo');
+  m.textContent = isLive ? 'Live · answers by Claude' : 'Demo · extractive answers';
+  $('modenote').textContent = isLive
+    ? 'Retrieval runs in your browser (TF-IDF over the "##" sections of the knowledge base); the answer is generated by Claude through your claude.ai account (it asks once). The original project uses Cohere embed-multilingual-v3.0 embeddings, a LlamaIndex VectorStoreIndex and Cohere command-r for generation.'
+    : 'Interactive demo: retrieval and the workflow events run for real in your browser (TF-IDF), and the answer is the best-matching passage instead of generated text. The original project uses Cohere embeddings, a LlamaIndex VectorStoreIndex and Cohere command-r.';
+}
+
+$('kb').innerHTML = Object.entries(DOCS).map(([f, t]) => `<div class="block"><span class="blabel" style="direction:ltr">${esc(f)}</span><pre>${esc(t)}</pre></div>`).join('');
+$('submit').onclick = () => !busy && run($('q').value);
+$('clear').onclick = () => { $('q').value = ''; $('out').textContent = ''; };
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('submit').click(); } });
+$('ex').onclick = e => { const b = e.target.closest('button'); if (b && !busy) { $('q').value = b.textContent; run(b.textContent); } };
+setMode(false); $('mode').textContent = 'Checking connection…';
+(async () => { try { sample = await window.claude?.use?.('sample'); } catch { sample = null; } setMode(!!sample); })();
+</script>
+
+</body>
+</html>

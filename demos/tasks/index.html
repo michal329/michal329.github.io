@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>Conversational Task Agent</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f4f5f8; --surface:#fff; --sunk:#eceef4; --ink:#151832; --mute:#5b6080; --rule:#dadde8;
+  --acc:#3b47d6; --acc-ink:#fff; --acc-soft:#e3e6ff; --amber:#a96a06; --amber-soft:#fbefd6; --ok:#1f8a5b; --ok-soft:#dcf3e8; --bad:#c2343a; --bad-soft:#fbe3e4;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1229;--surface:#171b38;--sunk:#131733;--ink:#eceef8;--mute:#9aa0c4;--rule:#2b315c;--acc:#8c96ff;--acc-ink:#0f1229;--acc-soft:#242a5c;--amber:#f5b342;--amber-soft:#3a2f17;--ok:#4cc38a;--ok-soft:#173a2b;--bad:#ff7a7a;--bad-soft:#3a1a22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1229;--surface:#171b38;--sunk:#131733;--ink:#eceef8;--mute:#9aa0c4;--rule:#2b315c;--acc:#8c96ff;--acc-ink:#0f1229;--acc-soft:#242a5c;--amber:#f5b342;--amber-soft:#3a2f17;--ok:#4cc38a;--ok-soft:#173a2b;--bad:#ff7a7a;--bad-soft:#3a1a22;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:24px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.label{font:600 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.mode{font:600 12px var(--mono);padding:5px 10px;border-radius:99px;display:inline-flex;gap:8px;align-items:center}
+.mode i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.mode.live{background:var(--ok-soft);color:var(--ok)} .mode.demo{background:var(--amber-soft);color:var(--amber)}
+h1{font:800 clamp(32px,4.6vw,48px)/1.02 var(--display);letter-spacing:-.03em;margin:14px 0 8px}
+.lede{color:var(--mute);max-width:52em;margin:0}
+.note{font-size:13.5px;color:var(--mute);margin-top:8px;max-width:60em}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:16px;min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.ph h2{font:700 18px var(--display);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:10px;font:600 15px var(--body);border:1px solid var(--rule);color:var(--ink);background:var(--surface);cursor:pointer}
+.btn.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.small{height:32px;padding:0 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+#chat{padding:16px;display:grid;gap:12px;min-height:300px;max-height:540px;overflow:auto;align-content:start}
+.msg{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.av{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:600 11px var(--mono);background:var(--sunk);color:var(--mute)}
+.msg.ai .av{background:var(--acc);color:var(--acc-ink)}
+.bub{background:var(--sunk);border-radius:12px;padding:10px 12px;min-width:0;white-space:pre-wrap}
+.call{display:block;font:400 12px var(--mono);color:var(--acc);overflow-wrap:anywhere;white-space:normal;margin-bottom:4px}
+.thinking{color:var(--mute);font-style:italic}
+.err{color:var(--bad)}
+form.say{display:flex;gap:10px;padding:14px;border-top:1px solid var(--rule)}
+form.say input{flex:1;min-width:0;height:42px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 12px;font:400 15px var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.chips button{font:500 13px var(--body);border:1px dashed var(--rule);background:none;color:var(--mute);border-radius:8px;padding:5px 10px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.tw{overflow-x:auto}
+th{font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule)}
+td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.code{font:500 12px var(--mono);color:var(--mute);white-space:nowrap}
+td.type{white-space:nowrap}
+tr.flash td{animation:flash 1.6s ease-out}
+@keyframes flash{from{background:var(--acc-soft)}to{background:transparent}}
+.st{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:3px 7px;border-radius:5px;white-space:nowrap}
+.st.pending{background:var(--amber-soft);color:var(--amber)} .st.active{background:var(--acc-soft);color:var(--acc)} .st.completed{background:var(--ok-soft);color:var(--ok)}
+.type{font-size:12.5px;color:var(--mute)}
+.empty{padding:28px 16px;color:var(--mute);text-align:center}
+.toast{margin:0 14px 14px;padding:10px 12px;border-radius:10px;background:var(--bad-soft);color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.foot{font-size:12.5px;color:var(--mute);padding:10px 16px}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font:600 14px system-ui,sans-serif"><a href="../../">← Michal Sprung</a><a href="https://github.com/michal329/task-agent" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+
+<div class="wrap">
+  <div class="top"><span class="label">Conversational task agent · interactive demo</span><span id="mode" class="mode demo"><i></i>Checking connection…</span></div>
+  <h1>Manage tasks by just saying it.</h1>
+  <p class="lede">The model gets four functions: <code>get_tasks</code>, <code>add_task</code>, <code>update_task</code> and <code>delete_task</code>. It decides which to call, the page runs them on the board on the left, and the result goes back to the model until it can answer.</p>
+  <p class="note" id="modenote"></p>
+
+  <div class="layout">
+    <section class="panel" aria-label="Task board">
+      <div class="ph"><h2>Task board</h2><button class="btn small" id="reset" type="button">Reset examples</button></div>
+      <div class="tw"><table><thead><tr><th>Code</th><th>Task</th><th>Type</th><th>Due</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div id="empty" class="empty" hidden>No tasks. Ask the agent to add one.</div>
+      <div id="undo" class="toast" hidden><span id="undotext"></span><button class="btn small" id="undobtn">Undo</button></div>
+      <p class="foot">Example tasks, stored only in your browser.</p>
+    </section>
+    <section class="panel" aria-label="Chat with the agent">
+      <div class="ph"><h2>Agent</h2><span class="label" id="tier"></span></div>
+      <div id="chat"></div>
+      <div class="chips" id="examples"><button type="button">What's still pending?</button><button type="button">Add a work task: send the weekly report by Friday</button><button type="button">Mark the dentist appointment as completed</button></div>
+      <form class="say" id="say"><label for="msg" hidden>Message</label><input id="msg" placeholder="e.g. Add a personal task to call mom tomorrow" autocomplete="off"><button class="btn primary" id="send">Send</button><button class="btn" type="button" id="stop" hidden>Stop</button></form>
+    </section>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const today = new Date(); const iso = d => d.toISOString().slice(0, 10);
+const plus = n => { const d = new Date(today); d.setDate(d.getDate() + n); return iso(d); };
+const SEED = () => [
+  { code: 'T-101', title: 'Prepare demo for client meeting', description: '', task_type: 'work', start_date: iso(today), end_date: plus(2), status: 'active' },
+  { code: 'T-102', title: 'Dentist appointment', description: '', task_type: 'personal', start_date: plus(1), end_date: plus(1), status: 'pending' },
+  { code: 'T-103', title: 'Review pull request on data loader', description: '', task_type: 'urgent', start_date: iso(today), end_date: iso(today), status: 'pending' },
+  { code: 'T-104', title: 'Read LangGraph docs on interrupts', description: '', task_type: 'personal', start_date: plus(-3), end_date: plus(-1), status: 'completed' },
+];
+let tasks, next, sample = null, live = false, ctl = null, busy = false, lastDeleted = null;
+function load() { try { const s = JSON.parse(localStorage.getItem('task-agent-v1')); if (s && Array.isArray(s.tasks)) { tasks = s.tasks; next = s.next; return; } } catch {} tasks = SEED(); next = 105; }
+function save() { try { localStorage.setItem('task-agent-v1', JSON.stringify({ tasks, next })); } catch {} }
+function draw(flash) {
+  $('rows').innerHTML = tasks.map(t => `<tr class="${t.code === flash ? 'flash' : ''}"><td class="code">${esc(t.code)}</td><td>${esc(t.title)}${t.description ? `<div class="type">${esc(t.description)}</div>` : ''}</td><td class="type">${esc(t.task_type || '—')}</td><td class="type">${esc(t.end_date || '—')}</td><td><span class="st ${esc(t.status)}">${esc(t.status)}</span></td></tr>`).join('');
+  $('empty').hidden = tasks.length > 0;
+}
+
+/* ---- the four tools (same shape as the original's FunctionDeclarations) ---- */
+const S = v => v == null ? '' : String(v).slice(0, 200);
+const find = code => tasks.find(t => t.code.toLowerCase() === S(code).toLowerCase());
+const TOOLS = [
+  { name: 'get_tasks', description: 'Retrieves tasks as a JSON list. Optional filters: status (pending|active|completed), task_type (work|personal|urgent), start_date, end_date (YYYY-MM-DD, tasks due within the range).',
+    inputSchema: { type: 'object', properties: { status: { type: 'string' }, task_type: { type: 'string' }, start_date: { type: 'string' }, end_date: { type: 'string' } } },
+    execute: i => tasks.filter(t => (!i.status || t.status === S(i.status)) && (!i.task_type || t.task_type === S(i.task_type)) && (!i.start_date || (t.end_date || '') >= S(i.start_date)) && (!i.end_date || (t.end_date || '') <= S(i.end_date))) },
+  { name: 'add_task', description: 'Adds a new task. Status is set to pending and a unique code (T-###) is generated. Returns the created task.',
+    inputSchema: { type: 'object', properties: { title: { type: 'string' }, description: { type: 'string' }, task_type: { type: 'string', description: 'work, personal or urgent' }, start_date: { type: 'string', description: 'YYYY-MM-DD' }, end_date: { type: 'string', description: 'YYYY-MM-DD deadline' } }, required: ['title'] },
+    execute: i => { if (!S(i.title).trim()) throw new Error('title is required'); if (tasks.length >= 40) throw new Error('board is full (40 tasks)'); const t = { code: 'T-' + next++, title: S(i.title), description: S(i.description), task_type: S(i.task_type) || 'personal', start_date: S(i.start_date) || iso(today), end_date: S(i.end_date), status: 'pending' }; tasks.push(t); save(); draw(t.code); return t; } },
+  { name: 'update_task', description: 'Updates a task by its code: status (pending|active|completed), title, task_type or end_date. If you only know the title, call get_tasks first to find the code. Returns the updated task.',
+    inputSchema: { type: 'object', properties: { code: { type: 'string' }, status: { type: 'string' }, title: { type: 'string' }, task_type: { type: 'string' }, end_date: { type: 'string' } }, required: ['code'] },
+    execute: i => { const t = find(i.code); if (!t) throw new Error('no task with code ' + S(i.code)); for (const k of ['status', 'title', 'task_type', 'end_date']) if (i[k] != null && S(i[k])) t[k] = S(i[k]); save(); draw(t.code); return t; } },
+  { name: 'delete_task', description: 'Deletes a task by its code. If you only know the title, call get_tasks first. The user can undo a deletion from the board.',
+    inputSchema: { type: 'object', properties: { code: { type: 'string' } }, required: ['code'] },
+    execute: i => { const t = find(i.code); if (!t) throw new Error('no task with code ' + S(i.code)); tasks = tasks.filter(x => x !== t); lastDeleted = t; save(); draw(); $('undotext').textContent = `Deleted ${t.code} · ${t.title}`; $('undo').hidden = false; return { deleted: t.code }; } },
+];
+$('undobtn').onclick = () => { if (lastDeleted) { tasks.push(lastDeleted); tasks.sort((a, b) => a.code.localeCompare(b.code)); save(); draw(lastDeleted.code); lastDeleted = null; } $('undo').hidden = true; };
+
+/* ---- chat ---- */
+const turns = [];
+function addMsg(who, html) { const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = `<div class="av">${who === 'ai' ? 'AI' : 'You'}</div><div class="bub">${html}</div>`; $('chat').append(d); $('chat').scrollTop = $('chat').scrollHeight; return d.querySelector('.bub'); }
+function setBusy(b) { busy = b; $('send').disabled = b; $('msg').disabled = b; $('stop').hidden = !b || !live; }
+const RULES = () => `You are a task-management assistant inside a small web app. Today is ${iso(today)} (${today.toLocaleDateString('en-US', { weekday: 'long' })}). Use the provided functions to read and change the user's task board; never claim a change you didn't make with a function. Resolve relative dates ("tomorrow", "Friday") to YYYY-MM-DD. When the user refers to a task by name, call get_tasks to find its code first. Keep replies to one or two short sentences, plain text.`;
+const ERR = { not_granted: 'Claude access was declined for this page. Switching to demo mode.', sampling_disabled: 'Claude isn\'t available for this account. Switching to demo mode.', tools_unavailable: 'Function calling isn\'t available in this view. Switching to demo mode.', rate_limited: 'Too many requests right now. Try again in a minute.', session_expired: 'Your claude.ai session expired. Sign in again to use live mode.', refused: 'Claude declined that request. Try rephrasing.' };
+
+async function send(text) {
+  addMsg('u', esc(text)); setBusy(true);
+  const bub = addMsg('ai', '<span class="thinking">Thinking…</span>');
+  let calls = '';
+  const wrap = tools => tools.map(t => ({ ...t, execute: async (input, ctx) => {
+    calls += `<span class="call">→ ${esc(t.name)}(${esc(JSON.stringify(input))})</span>`;
+    bub.innerHTML = calls + '<span class="thinking">Working…</span>';
+    if (ctx?.signal?.aborted) throw new Error('stopped');
+    return t.execute(input || {});
+  } }));
+  if (live) {
+    ctl = new AbortController(); turns.push({ role: 'user', content: text });
+    while (turns.length > 12) turns.splice(0, 2);
+    try {
+      let shown = '';
+      const { text: answer } = await sample([{ role: 'user', content: RULES() }, ...turns], { tools: wrap(TOOLS), modelTier: 'quick', signal: ctl.signal, onText: ({ text: t }) => { shown = t; bub.innerHTML = calls + esc(t.trim()); } });
+      const final = answer.split(/\n\s*\n/).filter(Boolean).pop() || answer;
+      bub.innerHTML = calls + esc(final.trim());
+      turns.push({ role: 'assistant', content: final.trim() });
+    } catch (e) {
+      turns.pop();
+      if (e?.code === 'cancelled') bub.innerHTML = calls + '<span class="thinking">Stopped.</span>';
+      else { bub.innerHTML = calls + `<span class="err">${esc(ERR[e?.code] || 'Something went wrong on the way to Claude. Try again.')}</span>`; if (['not_granted', 'sampling_disabled', 'tools_unavailable'].includes(e?.code)) setMode(false); }
+    }
+  } else {
+    await demo(text, wrap(TOOLS), bub);
+  }
+  setBusy(false); $('msg').focus();
+}
+
+/* ---- demo mode: scripted tool calls for the example prompts ---- */
+async function demo(text, tools, bub) {
+  const T = Object.fromEntries(tools.map(t => [t.name, t])), wait = ms => new Promise(r => setTimeout(r, ms));
+  const q = text.toLowerCase(); let reply;
+  await wait(500);
+  if (q.includes('pending')) { const r = await T.get_tasks.execute({ status: 'pending' }); reply = r.length ? `You have ${r.length} pending: ${r.map(t => t.title).join('; ')}.` : 'Nothing is pending.'; }
+  else if (q.includes('weekly report')) { const fri = new Date(today); fri.setDate(fri.getDate() + ((5 - fri.getDay() + 7) % 7 || 7)); const t = await T.add_task.execute({ title: 'Send the weekly report', task_type: 'work', end_date: iso(fri) }); reply = `Added ${t.code} "${t.title}", due ${t.end_date}.`; }
+  else if (q.includes('dentist')) { const r = await T.get_tasks.execute({}); await wait(400); const d = r.find(t => /dentist/i.test(t.title)); if (d) { await T.update_task.execute({ code: d.code, status: 'completed' }); reply = `Marked ${d.code} "${d.title}" as completed.`; } else reply = 'I couldn\'t find a dentist task.'; }
+  else reply = 'This demo runs only the three example prompts. The full agent is in the GitHub repository.';
+  await wait(300); bub.innerHTML = bub.innerHTML.replace('<span class="thinking">Working…</span>', '').replace('<span class="thinking">Thinking…</span>', '') + esc(reply);
+}
+
+function setMode(isLive) {
+  live = isLive; const m = $('mode');
+  m.className = 'mode ' + (isLive ? 'live' : 'demo');
+  m.innerHTML = `<i></i>${isLive ? 'Live · running on Claude' : 'Demo · scripted'}`;
+  $('tier').textContent = isLive ? 'Claude · function calling' : 'scripted examples';
+  $('modenote').textContent = isLive
+    ? 'Live mode: the agent runs on Claude through this page, using your claude.ai account (it asks once before the first call). The original project runs the same loop on Google Gemini function calling.'
+    : 'Interactive demo: the three example prompts replay scripted tool calls that make real changes on the board. The original project runs this loop on an LLM hosted by Groq, with a FastAPI backend and SQLite.';
+}
+
+$('say').onsubmit = e => { e.preventDefault(); const t = $('msg').value.trim(); if (!t || busy) return; $('msg').value = ''; send(t.slice(0, 500)); };
+$('examples').onclick = e => { const b = e.target.closest('button'); if (b && !busy) send(b.textContent); };
+$('stop').onclick = () => ctl?.abort();
+$('reset').onclick = () => { tasks = SEED(); next = 105; save(); draw(); $('undo').hidden = true; };
+load(); draw(); setMode(false); $('mode').innerHTML = '<i></i>Checking connection…';
+(async () => {
+  try { sample = await window.claude?.use?.('sample'); } catch { sample = null; }
+  let tools = false; if (sample) { try { tools = !!(await sample.limits())?.tools; } catch {} }
+  setMode(!!(sample && tools));
+})();
+</script>
+
+</body>
+</html>

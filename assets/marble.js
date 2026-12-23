@@ -162,20 +162,31 @@
   botAt = performance.now() + 2500;
   gauge(); wake();
 
-  /* ---------- Visit counter ----------
-     The badge service counts one view each time its image loads. It sends no CORS header,
-     so the number is shown as the image itself. Only the real site counts; open the site
-     once with #me to stop counting this browser. */
-  const HOST = 'michal329.github.io', id = $('jobid');
+  /* ---------- Visit counter: every visit is a marble in the bowl ----------
+     The badge counts one view each time its image loads, but sends no CORS header, so the
+     number itself is read (without counting) through shields.io, which does. Only the real
+     site counts; open the site once with #me to stop counting this browser. */
+  const HOST = 'michal329.github.io', id = $('jobid'), BADGE = `https://visitor-badge.laobi.icu/badge?page_id=${HOST}`;
   let mine = false;
   try { if (location.hash === '#me') localStorage.setItem('nocount', '1'); mine = !!localStorage.getItem('nocount'); } catch {}
   const show = () => { $('count').hidden = false; };
-  if (location.hostname !== HOST) { id.textContent = 'preview'; show(); }
-  else if (mine) { id.textContent = 'not counted'; show(); }
+  const readCount = async () => {
+    const url = encodeURIComponent(`${BADGE}&query_only=true&t=${Date.now()}`);
+    const r = await fetch(`https://img.shields.io/badge/dynamic/xml.json?label=n&query=%2F%2F*%5Blocal-name()%3D'text'%5D%5Blast()%5D&url=${url}`, { referrerPolicy: 'no-referrer' });
+    const n = parseInt((await r.json()).value, 10);
+    if (!(n > 0)) throw new Error('no count');
+    return n;
+  };
+  if (location.hostname !== HOST) { id.textContent = 'preview'; show(); window.fillBowl(+new URLSearchParams(location.search).get('marbles') || 64); }
+  else if (mine) { id.textContent = 'not counted'; show(); readCount().then(window.fillBowl).catch(() => {}); }
   else {
     const img = new Image(); img.referrerPolicy = 'no-referrer'; img.alt = 'Number of page views';
-    img.onload = () => { if (img.naturalWidth > 10) { id.replaceChildren(img); show(); } }; // filters answer with a 1px image
-    img.src = `https://visitor-badge.laobi.icu/badge?page_id=${HOST}&left_text=%20&left_color=%23072a32&right_color=%23072a32`;
+    img.onload = () => {
+      if (img.naturalWidth <= 10) return; // filters answer with a 1px image
+      readCount().then(n => { id.textContent = n.toLocaleString('en'); show(); window.fillBowl(n); })
+        .catch(() => { id.replaceChildren(img); show(); });
+    };
+    img.src = `${BADGE}&left_text=%20&left_color=%23072a32&right_color=%23072a32`;
   }
 
   /* ---------- Trip Agent: the same agent on two harnesses ---------- */

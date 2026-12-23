@@ -124,3 +124,8 @@ nav .short{display:none}
 @keyframes nudge{0%,70%,100%{transform:none}78%{transform:translateY(-9px) rotate(-2deg)}88%{transform:translateY(2px)}}
 @media(max-width:980px){nav #sound{display:none}nav #navlinks.open #sound{display:grid}}
 @media print{.letgo{display:none}}
+
+/* visitors in the bowl */
+#pile .row{opacity:0}#bowl.seen .row{opacity:1;animation:pour .7s cubic-bezier(.4,0,.6,1) both}
+@keyframes pour{0%{opacity:0;transform:translateY(-120px)}30%{opacity:1}70%{transform:none}84%{transform:translateY(-7px)}100%{opacity:1;transform:none}}
+.crowd{margin:14px auto 0;text-align:center;font-weight:600;font-size:18px}.crowd b{font:800 40px/1 var(--disp);margin-right:4px}

@@ -289,7 +289,7 @@ dialog{border:0;border-radius:26px;padding:clamp(22px,4vw,40px);width:min(720px,
 <li><span>github.com/michal329</span><a class="btn" href="https://github.com/michal329" target="_blank" rel="noopener">Open GitHub</a></li>
 </ul>
 </div>
-<div><svg id="bowl" viewBox="0 0 460 330" aria-hidden="true"></svg><p id="landed" aria-live="polite"></p></div>
+<div><svg id="bowl" viewBox="0 0 460 330" aria-hidden="true"></svg><p class="crowd" id="crowd" hidden></p><p id="landed" aria-live="polite"></p></div>
 </div></section>
 <svg id="top-layer" aria-hidden="true"></svg>
 </div>
@@ -324,6 +324,10 @@ const gear=(x,y,r,n,fill,cls='')=>{let d='';for(let i=0;i<n*4;i++){const a=(i+.5
 const ball=(x,y,r,c='#ff4f2e',x2='')=>`<g ${x2}><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.33}" cy="${y-r*.36}" r="${r*.26}" fill="#fff" opacity=".75"/></g>`;
 /* polyline with rounded corners */
 const round=(p,r)=>{let d=`M${p[0]}`;for(let i=1;i<p.length-1;i++){const[a,b,c]=[p[i-1],p[i],p[i+1]],u=(q)=>{const l=Math.hypot(q[0]-b[0],q[1]-b[1])||1,k=Math.min(r,l/2)/l;return[b[0]+(q[0]-b[0])*k,b[1]+(q[1]-b[1])*k]};d+=`L${u(a)}Q${b} ${u(c)}`}return d+`L${p.at(-1)}`};
+/* points along a path of M, L and Q commands. The browser's getPointAtLength took seconds on the page-long track. */
+const ruler=d=>{const P=[],L=[0];let c;for(const[,k,a]of d.matchAll(/([MLQ])([^MLQ]+)/g)){const v=a.trim().split(/[\s,]+/).map(Number);if(k==='Q')for(let i=1;i<=16;i++){const t=i/16,u=1-t;P.push([u*u*c[0]+2*u*t*v[0]+t*t*v[2],u*u*c[1]+2*u*t*v[1]+t*t*v[3]])}else P.push([v[0],v[1]]);c=P.at(-1)}
+  for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+  return{len:L.at(-1),at:l=>{l=Math.max(0,Math.min(l,L.at(-1)));let a=0,b=L.length-1;while(b-a>1){const m=a+b>>1;L[m]<=l?a=m:b=m}const t=(l-L[a])/(L[b]-L[a]||1);return{x:P[a][0]+(P[b][0]-P[a][0])*t,y:P[a][1]+(P[b][1]-P[a][1])*t}}}};
 const chute=(d,w=22)=>`<path d="${d}" transform="translate(0 4)" fill="none" stroke="#0004" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#a97c33" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e3b465" stroke-width="${w-3}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#072a32" stroke-width="${w-9}" stroke-linejoin="round" stroke-linecap="round"/>`;
 
 /* ---------- hero machine: a closed loop, lift wheel up, chutes down ---------- */
@@ -340,8 +344,8 @@ ${gear(655,560,66,14,'#ffdccb')}${gear(560,598,34,8,'#e3b465','b')}
 <g transform="translate(238 386)"><path d="M-22 26V-34M22 26V-34" stroke="#ffdccb" stroke-width="9" stroke-linecap="round"/><g id="hgate"><rect x="-27" y="-22" width="54" height="13" rx="6" fill="#ff4f2e"/></g></g>
 <text x="118" y="128">Data in</text><text x="196" y="446">Human check</text>
 <g id="bell" style="transform-origin:128px 470px"><path d="M100 500c4-10 6-16 6-26a22 22 0 0 1 44 0c0 10 2 16 6 26z" transform="translate(0 -28)" fill="#e3b465" stroke="#a97c33" stroke-width="3"/></g><text x="166" y="478">Result</text>`;
-const hp=$('hp'),L=hp.getTotalLength(),pts=[],cs=[];
-for(let l=0;l<=L;l+=4){const p=hp.getPointAtLength(l);pts.push([p.x,p.y])}
+const hp=ruler(d),L=hp.len,pts=[],cs=[];
+for(let l=0;l<=L;l+=4){const p=hp.at(l);pts.push([p.x,p.y])}
 /* gravity feel: speed builds on every slope and resets in the bend */
 let v=0,t=0,time=[0],prev=1;for(let i=1;i<pts.length;i++){const dx=pts[i][0]-pts[i-1][0],s=Math.sign(dx)||prev;if(s!==prev)v=.8;prev=s;v=Math.min(3.4,v+.03);t+=1/Math.max(.8,v);time.push(t)}
 const railT=4*P;time.forEach((x,i)=>time[i]=x/t*railT);
@@ -382,7 +386,7 @@ const setSrc=()=>{$('src').innerHTML=SETS[round_%2].map((s,i)=>`<label><input ty
 const picked=()=>{const n=$('src').querySelectorAll(':checked').length;$('approve').disabled=open||!n};
 $('src').addEventListener('change',picked);
 $('approve').onclick=()=>{const n=$('src').querySelectorAll(':checked').length;open=true;picked();$('reject').disabled=true;$('src').querySelectorAll('input').forEach(i=>i.disabled=true);$('gate-h').textContent='Approved. The marble is moving.';
-  say([`<b>resume</b> decision = edit, ${n} source${n>1?'s':''} kept`,'<b>agent</b> writing the summary from approved sources only','<b>done</b> thank you for checking']);kick();window.marbles?.(26)};
+  say([`<b>resume</b> decision = edit, ${n} source${n>1?'s':''} kept`,'<b>agent</b> writing the summary from approved sources only','<b>done</b> thank you for checking']);landed=null;kick();window.marbles?.(26)};
 $('reject').onclick=()=>{round_++;setSrc();say(['<b>resume</b> decision = reject','<b>agent</b> searched again with your feedback','<b>interrupt</b> waiting for a person…'])};
 setSrc();say(['<b>search</b> 3 sources found and grouped','<b>approve</b> tool called by the agent','<b>interrupt</b> waiting for a person…']);
 
@@ -407,6 +411,15 @@ $('dots').innerHTML=[[291,'Kung Fu Chess engine and server'],[47,'Shop API'],[44
 
 /* ---------- bowl ---------- */
 $('bowl').innerHTML=`<ellipse cx="230" cy="318" rx="190" ry="12" fill="#0003"/><path d="M205 250h50l26 62H179z" fill="#072a32"/><path d="M40 128H420C420 214 330 262 230 262S40 214 40 128Z" fill="#0b3a44"/><path d="M52 150C66 214 140 250 230 250c40 0 78-7 110-20-100 4-200-20-250-80Z" fill="#14525e"/><ellipse cx="230" cy="128" rx="204" ry="40" fill="#a97c33"/><ellipse cx="230" cy="122" rx="204" ry="40" fill="#e3b465"/><ellipse cx="230" cy="122" rx="186" ry="30" fill="#072a32"/>`;
+/* every visitor is a marble in the bowl; marbles shrink a size when the bowl fills up */
+$('bowl').insertAdjacentHTML('beforeend','<path d="M62 168C84 226 150 252 230 252S376 226 398 168C350 178 290 182 230 182S110 178 62 168Z" fill="#072a32"/><g id="pile"></g><path d="M78 186c14 26 40 44 72 53" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".28"/>');
+window.fillBowl=n=>{
+  const top=x=>181-13*((x-230)/168)**2,low=x=>168+84*Math.sqrt(Math.max(0,1-((x-230)/170)**2)),C=['#e3b465','#ffdccb','#7cc4c9','#ff4f2e','#fff4ee'];let spots,r;
+  for(r of[15,10.5,7.5,5.2,3.8]){spots=[];let k=0;for(let y=251-r;y>168;y-=r*1.74,k++)for(let x=230-Math.ceil(168/r)*r+(k%2)*r;x<400;x+=2*r)if(y+r*.9<low(x-r*.5)&&y+r*.9<low(x+r*.5)&&y-r>top(x)-2)spots.push([x,y,k]);if(spots.length>=n-1)break}
+  const rows=[];spots.sort((a,b)=>a[2]-b[2]||Math.abs(a[0]-230)-Math.abs(b[0]-230)).slice(0,Math.max(0,n-1)).forEach(([x,y,k],i)=>(rows[k]??=[]).push(ball(x,y,r-.5,C[(i*7+k*3)%5])));
+  $('pile').innerHTML=rows.map((q,k)=>`<g class="row" style="animation-delay:${k*.09}s">${q.join('')}</g>`).join('');
+  const c=$('crowd');c.hidden=false;c.innerHTML=`<b>${n.toLocaleString('en')}</b> ${n===1?'marble':'marbles'} so far`};
+if(!calm)new IntersectionObserver(e=>$('bowl').classList.toggle('seen',e[0].isIntersecting),{threshold:.4}).observe($('bowl'));else $('bowl').classList.add('seen');
 
 /* ---------- the marble's faces: at each stop it becomes the thing that system handles ---------- */
 const ln='fill="none" stroke="#fff4ee" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"';
@@ -427,7 +440,7 @@ $('letgo').onclick=()=>{if($('approve').disabled)$('gate-rig').scrollIntoView();
 const trk=$('track'),top_=$('top-layer'),world=$('world');
 let S=[],len=0,gateL=0,endL=0,cur=0,vel=0,raf=0,last=0,landed=null;
 top_.innerHTML=`<g id="gateg"><path d="M-24 26V-26M24 26V-26" stroke="#0b3a44" stroke-width="10" stroke-linecap="round"/><g id="arm" style="transition:transform .5s"><rect x="-32" y="-7" width="64" height="14" rx="7" fill="#c5310f"/><path d="M-14 -7l-8 14M4 -7l-8 14M22 -7l-8 14" stroke="#fff4ee" stroke-width="5"/></g></g><g id="mb"><g id="mbs"><g id="plain"><circle r="12.5" fill="#1f0701"/><circle r="11" fill="#ff4f2e"/><g id="spin"><path d="M-8 -3a9 9 0 0 1 16 0" fill="none" stroke="#ffdccb" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="-4" cy="-4" r="2.6" fill="#fff" opacity=".85"/></g><g id="face"></g></g><g id="tag"><rect id="tagb" rx="14" height="28" fill="#fff4ee" stroke="#072a32" stroke-width="2.500"/><text id="tagt" y="19"></text></g></g>`;
-let path,tops=[],stage='',small_=false,tagOff=0;
+let path,rule,tops=[],stage='',small_=false,tagOff=0;
 const NOTE=['cluster','agent','yes','trip','chess','shop','contact'];
 const face=k=>{if(k===stage)return;const first=!stage;stage=k;const f=FACE[k];
   $('plain').style.display=f?'none':'';$('face').innerHTML=f?coin(k):'';
@@ -451,12 +464,12 @@ const build=()=>{
     if(s.id=='contact'){const b=$('bowl').getBoundingClientRect(),bx=b.left-o.left+b.width/2,by=b.top-o.top;if(small){p.push([x,by-34],[bx,by-6],[bx,by+b.height*.385])}else{p.pop();p.push([bx,a+128],[bx,by+b.height*.385])}}
     else p.push([x,a+s.offsetHeight-(small?14:26)])});
   const d=round(p,small?18:34);trk.innerHTML=chute(d,30)+`<path id="tp" d="${d}" fill="none" stroke="#ff4f2e" stroke-width="7" stroke-linecap="round"/>`;tops=[...document.querySelectorAll('.stop')].map(s=>[y(s)+(small?70:90),s.id]);stage='';path=$('tp');
-  const t=len?cur/len:0;len=path.getTotalLength();S=[];let my=0;for(let l=0;l<=len;l+=6){const q=path.getPointAtLength(l);my=Math.max(my,q.y);S.push(my)}
+  const t=len?cur/len:0;rule=ruler(d);len=rule.len;S=[];let my=0;for(let l=0;l<=len;l+=6){const q=rule.at(l);my=Math.max(my,q.y);S.push(my)}
   endL=len;gateL=S.findIndex(v=>v>=g[1]-(small?26:34))*6;cur=t*len;$('gateg').setAttribute('transform',`translate(${g})`);kick()};
 const goal=()=>{const vh=innerHeight,mx=document.documentElement.scrollHeight-vh,f=mx>0?scrollY/mx:0,ty=scrollY-world.offsetTop+vh*(.42+.5*f);
   let a=0,b=S.length-1;if(f>.995)return open?endL:Math.min(endL,gateL);while(b-a>1){const c=a+b>>1;S[c]<=ty?a=c:b=c}
   const l=Math.min(endL,a*6);return open?l:Math.min(l,gateL)};
-const place=()=>{const q=path.getPointAtLength(cur);$('mb').setAttribute('transform',`translate(${q.x} ${q.y})`);$('spin').setAttribute('transform',`rotate(${cur/11*57.3})`);$('face').setAttribute('transform',`rotate(${calm?0:Math.sin(cur/70)*16})`);path.style.strokeDasharray=`${cur} ${len+99}`;
+const place=()=>{const q=rule.at(cur);$('mb').setAttribute('transform',`translate(${q.x} ${q.y})`);$('spin').setAttribute('transform',`rotate(${cur/11*57.3})`);$('face').setAttribute('transform',`rotate(${calm?0:Math.sin(cur/70)*16})`);path.style.strokeDasharray=`${cur} ${len+99}`;
   const at_=tops.filter(t=>t[0]<=q.y).at(-1)?.[1]||'';face(at_==='agent'&&open?'yes':FACE[at_]?at_:'plain');
   const st=cur>=endL-4?'in':!open&&cur>=gateL-4?'gate':'';if(st!==landed){landed=st;const el=$('landed');if(st=='in'){window.marbles?.(60);el.textContent='Made it.'}else{el.innerHTML='';if(!open){const a=document.createElement('a');a.href='#gate-rig';a.textContent='Your marble is waiting';el.append(a)}}}};
 const step=n=>{const dt=Math.min(40,n-last||16);last=n;const g=goal(),e=g-cur,want=Math.max(-4.5,Math.min(4.5,e*.0075));vel+=(want-vel)*Math.min(1,dt*.014);cur+=vel*dt;

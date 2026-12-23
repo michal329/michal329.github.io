@@ -178,7 +178,7 @@
     return n;
   };
   if (location.hostname !== HOST) { id.textContent = 'preview'; show(); window.fillBowl(+new URLSearchParams(location.search).get('marbles') || 64); }
-  else if (mine) { id.textContent = 'not counted'; show(); readCount().then(window.fillBowl).catch(() => {}); }
+  else if (mine) readCount().then(n => { id.textContent = n.toLocaleString('en'); $('count').replaceChildren(id, n > 1 ? ' marbles so far' : ' marble so far'); show(); window.fillBowl(n); }).catch(() => {});
   else {
     const img = new Image(); img.referrerPolicy = 'no-referrer'; img.alt = 'Number of page views';
     img.onload = () => {

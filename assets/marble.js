@@ -5,7 +5,7 @@
   const SITE = 'https://michal329.github.io/';
 
   /* ---------- sound: off until asked for ---------- */
-  const SCALE = [392, 440, 523.25, 587.33, 659.25, 783.99, 1046.5];
+  const SCALE = [392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5];
   let audio = null, loud = false;
   window.chime = (k, delay = 0) => {
     if (!loud || !audio || k < 0) return;
@@ -256,10 +256,11 @@
     best: ['Where to look first', '<ul><li><a href="#cluster">Nebius</a> for machine learning on real data.</li><li><a href="#agent">Research Agent</a> and <a href="#trip">Trip Agent</a> for LLM work.</li><li><a href="#chess">Kung Fu Chess</a> and <a href="#shop">Shop API</a> for backend.</li></ul>'],
     roles: ['Roles', 'AI, GenAI and ML engineering, or software and backend work close to AI.'],
     contact: ['Get in touch', '<a href="mailto:sprung5866769@gmail.com">Send an email</a>, open <a href="https://www.linkedin.com/in/michal-sprung-481696412/" target="_blank" rel="noopener">LinkedIn</a> or <a href="Michal_Sprung_CV.pdf" target="_blank">read the CV</a>.'],
+    note: ['Yes please!', 'Reviews, remarks, ideas and advice all fit in <a href="#notes">the postbox</a>.'],
     win: ['Nice scheduling!', 'You beat the real cluster. Next, a marble is waiting for you at <a href="#agent">the second stop</a>.'],
     lose: ['Tough queue.', 'Tip: keep one node clear for the 8-GPU jobs.'],
   };
-  const ASK = { short: 'Give me the 30-second version', best: 'Which project should I see first?', roles: 'What roles is Michal looking for?', contact: 'How do I get in touch?' };
+  const ASK = { short: 'Give me the 30-second version', best: 'Which project should I see first?', roles: 'What roles is Michal looking for?', contact: 'How do I get in touch?', note: 'Can I leave a note?' };
   function jump() { btn.classList.remove('jump'); void btn.offsetWidth; btn.classList.add('jump'); }
   function say(k) {
     $('piphead').textContent = SAY[k][0]; txt.innerHTML = SAY[k][1];
@@ -277,6 +278,55 @@
     const r = btn.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height * .3, d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 120) * 2.6;
     $('pippupils').setAttribute('transform', `translate(${(dx / d * m).toFixed(2)} ${(dy / d * m).toFixed(2)})`);
   }, { passive: true });
+
+  /* ---------- notes: the visitor's marble grows as they write, then drops into the postbox ----------
+     NOTE_URL takes a form POST and answers JSON with a truthy "success". While it is empty,
+     the note opens in the visitor's own mail app instead. */
+  const NOTE_URL = '', MAIL = 'sprung5866769@gmail.com';
+  const KINDS = [
+    ['Review', '#ff4f2e', 'What stayed with you after the ride?', '<circle cx="-4" cy="-3" r="1.8"/><circle cx="4" cy="-3" r="1.8"/><path d="M-6 3q6 6 12 0"/>'],
+    ['Remark', '#7cc4c9', 'What felt off, broken or confusing?', '<circle cx="-4" cy="-3" r="1.8"/><circle cx="4" cy="-3" r="1.8"/><circle cy="4.500" r="2"/>'],
+    ['Bright idea', '#e3b465', 'What would you add to the machine?', '<path d="M-6 -3q2 -3 4 0M2 -3q2 -3 4 0M-6 3q6 6 12 0"/>'],
+    ['Advice', '#ffdccb', 'What do you wish someone had told you earlier?', '<circle cx="-4" cy="-3" r="1.8"/><path d="M2 -3h4M-5 4q5 3 10 -1"/>'],
+  ];
+  const face = ([, c, , f]) => `<circle r="14" fill="${c}" stroke="#072a32" stroke-width="2"/><g fill="none" stroke="#072a32" stroke-width="2" stroke-linecap="round">${f}</g>`;
+  const form = $('noteform'), text = $('n-text'), status = $('n-status'), send = $('n-send');
+  $('kinds').innerHTML = KINDS.map((k, i) => `<label><input type="radio" name="kind" value="${k[0]}"${i ? '' : ' checked'}><svg viewBox="-16 -16 32 32" aria-hidden="true">${face(k)}</svg><span>${k[0]}</span></label>`).join('');
+  $('postbox').innerHTML = `<ellipse cx="210" cy="288" rx="120" ry="9" fill="#0003"/><path d="M190 214h40v74h-40z" fill="#a97c33"/><path d="M190 214h12v74h-12z" fill="#e3b465"/>
+    <g id="flag"><path d="M318 176V104" stroke="#e3b465" stroke-width="8" stroke-linecap="round"/><path d="M318 100h42l-10 14 10 14h-42z" fill="#ff4f2e"/></g>
+    <path d="M100 224V150a56 56 0 0 1 56-56H264a56 56 0 0 1 56 56V224Z" fill="#ffdccb"/><path d="M100 206H320V224H100Z" fill="#e3b465"/>
+    <rect x="150" y="87" width="120" height="16" rx="8" fill="#e3b465"/><rect x="158" y="91" width="104" height="8" rx="4" fill="#072a32"/>
+    <g fill="#072a32"><circle cx="180" cy="146" r="7"/><circle cx="240" cy="146" r="7"/></g><path id="boxsmile" d="M190 166q20 16 40 0" fill="none" stroke="#072a32" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="164" r="9" fill="#ff4f2e" opacity=".35"/><circle cx="260" cy="164" r="9" fill="#ff4f2e" opacity=".35"/>
+    <clipPath id="slot"><path d="M0-200H420V95H0Z"/></clipPath><g clip-path="url(#slot)"><g id="notedrop"><g id="noteball"></g></g></g>`;
+  const kind = () => KINDS.find(k => k[0] === form.elements.kind.value);
+  const size = () => 1.1 + Math.min(1, text.value.trim().length / 240) * 1.1;
+  const dress = () => { const s = size(); $('noteball').innerHTML = face(kind()); $('noteball').style.transform = `translate(210px,${91 - 15 * s}px) scale(${s})`; text.placeholder = kind()[2]; };
+  const rearm = () => { $('postbox').classList.remove('sent'); $('n-copy').hidden = true; dress(); };
+  form.addEventListener('input', rearm);
+  const subject = () => `${kind()[0]} from your portfolio`;
+  const body = () => [text.value.trim(), form.elements.name.value.trim(), form.elements.email.value.trim()].filter(Boolean).join('\n\n');
+  const drop = () => { $('postbox').classList.add('sent'); [4, 2, 0].forEach((k, i) => window.chime(k, i * .1)); };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (send.disabled) return;
+    if (!text.value.trim()) { status.textContent = 'The marble is still empty. Write a few words first.'; text.focus(); return; }
+    if (!NOTE_URL) {
+      location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`;
+      drop(); $('n-copy').hidden = false;
+      status.textContent = `Your mail app should open with the note inside. Press send there and it is on its way. Nothing opened? Copy the note and send it to ${MAIL}.`;
+      return;
+    }
+    const data = new FormData(form); data.append('_subject', subject());
+    send.disabled = true; status.textContent = 'Rolling…';
+    try {
+      const r = await fetch(NOTE_URL, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+      if (!r.ok || String((await r.json()).success) !== 'true') throw 0;
+      drop(); status.textContent = 'Got it. Thank you for the marble!'; text.value = '';
+    } catch { $('n-copy').hidden = false; status.textContent = `The marble got stuck and the note was not sent. Try again, or copy it and send it to ${MAIL}.`; }
+    send.disabled = false;
+  };
+  $('n-copy').onclick = async () => { try { await navigator.clipboard.writeText(body()); status.textContent = `Copied. Send it to ${MAIL}.`; } catch { text.select(); status.textContent = 'The note is selected. Copy it from the box above.'; } };
+  dress();
 
   /* ---------- small-screen menu ---------- */
   const menu = $('menubtn'), links = $('navlinks');

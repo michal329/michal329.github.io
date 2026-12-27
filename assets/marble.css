@@ -129,3 +129,24 @@ nav .short{display:none}
 #pile .row{opacity:0}#bowl.seen .row{opacity:1;animation:pour .7s cubic-bezier(.4,0,.6,1) both}
 @keyframes pour{0%{opacity:0;transform:translateY(-120px)}30%{opacity:1}70%{transform:none}84%{transform:translateY(-7px)}100%{opacity:1;transform:none}}
 .crowd{margin:14px auto 0;text-align:center;font-weight:600;font-size:18px}.crowd b{font:800 40px/1 var(--disp);margin-right:4px}
+
+/* notes: a postbox that eats marbles */
+#notes{background:var(--pet)}
+#postbox{width:min(420px,100%);height:auto;display:block;margin:34px auto 0;overflow:visible}
+#noteball{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#postbox.sent #notedrop{transform:translateY(100px);transition:transform .55s cubic-bezier(.5,-.6,.8,.6)}
+#flag{transform-origin:318px 176px;transform:rotate(90deg);transition:transform .5s .5s cubic-bezier(.3,1.6,.5,1)}
+#postbox.sent #flag{transform:none}
+#boxsmile{transform-origin:210px 166px;transition:transform .3s .45s}#postbox.sent #boxsmile{transform:scale(1.35,1.5)}
+.kinds{border:0;margin:0 0 20px;padding:0}#noteform legend,#noteform label{font-weight:600;padding:0}#noteform small{font-weight:500;font-size:14px;color:var(--soft)}
+#kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+#kinds label{position:relative;display:grid;justify-items:center;gap:6px;padding:12px 4px 10px;border:3px solid transparent;border-radius:18px;background:var(--blush);font-size:15px;line-height:1.2;text-align:center;cursor:pointer}
+#kinds input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#kinds svg{width:46px;height:46px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#kinds label:hover svg,#kinds :checked+svg{transform:translateY(-4px) rotate(-8deg) scale(1.1)}
+#kinds label:has(:checked){border-color:var(--ink)}#kinds label:has(:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+#noteform textarea,.who input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid #0a2a3280;border-radius:14px;background:#fff;color:var(--ink);font:500 16px/1.5 "Figtree",sans-serif}
+#noteform textarea{resize:vertical;min-height:128px}#noteform ::placeholder{color:var(--soft);opacity:1}
+.who{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:14px;margin-top:16px;align-items:end}
+.trap{position:absolute;left:-9999px}
+@media(max-width:560px){#kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.who{grid-template-columns:minmax(0,1fr)}}

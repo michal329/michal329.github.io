@@ -7,7 +7,7 @@ Live at **https://michal329.github.io**
 | Path | What it is |
 |---|---|
 | `/` | Portfolio built as a marble machine: scroll and the marble rolls through each project |
-| `/assets/` | Scheduling game, Trip Agent and Shop API rigs, marble counter and Pip the pawn (plain JS and CSS) |
+| `/assets/` | Scheduling game, Trip Agent and Shop API rigs, marble counter, notes postbox and Pip the pawn (plain JS and CSS) |
 | `/demos/shop/` | HomeStyle shop: original Angular app; its .NET API is emulated in the browser on demo data |
 | `/demos/trip/` | School-trip tracker: original React + Leaflet app; its Express API is emulated in the browser |
 | `/demos/chess/` | Kung Fu Chess, playable browser port |

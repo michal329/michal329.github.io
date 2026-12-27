@@ -18,3 +18,5 @@ Live at **https://michal329.github.io**
 Static site, no build step. Source repositories are linked from each project.
 
 Views are counted by visitor-badge.laobi.icu, on the live domain only. Open the site once with `#me` to stop counting your own browser.
+
+`assets/note.js` sends the time spent per section and the notes visitors write to a private Google Sheet, through the Apps Script in `tools/visits.gs`. It sets no cookies, makes no request during page load, and the site works the same when it is blocked. It respects `#me` and Global Privacy Control.

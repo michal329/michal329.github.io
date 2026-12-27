@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kung Fu Chess</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#f4f5f8; --surface:#ffffff; --sunk:#eceef4; --ink:#151832; --mute:#5b6080; --rule:#dadde8;
@@ -207,5 +207,5 @@ h1{font:800 clamp(34px,5vw,52px)/1 var(--display);letter-spacing:-.03em;margin:1
   reset(); requestAnimationFrame(tick);
 })();
 </script>
-</body>
+<script>(()=>{let d;const f=()=>{if(d)return;d=1;const s=document.createElement('script');s.src='../../assets/note.js';document.body.append(s)};addEventListener('load',f);setTimeout(f,4000)})()</script></body>
 </html>

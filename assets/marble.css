@@ -129,3 +129,11 @@ nav .short{display:none}
 #pile .row{opacity:0}#bowl.seen .row{opacity:1;animation:pour .7s cubic-bezier(.4,0,.6,1) both}
 @keyframes pour{0%{opacity:0;transform:translateY(-120px)}30%{opacity:1}70%{transform:none}84%{transform:translateY(-7px)}100%{opacity:1;transform:none}}
 .crowd{margin:14px auto 0;text-align:center;font-weight:600;font-size:18px}.crowd b{font:800 40px/1 var(--disp);margin-right:4px}
+
+/* note box */
+.note-box{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px clamp(20px,4vw,56px)}
+.note-box h3{font-size:28px}.note-box h3+p{margin-top:10px}.note-box>.note{grid-column:1/-1;margin:0}
+.note-f label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.note-f textarea,.note-f input{display:block;width:100%;margin-bottom:14px;padding:11px 14px;border:2px solid var(--pet);border-radius:14px;background:#fff;color:var(--ink);font:inherit}.note-f textarea{resize:vertical;min-height:110px}
+.note-end{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}#note-out{flex:1 1 220px;font-weight:600;font-size:16px}
+@media(max-width:800px){.note-box{grid-template-columns:minmax(0,1fr)}}

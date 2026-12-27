@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <title>Event-Driven RAG System</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Gradio-style shell (gr.Interface default theme), single light look like the original app */
 :root{--bg:#fff;--block:#fff;--border:#e5e7eb;--label:#6b7280;--ink:#1f2937;--soft:#f9fafb;--orange:#f97316;--orange-d:#ea580c;--orange-soft:#fff7ed;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--ok:#15803d;--warn:#b45309;color-scheme:light}
@@ -154,5 +154,5 @@ setMode(false); $('mode').textContent = 'Checking connection…';
 (async () => { try { sample = await window.claude?.use?.('sample'); } catch { sample = null; } setMode(!!sample); })();
 </script>
 
-</body>
+<script>(()=>{let d;const f=()=>{if(d)return;d=1;const s=document.createElement('script');s.src='../../assets/note.js';document.body.append(s)};addEventListener('load',f);setTimeout(f,4000)})()</script></body>
 </html>

@@ -289,7 +289,7 @@
     ['Bright idea', '#e3b465', 'What would you add to the machine?', '<path d="M-6 -3q2 -3 4 0M2 -3q2 -3 4 0M-6 3q6 6 12 0"/>'],
     ['Advice', '#ffdccb', 'What do you wish someone had told you earlier?', '<circle cx="-4" cy="-3" r="1.8"/><path d="M2 -3h4M-5 4q5 3 10 -1"/>'],
   ];
-  const face = ([, c, , f]) => `<circle r="14" fill="${c}" stroke="#072a32" stroke-width="2"/><g fill="none" stroke="#072a32" stroke-width="2" stroke-linecap="round">${f}</g>`;
+  const face = ([, c, , f]) => `<circle r="14" fill="${c}" stroke="#072a32" stroke-width="2"/><path d="M-10 -4a10.500 10.500 0 0 1 5 -5.500" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".75"/><g fill="none" stroke="#072a32" stroke-width="2" stroke-linecap="round">${f.replaceAll('<circle', '<circle fill="#072a32" stroke="none"')}</g>`;
   const form = $('noteform'), text = $('n-text'), status = $('n-status'), send = $('n-send');
   $('kinds').innerHTML = KINDS.map((k, i) => `<label><input type="radio" name="kind" value="${k[0]}"${i ? '' : ' checked'}><svg viewBox="-16 -16 32 32" aria-hidden="true">${face(k)}</svg><span>${k[0]}</span></label>`).join('');
   $('postbox').innerHTML = `<ellipse cx="210" cy="288" rx="120" ry="9" fill="#0003"/><path d="M190 214h40v74h-40z" fill="#a97c33"/><path d="M190 214h12v74h-12z" fill="#e3b465"/>

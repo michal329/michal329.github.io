@@ -92,7 +92,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;heigh
 footer{background:var(--deep);color:#b7d0d4;padding:24px max(5vw,16px);font-size:15px;position:relative;z-index:4}footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 dialog{border:0;border-radius:26px;padding:clamp(22px,4vw,40px);width:min(720px,calc(100vw - 28px));max-height:calc(100vh - 28px);background:var(--paper);color:var(--ink)}dialog::backdrop{background:#072a32cc}dialog .facts{gap:12px;margin-top:20px}
 </style>
-<link rel="stylesheet" href="assets/marble.css">
+<link rel="stylesheet" href="assets/marble.css?v=70a752ef">
 </head>
 <body>
 <nav aria-label="Main"><div><a class="me" href="#top">Michal Sprung</a><span id="navlinks"><a href="#cluster">Nebius</a><a href="#agent">Research Agent</a><a href="#trip">Trip Agent</a><a href="#chess">Chess</a><a href="#shop">.NET</a><a href="#projects">More</a><a href="#contact">Contact</a><button type="button" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path class="on" d="M16.5 9q2.4 3 0 6M19 6.5q4.600 5.500 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span><button class="btn" id="brief-open" aria-label="30-second version"><span class="long">30-second version</span><span class="short">30 sec</span></button><button class="btn" id="menubtn" aria-expanded="false" aria-controls="navlinks">Menu</button></div></nav>
@@ -634,6 +634,6 @@ $('brief-open').onclick=()=>$('brief').showModal();$('brief-close').onclick=()=>
 })();
 
 </script>
-<script src="assets/marble.js"></script>
+<script src="assets/marble.js?v=02e53755"></script>
 </body>
 </html>

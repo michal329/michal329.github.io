@@ -15,6 +15,6 @@ Live at **https://michal329.github.io**
 | `/demos/rag/` | Event-driven RAG workflow with in-browser retrieval |
 | `/demos/tasks/` | Conversational task agent: scripted tool calls on a real board |
 
-Static site, no build step. Source repositories are linked from each project.
+Static site, no build step. After editing `assets/marble.css` or `assets/marble.js`, change its `?v=` in `index.html` so returning visitors do not get a cached copy. Source repositories are linked from each project.
 
 Views are counted by visitor-badge.laobi.icu, on the live domain only. Open the site once with `#me` to stop counting your own browser.

@@ -280,9 +280,9 @@
   }, { passive: true });
 
   /* ---------- notes: the visitor's marble grows as they write, then drops into the postbox ----------
-     NOTE_URL takes a form POST and answers JSON with a truthy "success". While it is empty,
-     the note opens in the visitor's own mail app instead. */
-  const NOTE_URL = '', MAIL = 'sprung5866769@gmail.com';
+     NOTE_URL is a Google Apps Script that mails the note to MAIL and answers JSON with "success".
+     If it is empty, the note opens in the visitor's own mail app instead. */
+  const NOTE_URL = 'https://script.google.com/macros/s/AKfycbxD3qhcs8KR5PuzOBr0vTpaCR8KDRudzNvA_mEk6Sbovw_Bb_z2MlBUAWP6roniscBRlA/exec', MAIL = 'sprung5866769@gmail.com';
   const KINDS = [
     ['Review', '#ff4f2e', 'What stayed with you after the ride?', '<circle cx="-4" cy="-3" r="1.8"/><circle cx="4" cy="-3" r="1.8"/><path d="M-6 3q6 6 12 0"/>'],
     ['Remark', '#7cc4c9', 'What felt off, broken or confusing?', '<circle cx="-4" cy="-3" r="1.8"/><circle cx="4" cy="-3" r="1.8"/><circle cy="4.500" r="2"/>'],
